@@ -1,0 +1,16 @@
+{
+  "name": "명장프로 팀 시공 스케줄표",
+  "short_name": "명장팀일정",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B2559",
+  "theme_color": "#0B2559",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

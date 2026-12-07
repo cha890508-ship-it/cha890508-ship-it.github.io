@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B2559" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>명장프로 팀 시공 스케줄표</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <style>
+    :root {
+      --navy: #0B2559;
+      --navy-soft: #EEF2FA;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F172A;
+        --card: #1E293B;
+        --text: #F8FAFC;
+        --muted: #94A3B8;
+        --border: #334155;
+        --navy-soft: #1E3A8A33;
+        --green-soft: #065F4633;
+        --amber-soft: #78350F44;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .app-header {
+      background: var(--navy);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-top {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-sub { font-size: 12px; opacity: 0.82; }
+
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+    .btn-add-top {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .icon-round {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sync-row {
+      max-width: 1040px;
+      margin: 8px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
+    #syncText {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #myTechLabel { flex-shrink: 0; }
+
+    .bell-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+    .bell-btn.on {
+      background: #FBBF24;
+      border-color: #FBBF24;
+      color: #0B2559;
+    }
+    .sync-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.2);
+      flex-shrink: 0;
+    }
+    .sync-dot.busy { background: #FBBF24; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+    .sync-dot.err { background: #F87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2); }
+
+    .stats-row {
+      max-width: 1040px;
+      margin: 10px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 18px; font-weight: 800; }
+    .stat-label { font-size: 11px; opacity: 0.85; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .tech-filter {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .tech-filter::-webkit-scrollbar { display: none; }
+    .tech-filter .chip { flex-shrink: 0; }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .layout-grid.calendar-mode {
+        grid-template-columns: 380px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-title { font-size: 16px; font-weight: 700; }
+    .cal-nav { display: flex; gap: 6px; }
+
+    .icon-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .weekdays span:first-child { color: var(--red); }
+    .weekdays span:last-child { color: #2563EB; }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1.05;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 2px;
+    }
+
+    .day-cell.other-month { opacity: 0.3; }
+    .day-cell.today { border-color: var(--navy); font-weight: 700; }
+    .day-cell.selected { background: var(--navy); color: #fff; font-weight: 700; }
+
+    .dots { display: flex; gap: 2px; height: 6px; align-items: center; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--navy); }
+    .day-cell.selected .dot { background: #93C5FD; }
+    .dot.done { background: var(--green); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title { font-size: 15px; font-weight: 700; }
+    .filter-row { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .job-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-card.done { border-left-color: var(--green); opacity: 0.78; }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+
+    .job-time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .job-card.done .job-time-badge { color: var(--green); background: var(--green-soft); }
+
+    .status-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-btn.done { background: var(--green); color: #fff; border-color: var(--green); }
+    .job-main { font-size: 15px; font-weight: 700; }
+
+    .job-meta {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    .badge-tech {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #FEF3C7; color: #92400E;
+    }
+
+    .job-memo {
+      font-size: 12.5px;
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .job-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding-top: 2px; }
+
+    .action-link, .action-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-link.call { background: var(--navy-soft); color: var(--navy); border-color: transparent; }
+    .action-btn.del-confirm { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .empty-box { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 13.5px; }
+    .empty-box button {
+      margin-top: 10px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .date-group-label { font-size: 13px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 25;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .bottom-bar-inner { width: 100%; max-width: 1040px; display: flex; gap: 8px; }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 640px) {
+      .modal { border-radius: 20px; padding: 20px; }
+    }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 17px; font-weight: 700; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .qchip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .qchip.picked {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(11, 37, 89, 0.25);
+    }
+    input[type="time"].time-set {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      font-weight: 800;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      .qchip.picked {
+        background: #2563EB;
+        border-color: #2563EB;
+        color: #fff;
+      }
+      input[type="time"].time-set {
+        background: #2563EB;
+        border-color: #2563EB;
+        color: #FFFFFF;
+        color-scheme: dark;
+      }
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .lock-screen {
+      position: fixed; inset: 0; background: var(--bg); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px 20px; max-width: 360px; width: 100%; text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .lock-card img { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 10px; }
+    .lock-card h2 { margin: 0 0 6px; font-size: 18px; }
+    .lock-card p { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .lock-input {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 16px; text-align: center;
+      margin-bottom: 10px; font-weight: 700;
+    }
+    .lock-input.name { font-size: 14px; font-weight: 500; }
+    .lock-enter {
+      width: 100%; padding: 13px; border-radius: 12px; background: var(--navy);
+      color: #fff; border: none; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .lock-err { color: var(--red); font-size: 12px; margin-top: 8px; min-height: 16px; }
+
+    .notice-bar {
+      max-width: 1040px; margin: 10px auto 0; padding: 10px 12px;
+      border-radius: 10px; font-size: 12.5px; line-height: 1.5;
+      background: var(--amber-soft); color: var(--amber);
+      border: 1px solid #FDE68A;
+    }
+    .notice-bar:empty { display: none; }
+
+    /* ---------- 화면 상단 알림창(토스트) ---------- */
+    .toast-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      padding: calc(8px + env(safe-area-inset-top)) 10px 0;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(160deg, #0B2559 0%, #173D80 100%);
+      color: #fff;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      padding: 13px 14px 11px;
+      transform: translateY(calc(-100% - 40px));
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-title { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+    .toast-body { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .toast-line { font-size: 12.5px; line-height: 1.45; opacity: 0.95; word-break: break-all; }
+    .toast-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
+    .toast-btn {
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: transparent;
+      color: #fff;
+    }
+    .toast-btn.primary { background: #FFFFFF; color: var(--navy); border-color: #FFFFFF; }
+    @media (prefers-color-scheme: dark) {
+      .toast-btn.primary { color: #0B2559; }
+    }
+
+    /* ---------- 저장 직후 공유 알림창 ---------- */
+    .save-prompt {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      width: min(480px, calc(100% - 24px));
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+      padding: 14px;
+      z-index: 40;
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .save-prompt.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    .save-prompt-title { font-size: 14.5px; font-weight: 800; }
+    .save-prompt-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; word-break: break-all; }
+    .save-prompt-actions { display: flex; gap: 8px; margin-top: 11px; }
+    .save-prompt-actions .btn-primary { padding: 10px; font-size: 13px; }
+    .save-prompt-actions .btn-secondary { padding: 10px 16px; font-size: 13px; }
+
+    /* ---------- 공유 문구 모달 ---------- */
+    .share-hint { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+    .share-text {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 11px 12px;
+      resize: vertical;
+    }
+
+    .job-card.flash { animation: jobFlash 1.8s ease; }
+    @keyframes jobFlash {
+      0% { box-shadow: 0 0 0 4px #FBBF24; }
+      100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <img src="logo.png" alt="명장프로" />
+    <h2>명장프로 팀 스케줄표</h2>
+    <p>팀 비밀번호를 입력하시면<br/>모든 기사님 일정을 함께 보고 고칠 수 있어요.</p>
+    <input type="password" id="pinInput" class="lock-input" placeholder="팀 비밀번호" inputmode="numeric" autocomplete="off" />
+    <input type="text" id="myTechInput" class="lock-input name" placeholder="내 이름 (예: 차진명)" autocomplete="off" />
+    <button type="button" class="lock-enter" onclick="unlockApp()">입장하기</button>
+    <div class="lock-err" id="pinErr"></div>
+  </div>
+</div>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="toast-title" id="toastTitle">🔔 알림</div>
+      <div class="toast-body" id="toastBody"></div>
+      <div class="toast-actions">
+        <button type="button" class="toast-btn primary" id="toastView">보기</button>
+        <button type="button" class="toast-btn" id="toastClose">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-title">🛠️ 명장프로 팀 스케줄표</div>
+        <div class="brand-sub" id="todayLabel">오늘 날짜 불러오는 중...</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-add-top" onclick="openModal()">+ 일정</button>
+        <button class="icon-round" id="btnSettings" title="내 이름·비밀번호" onclick="openSettings()">⚙️</button>
+        <button class="icon-round" title="잠그기" onclick="lockApp()">🔒</button>
+      </div>
+    </div>
+    <div class="sync-row">
+      <span class="sync-dot" id="syncDot"></span>
+      <span id="syncText">팀 DB 연결 중…</span>
+      <button type="button" class="bell-btn" id="btnBell" onclick="enableAlerts()" title="새 일정 알림 받기">🔔 알림 켜기</button>
+      <span id="myTechLabel" style="opacity:.9;"></span>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="statToday">0</div>
+        <div class="stat-label">오늘 예정</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statWeek">0</div>
+        <div class="stat-label">이번 주 예정</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statDone">0</div>
+        <div class="stat-label">이번 달 완료</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-bar" id="noticeBar"></div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabCal" onclick="setView('calendar')">📅 달력 보기</button>
+      <button class="tab-btn" id="tabList" onclick="setView('list')">📋 전체 목록</button>
+    </div>
+
+    <div class="tech-filter" id="techFilter"></div>
+
+    <div id="calendarView" class="layout-grid calendar-mode">
+      <section class="card">
+        <div class="cal-header">
+          <div class="cal-title" id="calTitle">2026년 12월</div>
+          <div class="cal-nav">
+            <button class="icon-btn" onclick="moveMonth(-1)">◀</button>
+            <button class="icon-btn" onclick="goToday()">오늘</button>
+            <button class="icon-btn" onclick="moveMonth(1)">▶</button>
+          </div>
+        </div>
+        <div class="weekdays">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="days-grid" id="daysGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <div class="section-title" id="selectedDateTitle">오늘 일정</div>
+          <button class="icon-btn" onclick="openModal(selectedDate)">+ 이 날 추가</button>
+        </div>
+        <div id="dayJobList" class="job-list"></div>
+      </section>
+    </div>
+
+    <div id="listView" style="display:none;">
+      <div class="filter-row">
+        <button class="chip active" data-filter="upcoming" onclick="setFilter('upcoming')">예정 일정</button>
+        <button class="chip" data-filter="all" onclick="setFilter('all')">전체</button>
+        <button class="chip" data-filter="done" onclick="setFilter('done')">완료</button>
+      </div>
+      <div id="allJobList"></div>
+    </div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button class="btn-primary" onclick="openModal(selectedDate)">+ 새 시공 일정 추가</button>
+      <button class="btn-secondary" onclick="exportBackup()">📥 백업</button>
+    </div>
+  </div>
+
+  <div class="save-prompt" id="savePrompt" role="dialog" aria-live="polite">
+    <div class="save-prompt-title">✅ 일정이 저장됐어요!</div>
+    <div class="save-prompt-sub" id="savePromptSub">팀 단톡방에 알릴까요?</div>
+    <div class="save-prompt-actions">
+      <button type="button" class="btn-primary" onclick="shareLastSaved()">📢 팀에 공유하기</button>
+      <button type="button" class="btn-secondary" onclick="hideSavePrompt()">닫기</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shareBackdrop" onclick="if(event.target===this) closeShareModal()">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <div class="modal-title">📢 팀에 공유</div>
+        <button type="button" class="icon-btn" onclick="closeShareModal()">닫기</button>
+      </div>
+      <p class="share-hint" id="shareHint">아래 문구를 복사해서 팀 단톡방에 붙여 넣으세요.</p>
+      <textarea class="share-text" id="shareText" rows="8" readonly onclick="this.select()"></textarea>
+      <button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="copyShareText(false)">📋 문구 복사</button>
+      <div class="lock-err" id="shareErr" style="text-align:center;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">새 시공 일정</div>
+        <button class="icon-btn" onclick="closeModal()">닫기</button>
+      </div>
+      <form id="jobForm" onsubmit="saveJob(event)">
+        <input type="hidden" id="editId" />
+        <div class="row-2">
+          <div class="field">
+            <label>날짜 *</label>
+            <input type="date" id="fDate" required />
+          </div>
+          <div class="field">
+            <label>시간</label>
+            <input type="time" id="fTime" value="10:00" oninput="syncTimeChips()" />
+          </div>
+        </div>
+        <div class="quick-chips" id="timeChips" style="margin-top:-6px; margin-bottom:12px;">
+          <button type="button" class="qchip" onclick="setTime('09:00')">09:00</button>
+          <button type="button" class="qchip" onclick="setTime('10:00')">10:00</button>
+          <button type="button" class="qchip" onclick="setTime('11:00')">11:00</button>
+          <button type="button" class="qchip" onclick="setTime('13:00')">13:00</button>
+          <button type="button" class="qchip" onclick="setTime('14:00')">14:00</button>
+          <button type="button" class="qchip" onclick="setTime('15:00')">15:00</button>
+          <button type="button" class="qchip" onclick="setTime('16:00')">16:00</button>
+          <button type="button" class="qchip" onclick="setTime('17:00')">17:00</button>
+        </div>
+
+        <div class="field">
+          <label>설치 품목 *</label>
+          <input type="text" id="fItem" placeholder="예: 벽걸이 TV 무타공 65인치" required oninput="syncItemChips()" />
+          <div class="quick-chips" id="itemChips">
+            <button type="button" class="qchip" onclick="pickItem('벽걸이 TV')">벽걸이 TV</button>
+            <button type="button" class="qchip" onclick="pickItem('무타공 TV')">무타공 TV</button>
+            <button type="button" class="qchip" onclick="pickItem('세탁기·건조기')">세탁기·건조기</button>
+            <button type="button" class="qchip" onclick="pickItem('냉장고')">냉장고</button>
+            <button type="button" class="qchip" onclick="pickItem('김치냉장고')">김치냉장고</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>주소 *</label>
+          <input type="text" id="fArea" placeholder="예: 양주시 덕계동 OO아파트 101동 502호" required />
+        </div>
+
+        <div class="field">
+          <label>담당 기사</label>
+          <input type="text" id="fTech" placeholder="예: 차진명" list="techNames" />
+          <datalist id="techNames"></datalist>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>고객명</label>
+            <input type="text" id="fCustomer" placeholder="예: 홍길동 님" />
+          </div>
+          <div class="field">
+            <label>고객 연락처</label>
+            <input type="tel" id="fPhone" placeholder="010-0000-0000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>예상 금액 / 견적</label>
+          <input type="text" id="fPrice" placeholder="예: 18만원 (브라켓 포함)" />
+        </div>
+
+        <div class="field">
+          <label>메모 (특이사항)</label>
+          <textarea id="fMemo" rows="2" placeholder="예: 셋톱박스 숨김, 사다리차 필요 여부 등"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;">저장하기</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsBackdrop" onclick="if(event.target===this) closeSettings()">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <div class="modal-title">내 설정</div>
+        <button class="icon-btn" onclick="closeSettings()">닫기</button>
+      </div>
+      <div class="field">
+        <label>내 이름 (담당 기사로 자동 입력)</label>
+        <input type="text" id="setTech" placeholder="예: 차진명" />
+      </div>
+      <div class="field">
+        <label>팀 비밀번호 변경</label>
+        <input type="password" id="setPinNew" inputmode="numeric" placeholder="새 비밀번호 (숫자 4자리 권장)" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>새 비밀번호 확인</label>
+        <input type="password" id="setPinConfirm" inputmode="numeric" placeholder="한 번 더 입력" autocomplete="off" />
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="saveSettings()">저장</button>
+      <div class="lock-err" id="setErr" style="text-align:center;"></div>
+      <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0;">
+        비밀번호를 바꾸면 팀원 모두에게 새 비밀번호를 알려 주세요. 기존에 입장해 둔 기기에서는 그대로 열려 있습니다.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       Supabase 프로젝트 설정
+       - 아래 두 값을 실제 프로젝트 값으로 바꾸면 팀 공용 DB에 연결됩니다.
+       ============================================================ */
+    const SUPABASE_URL = 'https://tejdxsrnlzopbrodhsbb.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlamR4c3JubHpvcGJyb2Roc2JiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzI0NzcsImV4cCI6MjExMTkwODQ3N30.DoUtveGDD-q7Ur_w8vs0FqI7UC04h4GHsFmsfRvm6NM';
+    const TABLE = 'team_schedules';
+    const PUSH_TABLE = 'push_subscriptions';
+    const VAPID_PUBLIC_KEY = 'BDZ61Up8Mbhz2XSCX7ZNm_1mV-1Eh5u1fwpgMFtwQhhALX6cx3kDiaPQq4xCccMcCNctBu-j4lb2yVK3U1PjnmU';
+    const EDGE_PUSH_URL = `${SUPABASE_URL}/functions/v1/team-push`;
+
+    const PIN_DEFAULT = '2007';
+    const LS_PIN = 'mj_team_pin';
+    const LS_OPEN = 'mj_team_open';
+    const LS_TECH = 'mj_team_tech';
+    const LS_QUEUE = 'mj_team_queue';
+    const LS_PUSH = 'mj_team_push_endpoint';
+    const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    const REFRESH_MS = 5000;
+
+    function toYMD(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatKoreanDate(ymd) {
+      const [y, m, d] = ymd.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const w = WEEKDAYS[dt.getDay()];
+      const today = toYMD(new Date());
+      if (ymd === today) return `${m}월 ${d}일 (${w}) · 오늘`;
+      const tmr = new Date();
+      tmr.setDate(tmr.getDate() + 1);
+      if (ymd === toYMD(tmr)) return `${m}월 ${d}일 (${w}) · 내일`;
+      return `${y}년 ${m}월 ${d}일 (${w})`;
+    }
+
+    let todayYMD = toYMD(new Date());
+    let selectedDate = todayYMD;
+    let viewYear = new Date().getFullYear();
+    let viewMonth = new Date().getMonth();
+    let listFilter = 'upcoming';
+    let techFilter = 'all';
+    let pendingDeleteId = null;
+    let JOBS = [];
+    let MY_TECH = '';
+    let pushOn = false;
+    let pushEndpoint = '';
+    let TEAM_PIN = PIN_DEFAULT;
+    let syncing = false;
+    let lastPullAt = 0;
+    let lastSig = '';
+    let refreshTimer = null;
+    let saveTimers = {};
+    let loadedOnce = false;
+    let toastTimer = null;
+    let toastJobs = [];
+    let lastSavedJob = null;
+    let savePromptTimer = null;
+    const MY_CHANGES = new Map();
+
+    /* ---------- 저장/동기화 ---------- */
+    function getQueue() {
+      try { return JSON.parse(localStorage.getItem(LS_QUEUE) || '[]'); } catch (e) { return []; }
+    }
+    function setQueue(q) { localStorage.setItem(LS_QUEUE, JSON.stringify(q)); }
+
+    function setSync(state, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      dot.className = 'sync-dot' + (state === 'busy' ? ' busy' : state === 'err' ? ' err' : '');
+      label.textContent = text;
+    }
+
+    async function api(path, options = {}) {
+      if (SUPABASE_URL.indexOf('PLACEHOLDER') >= 0 || SUPABASE_ANON_KEY.indexOf('PLACEHOLDER') >= 0) {
+        throw new Error('SUPABASE_NOT_CONFIGURED');
+      }
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        let msg = res.status + '';
+        try { msg = (await res.text()) || msg; } catch (e) {}
+        throw new Error(msg);
+      }
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : null;
+    }
+
+    function normalize(row) {
+      return {
+        id: String(row.id || ''),
+        date: row.date || '',
+        time: row.time || '',
+        item: row.item || '',
+        area: row.area || '',
+        tech: row.tech || '',
+        customer: row.customer || '',
+        phone: row.phone || '',
+        price: row.price || '',
+        memo: row.memo || '',
+        status: row.status === 'done' ? 'done' : 'planned',
+        updated_at: Number(row.updated_at || 0)
+      };
+    }
+
+    function signature() {
+      return JOBS.map(j => `${j.id}:${j.updated_at}:${j.status}:${j.date}:${j.time}:${j.tech}`).join('|');
+    }
+
+    function sortJobs(list) {
+      return list.slice().sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return (a.time || '99:99').localeCompare(b.time || '99:99');
+      });
+    }
+
+    async function pullCloud(showBusy) {
+      if (syncing) return;
+      syncing = true;
+      if (showBusy) setSync('busy', '팀 일정 불러오는 중…');
+      try {
+        const rows = await api(`${TABLE}?select=*&order=date.asc,time.asc`);
+        const prevJobs = JOBS;
+        JOBS = sortJobs((rows || []).map(normalize).filter(j => j.id));
+        lastPullAt = Date.now();
+        setSync('ok', `팀 공유 연결됨 · 방금 동기화`);
+        detectChanges(prevJobs, JOBS, loadedOnce);
+        loadedOnce = true;
+        if (signature() !== lastSig) renderAll();
+        await flushQueue();
+      } catch (err) {
+        handleSyncError(err);
+      } finally {
+        syncing = false;
+      }
+    }
+
+    /* 다른 사람이 바꾼 내용 감지 → 화면 알림창 + 기기 알림 */
+    function detectChanges(prevJobs, nextJobs, active) {
+      if (!active) return;
+      const prevMap = new Map(prevJobs.map(j => [j.id, j]));
+      const changes = [];
+      for (const job of nextJobs) {
+        const old = prevMap.get(job.id);
+        if (!old) {
+          if (MY_CHANGES.has(job.id)) continue;
+          changes.push({ job, type: 'added' });
+          continue;
+        }
+        if (old.status !== job.status) {
+          const mine = MY_CHANGES.get(job.id);
+          if (mine && mine.updated_at === job.updated_at) continue;
+          changes.push({ job, type: job.status === 'done' ? 'done' : 'undone' });
+        }
+      }
+      if (!changes.length) return;
+
+      const lines = changes.slice(0, 3).map(changeLine);
+      if (changes.length > 3) lines.push(`외 ${changes.length - 3}건 더 있어요`);
+      const added = changes.filter(c => c.type === 'added').length;
+      const title = added === changes.length
+        ? '🔔 새 일정이 올라왔어요'
+        : (added > 0 ? '🔔 팀 일정이 바뀌었어요' : '🔔 시공 상태가 바뀌었어요');
+
+      showToast({ title, lines, jobs: changes.map(c => c.job) });
+      // 푸시를 켜 둔 기기에는 서버(Web Push)가 알림을 보내므로 여기서 또 띄우지 않습니다.
+      if (!pushOn) notifyDevice(`명장프로 팀 스케줄표 · ${changes.length}건`, lines.join('\n'));
+    }
+
+    function changeLine(c) {
+      const j = c.job;
+      const who = j.tech ? ` (${j.tech})` : '';
+      const label = c.type === 'added' ? '새 일정' : c.type === 'done' ? '시공 완료' : '완료 취소';
+      return `${label} · ${shortWhen(j)} · ${j.item}${who}`;
+    }
+
+    function markMyChange(job) {
+      MY_CHANGES.set(job.id, { updated_at: job.updated_at, at: Date.now() });
+      if (MY_CHANGES.size > 60) {
+        const cut = Date.now() - 5 * 60 * 1000;
+        for (const [key, val] of MY_CHANGES) {
+          if (val.at < cut) MY_CHANGES.delete(key);
+        }
+      }
+    }
+
+    function handleSyncError(err) {
+      const msg = String(err && err.message || err);
+      if (msg === 'SUPABASE_NOT_CONFIGURED') {
+        setSync('err', 'DB 설정 전 (미리보기)');
+        showNotice('아직 공용 DB(Supabase)가 연결되지 않았습니다. 설정 파일에 프로젝트 주소와 anon 키를 넣으면 모든 기사님 폰에서 실시간으로 공유됩니다.');
+      } else if (!navigator.onLine) {
+        setSync('err', '오프라인 · 변경 내용은 기기에 저장됨');
+        showNotice('');
+      } else {
+        setSync('err', 'DB 연결 실패 · 잠시 후 다시 시도');
+        showNotice('서버에 연결하지 못했습니다. 입력한 일정은 기기에 임시로 저장되었고, 연결이 되면 자동으로 올라갑니다.');
+      }
+      renderAll();
+    }
+
+    function showNotice(text) {
+      document.getElementById('noticeBar').textContent = text || '';
+    }
+
+    function upsertRemote(job) {
+      return api(TABLE, {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify([job])
+      });
+    }
+    function patchRemote(id, patch) {
+      return api(`${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify(patch)
+      });
+    }
+    function deleteRemote(id) {
+      return api(`${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { Prefer: 'return=minimal' }
+      });
+    }
+
+    function enqueue(op, job) {
+      const q = getQueue();
+      const rest = q.filter(item => item.job.id !== job.id);
+      rest.push({ op, job });
+      setQueue(rest);
+    }
+
+    async function flushQueue() {
+      const q = getQueue();
+      if (!q.length) return;
+      const remain = [];
+      for (const item of q) {
+        try {
+          if (item.op === 'delete') await deleteRemote(item.job.id);
+          else await upsertRemote(item.job);
+        } catch (e) {
+          remain.push(item);
+        }
+      }
+      setQueue(remain);
+      if (!remain.length) showNotice('');
+    }
+
+    async function pushJob(job) {
+      setSync('busy', '저장 중…');
+      try {
+        await upsertRemote(job);
+        showNotice('');
+        setSync('ok', '저장됨 · 팀 전체에 반영');
+      } catch (e) {
+        enqueue('upsert', job);
+        handleSyncError(e);
+        setSync('err', '기기에 임시 저장됨 · 연결되면 자동 업로드');
+      }
+    }
+
+    async function pushStatus(job) {
+      setSync('busy', '상태 저장 중…');
+      try {
+        await patchRemote(job.id, { status: job.status, updated_at: job.updated_at });
+        setSync('ok', '저장됨 · 팀 전체에 반영');
+      } catch (e) {
+        enqueue('upsert', job);
+        setSync('err', '기기에 임시 저장됨 · 연결되면 자동 업로드');
+      }
+    }
+
+    async function pushDelete(id) {
+      setSync('busy', '삭제 중…');
+      try {
+        await deleteRemote(id);
+        setSync('ok', '삭제됨 · 팀 전체에 반영');
+      } catch (e) {
+        enqueue('delete', { id });
+        setSync('err', '삭제 대기 중 · 연결되면 반영');
+      }
+    }
+
+    /* ---------- 잠금 ---------- */
+    function initLock() {
+      TEAM_PIN = localStorage.getItem(LS_PIN) || PIN_DEFAULT;
+      MY_TECH = localStorage.getItem(LS_TECH) || '';
+      const myTechInput = document.getElementById('myTechInput');
+      if (MY_TECH) myTechInput.value = MY_TECH;
+      if (localStorage.getItem(LS_OPEN) === '1') {
+        document.getElementById('lockScreen').style.display = 'none';
+        startApp();
+      } else {
+        document.getElementById('lockScreen').style.display = 'flex';
+        setTimeout(() => document.getElementById('pinInput').focus(), 300);
+      }
+    }
+
+    function unlockApp() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const name = document.getElementById('myTechInput').value.trim();
+      const errEl = document.getElementById('pinErr');
+      if (pin !== TEAM_PIN) {
+        errEl.textContent = '비밀번호가 맞지 않습니다. 팀에 공유된 번호를 확인해 주세요.';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinInput').focus();
+        return;
+      }
+      errEl.textContent = '';
+      localStorage.setItem(LS_OPEN, '1');
+      if (name) {
+        MY_TECH = name;
+        localStorage.setItem(LS_TECH, name);
+      }
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('pinInput').value = '';
+      startApp();
+    }
+
+    function lockApp() {
+      localStorage.removeItem(LS_OPEN);
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('myTechInput').value = MY_TECH;
+      document.getElementById('pinErr').textContent = '';
+      setTimeout(() => document.getElementById('pinInput').focus(), 250);
+    }
+
+    function openSettings() {
+      document.getElementById('setTech').value = MY_TECH;
+      document.getElementById('setPinNew').value = '';
+      document.getElementById('setPinConfirm').value = '';
+      document.getElementById('setErr').textContent = '';
+      document.getElementById('settingsBackdrop').classList.add('open');
+    }
+    function closeSettings() { document.getElementById('settingsBackdrop').classList.remove('open'); }
+
+    function saveSettings() {
+      const name = document.getElementById('setTech').value.trim();
+      const p1 = document.getElementById('setPinNew').value.trim();
+      const p2 = document.getElementById('setPinConfirm').value.trim();
+      const errEl = document.getElementById('setErr');
+      if (p1 || p2) {
+        if (p1.length < 4) { errEl.textContent = '비밀번호는 4자리 이상으로 정해 주세요.'; return; }
+        if (p1 !== p2) { errEl.textContent = '두 번 입력한 비밀번호가 다릅니다.'; return; }
+        TEAM_PIN = p1;
+        localStorage.setItem(LS_PIN, p1);
+        localStorage.setItem(LS_OPEN, '1');
+      }
+      MY_TECH = name;
+      if (name) localStorage.setItem(LS_TECH, name);
+      else localStorage.removeItem(LS_TECH);
+      errEl.textContent = '';
+      closeSettings();
+      renderAll();
+      setSync('ok', p1 ? '팀 비밀번호가 바뀌었습니다 · 팀원에게 알려 주세요' : '설정 저장됨');
+    }
+
+    /* ---------- 앱 ---------- */
+    function startApp() {
+      document.getElementById('myTechLabel').textContent = MY_TECH ? `👷 ${MY_TECH}` : '';
+      document.getElementById('todayLabel').textContent = formatKoreanDate(toYMD(new Date()));
+      initServiceWorker();
+      refreshBell();
+      syncPushSubscription();
+      renderAll();
+      pullCloud(true);
+      if (refreshTimer) clearInterval(refreshTimer);
+      refreshTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (document.getElementById('modalBackdrop').classList.contains('open')) return;
+        pullCloud(false);
+      }, REFRESH_MS);
+      window.addEventListener('online', () => pullCloud(true));
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) pullCloud(false);
+      });
+    }
+
+    function visibleJobs() {
+      if (techFilter === 'all') return JOBS;
+      return JOBS.filter(j => (j.tech || '') === techFilter);
+    }
+
+    function renderStats(jobs) {
+      const now = new Date();
+      todayYMD = toYMD(now);
+      const weekEnd = new Date(now);
+      weekEnd.setDate(now.getDate() + 7);
+      const weekEndYMD = toYMD(weekEnd);
+      const ym = todayYMD.slice(0, 7);
+
+      document.getElementById('statToday').textContent = jobs.filter(j => j.date === todayYMD && j.status !== 'done').length;
+      document.getElementById('statWeek').textContent = jobs.filter(j => j.date >= todayYMD && j.date <= weekEndYMD && j.status !== 'done').length;
+      document.getElementById('statDone').textContent = jobs.filter(j => j.date.startsWith(ym) && j.status === 'done').length;
+      document.getElementById('todayLabel').textContent = formatKoreanDate(todayYMD);
+      document.getElementById('myTechLabel').textContent = MY_TECH ? `👷 ${MY_TECH}` : '';
+    }
+
+    function renderTechFilter() {
+      const wrap = document.getElementById('techFilter');
+      const names = [];
+      JOBS.forEach(j => {
+        const t = (j.tech || '').trim();
+        if (t && !names.includes(t)) names.push(t);
+      });
+      if (MY_TECH && !names.includes(MY_TECH)) names.unshift(MY_TECH);
+      names.sort((a, b) => a.localeCompare(b, 'ko'));
+
+      if (!names.length) { wrap.innerHTML = ''; return; }
+      wrap.innerHTML = '';
+      const mk = (label, value) => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (techFilter === value ? ' active' : '');
+        b.textContent = label;
+        b.onclick = () => { techFilter = value; renderAll(); };
+        return b;
+      };
+      wrap.appendChild(mk('👥 전체 기사', 'all'));
+      names.forEach(n => wrap.appendChild(mk((n === MY_TECH ? '👷 ' : '') + n, n)));
+
+      const dl = document.getElementById('techNames');
+      dl.innerHTML = '';
+      names.forEach(n => {
+        const o = document.createElement('option');
+        o.value = n;
+        dl.appendChild(o);
+      });
+    }
+
+    function renderCalendar(jobs) {
+      document.getElementById('calTitle').textContent = `${viewYear}년 ${viewMonth + 1}월`;
+      const grid = document.getElementById('daysGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const startDate = new Date(viewYear, viewMonth, 1 - firstDay.getDay());
+
+      const byDate = {};
+      for (const j of jobs) {
+        if (!byDate[j.date]) byDate[j.date] = [];
+        byDate[j.date].push(j);
+      }
+
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(startDate);
+        d.setDate(startDate.getDate() + i);
+        const ymd = toYMD(d);
+        const btn = document.createElement('button');
+        btn.className = 'day-cell';
+        if (d.getMonth() !== viewMonth) btn.classList.add('other-month');
+        if (ymd === todayYMD) btn.classList.add('today');
+        if (ymd === selectedDate) btn.classList.add('selected');
+
+        const num = document.createElement('span');
+        num.textContent = d.getDate();
+        btn.appendChild(num);
+
+        const dots = document.createElement('div');
+        dots.className = 'dots';
+        (byDate[ymd] || []).slice(0, 3).forEach(j => {
+          const dot = document.createElement('span');
+          dot.className = 'dot' + (j.status === 'done' ? ' done' : '');
+          dots.appendChild(dot);
+        });
+        btn.appendChild(dots);
+
+        btn.onclick = () => {
+          selectedDate = ymd;
+          if (d.getMonth() !== viewMonth || d.getFullYear() !== viewYear) {
+            viewYear = d.getFullYear();
+            viewMonth = d.getMonth();
+          }
+          renderAll();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function createJobCard(job) {
+      const card = document.createElement('div');
+      card.className = 'job-card' + (job.status === 'done' ? ' done' : '');
+      card.dataset.id = job.id;
+
+      const top = document.createElement('div');
+      top.className = 'job-top';
+
+      const badge = document.createElement('span');
+      badge.className = 'job-time-badge';
+      badge.textContent = `⏰ ${job.time || '시간 미정'}`;
+      top.appendChild(badge);
+
+      if (job.tech) {
+        const t = document.createElement('span');
+        t.className = 'badge-tech';
+        t.textContent = `👷 ${job.tech}`;
+        top.appendChild(t);
+      }
+
+      const statusBtn = document.createElement('button');
+      statusBtn.className = 'status-btn' + (job.status === 'done' ? ' done' : '');
+      statusBtn.textContent = job.status === 'done' ? '✓ 시공 완료' : '예정 · 완료 체크';
+      statusBtn.onclick = () => toggleStatus(job);
+      top.appendChild(statusBtn);
+      card.appendChild(top);
+
+      const main = document.createElement('div');
+      main.className = 'job-main';
+      main.textContent = `${job.item} · ${job.area}`;
+      card.appendChild(main);
+
+      const metaParts = [];
+      if (job.customer) metaParts.push(`👤 ${job.customer}`);
+      if (job.phone) metaParts.push(`📱 ${job.phone}`);
+      if (job.price) metaParts.push(`💰 ${job.price}`);
+      if (metaParts.length) {
+        const meta = document.createElement('div');
+        meta.className = 'job-meta';
+        metaParts.forEach(t => {
+          const s = document.createElement('span');
+          s.textContent = t;
+          meta.appendChild(s);
+        });
+        card.appendChild(meta);
+      }
+
+      if (job.memo) {
+        const memo = document.createElement('div');
+        memo.className = 'job-memo';
+        memo.textContent = job.memo;
+        card.appendChild(memo);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'job-actions';
+
+      if (job.phone) {
+        const call = document.createElement('a');
+        call.className = 'action-link call';
+        call.href = `tel:${job.phone.replace(/[^0-9+]/g, '')}`;
+        call.textContent = '📞 전화 걸기';
+        actions.appendChild(call);
+      }
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'action-btn';
+      editBtn.textContent = '수정';
+      editBtn.onclick = () => openModal(job.date, job);
+      actions.appendChild(editBtn);
+
+      const shareBtn = document.createElement('button');
+      shareBtn.className = 'action-btn';
+      shareBtn.textContent = '📢 공유';
+      shareBtn.onclick = () => shareJob(job);
+      actions.appendChild(shareBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'action-btn' + (pendingDeleteId === job.id ? ' del-confirm' : '');
+      delBtn.textContent = pendingDeleteId === job.id ? '한 번 더 누르면 삭제' : '삭제';
+      delBtn.onclick = () => {
+        if (pendingDeleteId === job.id) {
+          pendingDeleteId = null;
+          deleteJob(job.id);
+        } else {
+          pendingDeleteId = job.id;
+          renderAll();
+        }
+      };
+      actions.appendChild(delBtn);
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderDayList(jobs) {
+      document.getElementById('selectedDateTitle').textContent = formatKoreanDate(selectedDate);
+      const wrap = document.getElementById('dayJobList');
+      wrap.innerHTML = '';
+      const dayJobs = jobs.filter(j => j.date === selectedDate);
+      if (!dayJobs.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-box';
+        empty.innerHTML = `이 날 등록된 시공 일정이 없어요.<br/><button onclick="openModal('${selectedDate}')">+ 이 날 일정 추가하기</button>`;
+        wrap.appendChild(empty);
+        return;
+      }
+      dayJobs.forEach(j => wrap.appendChild(createJobCard(j)));
+    }
+
+    function renderAllList(jobs) {
+      const wrap = document.getElementById('allJobList');
+      wrap.innerHTML = '';
+      let filtered = jobs;
+      if (listFilter === 'upcoming') filtered = jobs.filter(j => j.status !== 'done');
+      else if (listFilter === 'done') filtered = jobs.filter(j => j.status === 'done').slice().reverse();
+
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'card empty-box';
+        empty.innerHTML = `표시할 일정이 없어요.<br/><button onclick="openModal()">+ 새 시공 일정 추가</button>`;
+        wrap.appendChild(empty);
+        return;
+      }
+
+      let lastDate = null;
+      let groupList = null;
+      filtered.forEach(j => {
+        if (j.date !== lastDate) {
+          lastDate = j.date;
+          const lbl = document.createElement('div');
+          lbl.className = 'date-group-label';
+          lbl.textContent = formatKoreanDate(j.date);
+          wrap.appendChild(lbl);
+          groupList = document.createElement('div');
+          groupList.className = 'job-list';
+          wrap.appendChild(groupList);
+        }
+        groupList.appendChild(createJobCard(j));
+      });
+    }
+
+    function renderAll() {
+      const jobs = visibleJobs();
+      lastSig = signature();
+      renderStats(jobs);
+      renderTechFilter();
+      renderCalendar(jobs);
+      renderDayList(jobs);
+      renderAllList(jobs);
+    }
+
+    function setView(v) {
+      document.getElementById('calendarView').style.display = v === 'calendar' ? 'grid' : 'none';
+      document.getElementById('listView').style.display = v === 'list' ? 'block' : 'none';
+      document.getElementById('tabCal').classList.toggle('active', v === 'calendar');
+      document.getElementById('tabList').classList.toggle('active', v === 'list');
+    }
+
+    function setFilter(f) {
+      listFilter = f;
+      document.querySelectorAll('.filter-row .chip').forEach(el => el.classList.toggle('active', el.dataset.filter === f));
+      renderAll();
+    }
+
+    function moveMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderAll();
+    }
+
+    function goToday() {
+      const now = new Date();
+      viewYear = now.getFullYear();
+      viewMonth = now.getMonth();
+      selectedDate = toYMD(now);
+      renderAll();
+    }
+
+    function openModal(dateStr, job) {
+      pendingDeleteId = null;
+      document.getElementById('modalTitle').textContent = job ? '시공 일정 수정' : '새 시공 일정';
+      document.getElementById('editId').value = job ? job.id : '';
+      document.getElementById('fDate').value = job ? job.date : (dateStr || selectedDate);
+      document.getElementById('fTime').value = job ? (job.time || '10:00') : '10:00';
+      document.getElementById('fItem').value = job ? job.item : '';
+      document.getElementById('fArea').value = job ? job.area : '';
+      document.getElementById('fTech').value = job ? (job.tech || '') : MY_TECH;
+      document.getElementById('fCustomer').value = job ? (job.customer || '') : '';
+      document.getElementById('fPhone').value = job ? (job.phone || '') : '';
+      document.getElementById('fPrice').value = job ? (job.price || '') : '';
+      document.getElementById('fMemo').value = job ? (job.memo || '') : '';
+      document.getElementById('fTime').classList.toggle('time-set', Boolean(job && job.time));
+      syncTimeChips();
+      syncItemChips();
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function syncTimeChips() {
+      const el = document.getElementById('fTime');
+      const val = el.value;
+      el.classList.toggle('time-set', Boolean(val));
+      document.querySelectorAll('#timeChips .qchip').forEach(btn => {
+        btn.classList.toggle('picked', btn.textContent.trim() === val);
+      });
+    }
+    function syncItemChips() {
+      const val = document.getElementById('fItem').value;
+      document.querySelectorAll('#itemChips .qchip').forEach(btn => {
+        btn.classList.toggle('picked', val.includes(btn.textContent.trim()));
+      });
+    }
+    function setTime(t) { document.getElementById('fTime').value = t; syncTimeChips(); }
+
+    function pickItem(text) {
+      const el = document.getElementById('fItem');
+      const cur = el.value.trim();
+      if (!cur) el.value = text;
+      else if (!cur.includes(text)) el.value = `${cur}, ${text}`;
+      syncItemChips();
+    }
+
+    function saveJob(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const existing = editId ? JOBS.find(j => j.id === editId) : null;
+      const id = editId || `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      const job = {
+        id,
+        date: document.getElementById('fDate').value,
+        time: document.getElementById('fTime').value,
+        item: document.getElementById('fItem').value.trim(),
+        area: document.getElementById('fArea').value.trim(),
+        tech: document.getElementById('fTech').value.trim(),
+        customer: document.getElementById('fCustomer').value.trim(),
+        phone: document.getElementById('fPhone').value.trim(),
+        price: document.getElementById('fPrice').value.trim(),
+        memo: document.getElementById('fMemo').value.trim(),
+        status: existing ? existing.status : 'planned',
+        updated_at: Date.now()
+      };
+
+      if (existing) JOBS = JOBS.map(j => j.id === id ? job : j);
+      else JOBS.push(job);
+      JOBS = sortJobs(JOBS);
+
+      selectedDate = job.date;
+      const [y, m] = job.date.split('-').map(Number);
+      viewYear = y;
+      viewMonth = m - 1;
+      if (job.tech && techFilter !== 'all' && techFilter !== job.tech) techFilter = 'all';
+      markMyChange(job);
+      closeModal();
+      renderAll();
+      pushJob(job);
+      if (!existing) {
+        sendTeamPush('🔔 새 일정이 올라왔어요', `${shortWhen(job)} · ${job.item}${job.tech ? ' · ' + job.tech : ''}`, job);
+      }
+      showSavePrompt(job);
+    }
+
+    function toggleStatus(job) {
+      job.status = job.status === 'done' ? 'planned' : 'done';
+      job.updated_at = Date.now();
+      markMyChange(job);
+      JOBS = JOBS.map(j => j.id === job.id ? job : j);
+      renderAll();
+      pushStatus(job);
+      sendTeamPush(
+        job.status === 'done' ? '✅ 시공 완료' : '↩️ 완료 취소',
+        `${shortWhen(job)} · ${job.item}${job.tech ? ' · ' + job.tech : ''}`,
+        job
+      );
+    }
+
+    function deleteJob(id) {
+      JOBS = JOBS.filter(j => j.id !== id);
+      renderAll();
+      pushDelete(id);
+    }
+
+    function exportBackup() {
+      const jobs = JOBS;
+      const blob = new Blob([JSON.stringify(jobs, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `myeongjang-team-schedule-${toYMD(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    /* ---------- 화면 알림창(토스트) ---------- */
+    function showToast(opts) {
+      const box = document.getElementById('toast');
+      const body = document.getElementById('toastBody');
+      const viewBtn = document.getElementById('toastView');
+      document.getElementById('toastTitle').textContent = opts.title || '🔔 알림';
+      body.innerHTML = '';
+      const lines = opts.lines || [];
+      lines.forEach(text => {
+        const line = document.createElement('div');
+        line.className = 'toast-line';
+        line.textContent = text;
+        body.appendChild(line);
+      });
+      body.style.display = lines.length ? 'flex' : 'none';
+      toastJobs = opts.jobs || [];
+      viewBtn.style.display = toastJobs.length ? 'inline-flex' : 'none';
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 9000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.remove('show');
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    }
+
+    function showInfoToast(title, message) {
+      showToast({ title, lines: message ? [message] : [], jobs: [] });
+    }
+
+    function focusJob(job) {
+      if (!job || !job.date) return;
+      selectedDate = job.date;
+      const [y, m] = job.date.split('-').map(Number);
+      viewYear = y;
+      viewMonth = m - 1;
+      if (techFilter !== 'all' && job.tech && techFilter !== job.tech) techFilter = 'all';
+      setView('calendar');
+      renderAll();
+      let target = null;
+      document.querySelectorAll('#dayJobList .job-card').forEach(card => {
+        if (card.dataset.id === job.id) target = card;
+      });
+      if (target) {
+        target.classList.add('flash');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    /* ---------- 기기 알림 ---------- */
+    function initServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+    }
+
+    async function notifyDevice(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      const opts = { body: body || '', icon: 'logo.png', badge: 'logo.png', tag: 'mj-team-' + Date.now() };
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, opts);
+            return;
+          }
+        }
+      } catch (e) {}
+      try { new Notification(title, opts); } catch (e) {}
+    }
+
+    /* ---------- Web Push: 앱을 완전히 닫아 둬도 오는 알림 ---------- */
+    function pushSupported() {
+      return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window);
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const raw = atob(base64);
+      const out = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+
+    async function saveSubscriptionToDB(sub) {
+      const json = sub.toJSON ? sub.toJSON() : sub;
+      const keys = json.keys || {};
+      if (!json.endpoint || !keys.p256dh || !keys.auth) throw new Error('BAD_SUBSCRIPTION');
+      const res = await fetch(EDGE_PUSH_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        },
+        body: JSON.stringify({
+          action: 'subscribe',
+          subscription: {
+            endpoint: json.endpoint,
+            p256dh: keys.p256dh,
+            auth: keys.auth,
+            tech: MY_TECH || ''
+          }
+        })
+      });
+      if (!res.ok) throw new Error('SUBSCRIBE_' + res.status);
+    }
+
+    /* 이 기기를 푸시 구독자로 등록합니다. 결과: ok | unsupported | sw | subscribe | save */
+    async function ensurePushSubscription() {
+      if (!pushSupported()) return 'unsupported';
+      let reg = null;
+      try { reg = await navigator.serviceWorker.getRegistration(); } catch (e) {}
+      if (!reg) {
+        try { reg = await navigator.serviceWorker.register('sw.js'); } catch (e) { return 'sw'; }
+      }
+      try { await navigator.serviceWorker.ready; } catch (e) {}
+      let sub = null;
+      try { sub = await reg.pushManager.getSubscription(); } catch (e) {}
+      if (!sub) {
+        try {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          });
+        } catch (e) { return 'subscribe'; }
+      }
+      pushEndpoint = sub.endpoint;
+      pushOn = true;
+      localStorage.setItem(LS_PUSH, sub.endpoint);
+      try {
+        await saveSubscriptionToDB(sub);
+      } catch (e) {
+        return 'save';
+      }
+      return 'ok';
+    }
+
+    /* 이미 알림을 허용해 둔 기기는 앱을 열 때마다 조용히 다시 등록해 둡니다. */
+    function syncPushSubscription() {
+      if (!pushSupported()) return;
+      if (Notification.permission !== 'granted') return;
+      ensurePushSubscription().then(() => refreshBell()).catch(() => {});
+    }
+
+    /* 다른 기사님 폰들에 푸시 발송 (내 기기는 제외) */
+    async function sendTeamPush(title, body, job) {
+      try {
+        await fetch(EDGE_PUSH_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+          },
+          body: JSON.stringify({
+            title,
+            body,
+            date: (job && job.date) || '',
+            id: (job && job.id) || '',
+            exclude: pushEndpoint || localStorage.getItem(LS_PUSH) || ''
+          })
+        });
+      } catch (e) {}
+    }
+
+    function refreshBell() {
+      const btn = document.getElementById('btnBell');
+      if (!btn) return;
+      const hasApi = ('Notification' in window);
+      const granted = hasApi && Notification.permission === 'granted';
+      const denied = hasApi && Notification.permission === 'denied';
+      const on = granted && pushOn;
+      btn.textContent = on ? '🔔 알림 켜짐' : (denied ? '🔔 알림 차단됨' : '🔔 알림 켜기');
+      btn.classList.toggle('on', on);
+      btn.title = on
+        ? '앱을 완전히 닫아 둬도 새 일정·시공 완료 소식을 알려드립니다'
+        : '앱을 닫아 둬도 알림을 받으려면 눌러 주세요';
+    }
+
+    async function enableAlerts() {
+      if (!('Notification' in window)) {
+        showInfoToast('🔔 알림', '이 브라우저는 폰 알림을 지원하지 않아요. 화면 위 알림창은 그대로 뜹니다.');
+        return;
+      }
+      if (Notification.permission === 'denied') {
+        showInfoToast('🔔 알림이 차단되어 있어요', '브라우저 설정 → 사이트 설정 → 알림에서 이 사이트를 허용으로 바꾼 뒤 다시 눌러 주세요.');
+        return;
+      }
+      if (Notification.permission !== 'granted') {
+        let res = 'denied';
+        try { res = await Notification.requestPermission(); } catch (e) {}
+        if (res !== 'granted') {
+          refreshBell();
+          showInfoToast('🔔 알림 권한이 허용되지 않았어요', '화면 위 알림창은 그대로 뜹니다. 나중에 다시 눌러 볼 수 있어요.');
+          return;
+        }
+      }
+      const r = await ensurePushSubscription();
+      refreshBell();
+      if (r === 'ok') {
+        notifyDevice('명장프로 팀 스케줄표', '알림이 켜졌습니다. 앱을 닫아 둬도 새 일정 소식을 알려드릴게요.');
+        showInfoToast('🔔 알림을 켰어요', '이제 이 폰은 앱을 완전히 닫아 둬도 새 일정·시공 완료 소식을 받습니다.');
+      } else if (r === 'save') {
+        showInfoToast('🔔 알림은 켜졌어요', '다만 서버에 기기를 등록하지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.');
+      } else if (r === 'subscribe') {
+        showInfoToast('🔔 알림 등록 실패', '브라우저가 푸시 등록을 막았어요. 홈 화면에 설치한 앱으로 열어 다시 시도해 주세요.');
+      } else if (r === 'unsupported') {
+        showInfoToast('🔔 알림', '이 브라우저에서는 앱을 닫아 둔 알림을 받을 수 없어요. 크롬으로 열어 주세요.');
+      } else {
+        showInfoToast('🔔 알림 등록 실패', '잠시 후 다시 눌러 주세요.');
+      }
+    }
+
+    /* ---------- 공유 ---------- */
+    function shareDate(ymd) {
+      if (!ymd) return '';
+      const [y, m, d] = ymd.split('-').map(Number);
+      return `${m}월 ${d}일 (${WEEKDAYS[new Date(y, m - 1, d).getDay()]})`;
+    }
+
+    function shortWhen(job) {
+      return `${shareDate(job.date)} ${job.time || '시간 미정'}`;
+    }
+
+    function buildShareText(job) {
+      const head = [shortWhen(job), job.item, job.area].filter(Boolean).join(' · ');
+      const lines = ['[명장프로 시공 일정]', head];
+      if (job.customer) lines.push(`고객: ${job.customer}`);
+      if (job.tech) lines.push(`담당: ${job.tech}`);
+      if (job.phone) lines.push(`연락처: ${job.phone}`);
+      if (job.memo) lines.push(`메모: ${job.memo.replace(/\s*\n+\s*/g, ' / ').trim()}`);
+      return lines.join('\n');
+    }
+
+    async function shareJob(job) {
+      if (!job) return;
+      const text = buildShareText(job);
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: '명장프로 시공 일정', text });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      openShareModal(text);
+    }
+
+    function openShareModal(text) {
+      document.getElementById('shareText').value = text;
+      document.getElementById('shareErr').textContent = '';
+      document.getElementById('shareHint').textContent = '아래 문구를 복사해서 팀 단톡방에 붙여 넣으세요.';
+      document.getElementById('shareBackdrop').classList.add('open');
+      copyShareText(true);
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareBackdrop').classList.remove('open');
+    }
+
+    async function copyShareText(auto) {
+      const el = document.getElementById('shareText');
+      const hint = document.getElementById('shareHint');
+      const text = el.value;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      if (!ok) {
+        try {
+          el.focus();
+          el.select();
+          el.setSelectionRange(0, text.length);
+          ok = document.execCommand('copy');
+        } catch (e) { ok = false; }
+      }
+      if (ok) {
+        hint.textContent = '복사됐어요. 팀 단톡방에 붙여 넣으면 됩니다.';
+        if (!auto) document.getElementById('shareErr').textContent = '';
+      } else if (!auto) {
+        hint.textContent = '자동 복사가 막혔어요. 아래 문구를 길게 눌러 전체 선택 → 복사해 주세요.';
+      }
+    }
+
+    /* ---------- 저장 직후 공유 알림창 ---------- */
+    function showSavePrompt(job) {
+      lastSavedJob = job;
+      document.getElementById('savePromptSub').textContent = `${shortWhen(job)} · ${job.item} — 팀 단톡방에 알릴까요?`;
+      document.getElementById('savePrompt').classList.add('show');
+      if (savePromptTimer) clearTimeout(savePromptTimer);
+      savePromptTimer = setTimeout(hideSavePrompt, 20000);
+    }
+
+    function hideSavePrompt() {
+      document.getElementById('savePrompt').classList.remove('show');
+      if (savePromptTimer) { clearTimeout(savePromptTimer); savePromptTimer = null; }
+    }
+
+    function shareLastSaved() {
+      const job = lastSavedJob;
+      hideSavePrompt();
+      if (job) shareJob(job);
+    }
+
+    document.getElementById('pinInput').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') unlockApp();
+    });
+    document.getElementById('myTechInput').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') unlockApp();
+    });
+
+    document.getElementById('toastClose').addEventListener('click', hideToast);
+    document.getElementById('toastView').addEventListener('click', () => {
+      const job = toastJobs[0];
+      hideToast();
+      if (job) focusJob(job);
+    });
+
+    initLock();
+  </script>
+</body>
+</html>

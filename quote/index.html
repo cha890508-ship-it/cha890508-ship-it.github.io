@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🧮 자동 견적 계산기 (금액 바로 확인) | 명장프로</title>
+<meta name="description" content="품목만 고르면 예상 금액이 바로 나옵니다. 벽걸이 TV·무타공·세탁기·건조기·냉장고 설치 견적을 문자·카톡으로 바로 보내세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="🧮 자동 견적 계산기 (금액 바로 확인)">
+<meta property="og:description" content="품목만 고르면 예상 금액이 바로 나옵니다 · 10년 경력 명장프로 · 경기 북부·서울 북부 출장">
+<meta property="og:image" content="https://cha890508-ship-it.github.io/quote/logo.png">
+<meta property="og:url" content="https://cha890508-ship-it.github.io/quote/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="logo.png">
+<style>
+  :root {
+    --navy: #0B2559;
+    --navy-soft: #EEF3FF;
+    --bg: #F4F6FA;
+    --card: #FFFFFF;
+    --text: #111827;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --accent: #2563EB;
+    --danger: #DC2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --card: #151E32;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+      --border: #263147;
+      --navy-soft: #1E293B;
+      --accent: #60A5FA;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: calc(130px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 18px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+  .header img {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .header-title { font-size: 18px; font-weight: 700; margin: 0; }
+  .header-sub { font-size: 13px; color: #CBD5E1; margin: 2px 0 0; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .step-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .back-btn {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .step-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--navy-soft);
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+
+  .cta-hero {
+    background: linear-gradient(135deg, #0B2559 0%, #1D4ED8 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-bottom: 14px;
+  }
+  .cta-hero h2 { margin: 0 0 8px; font-size: 20px; }
+  .cta-hero p { margin: 0 0 18px; font-size: 14px; color: #E2E8F0; }
+  .btn-hero {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: #fff;
+    color: #0B2559;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .sec-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+  .sec-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
+
+  .cat-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .cat-tab {
+    flex: 1;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+  .cat-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .seg-row { display: flex; gap: 6px; margin-bottom: 12px; }
+  .seg-btn {
+    flex: 1;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+  }
+
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+  .opt-btn .sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .opt-btn .price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-left: 10px;
+  }
+  .opt-btn.active-pick {
+    border-color: var(--navy);
+    background: var(--navy-soft);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    .opt-btn.active-pick { border-color: var(--accent); }
+  }
+
+  .add-action-bar {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+  .btn-add {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--navy);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-add:disabled {
+    background: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  .cart-pill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg);
+    padding: 9px 11px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .cart-del {
+    border: none;
+    background: none;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .dist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    margin-top: 10px;
+  }
+  .dist-ctrl { display: flex; align-items: center; gap: 10px; }
+  .step-btn {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .summary-box {
+    background: var(--navy-soft);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .sum-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .sum-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 8px;
+    font-weight: 800;
+    font-size: 15.5px;
+  }
+  .sum-total .num { font-size: 21px; color: var(--navy); }
+  @media (prefers-color-scheme: dark) { .sum-total .num { color: var(--accent); } }
+
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block; font-size: 12px; font-weight: 600;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .field input {
+    width: 100%; padding: 10px 12px;
+    border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+    font-size: 14px; font-family: inherit;
+  }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    /* GitHub Pages에는 Netlify 배지가 없으므로 아래 여백을 기본값으로 되돌린다. */
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .bottom-inner {
+    max-width: 720px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .b-price-label { font-size: 11.5px; color: var(--muted); }
+  .b-price { font-size: 19px; font-weight: 800; color: var(--navy); }
+  @media (prefers-color-scheme: dark) { .b-price { color: var(--accent); } }
+  .btn-main {
+    padding: 12px 18px; border-radius: 12px; border: none;
+    background: var(--navy); color: #fff;
+    font-size: 14.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .btn-sub {
+    padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <img src="logo.png" alt="명장프로">
+    <div>
+      <h1 class="header-title">명장프로 가전 설치 · 자동 견적</h1>
+      <p class="header-sub">10년 이상 경력 · 경기 북부 · 서울 북부 출장</p>
+    </div>
+  </div>
+
+  <!-- 1단계: 첫 화면 -->
+  <div id="step1" class="screen active">
+    <div class="cta-hero">
+      <h2>클릭 몇 번으로 바로 견적 확인</h2>
+      <p>원하는 항목을 누른 뒤 '추가하기'를 눌러 견적에 담고, 다음 창에서 추가 항목까지 한 번에 계산해 보세요.</p>
+      <button type="button" class="btn-hero" onclick="goStep(2)">🧮 견적 하러 가기 →</button>
+    </div>
+    <div class="card">
+      <h3 class="sec-title">이용 방법</h3>
+      <p class="sec-desc" style="margin-bottom:0;">
+        1. 항목 클릭 후 <b>추가하기</b> → 2. 다음 창에서 추가 항목 클릭 후 <b>추가하기</b> → 3. 최종 견적 확인
+      </p>
+    </div>
+  </div>
+
+  <!-- 2단계: 기본 품목 선택 -->
+  <div id="step2" class="screen">
+    <div class="step-bar">
+      <button type="button" class="back-btn" onclick="goStep(1)">← 처음</button>
+      <span class="step-pill">1단계 · 기본 설치 품목</span>
+    </div>
+
+    <div class="cat-tabs">
+      <button type="button" class="cat-tab active" data-tab="tv" onclick="switchTab('tv')">TV 벽걸이</button>
+      <button type="button" class="cat-tab" data-tab="notap" onclick="switchTab('notap')">무타공 TV</button>
+      <button type="button" class="cat-tab" data-tab="app" onclick="switchTab('app')">냉장고·세탁기</button>
+    </div>
+
+    <div id="tab-tv" class="card">
+      <h2 class="sec-title">TV 방문(벽걸이) 설치 크기</h2>
+      <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요</p>
+      <div class="opt-list" id="tvSizeList"></div>
+      <div class="add-action-bar">
+        <button type="button" class="btn-add" id="addMainBtnTv" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
+      </div>
+    </div>
+
+    <div id="tab-notap" class="card" style="display:none;">
+      <h2 class="sec-title">무타공 TV 설치 (콘크리트 벽 기준)</h2>
+      <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요</p>
+      <div class="seg-row" id="notapSeg">
+        <button type="button" class="seg-btn active" data-kind="center">중앙단자 기본형</button>
+        <button type="button" class="seg-btn" data-kind="bottom">하단무타공</button>
+      </div>
+      <div class="opt-list" id="notapSizeList"></div>
+      <div class="add-action-bar">
+        <button type="button" class="btn-add" id="addMainBtnNotap" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
+      </div>
+    </div>
+
+    <div id="tab-app" class="card" style="display:none;">
+      <h2 class="sec-title">냉장고 · 세탁기/건조기</h2>
+      <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요.<br>이전 설치 거리비는 목록 맨 아래에서 10km 단위로 조절할 수 있어요.</p>
+      <div class="opt-list" id="appList"></div>
+      <div class="add-action-bar">
+        <button type="button" class="btn-add" id="addMainBtnApp" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
+      </div>
+
+      <div class="dist-row" style="margin-top:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:700;">거리비</div>
+          <div style="font-size:12px;color:var(--muted);white-space:nowrap;">10km마다 20,000원</div>
+        </div>
+        <div class="dist-ctrl">
+          <button type="button" class="step-btn" onclick="chgDist(-1)">-</button>
+          <span id="distVal" style="font-weight:800;min-width:44px;text-align:center;">0km</span>
+          <button type="button" class="step-btn" onclick="chgDist(1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="cartCardStep2" style="display:none;">
+      <h3 class="sec-title" style="font-size:14.5px;">담긴 기본 품목</h3>
+      <div class="cart-pill-list" id="cartListStep2"></div>
+    </div>
+  </div>
+
+  <!-- 3단계: 추가 항목 창 -->
+  <div id="step3" class="screen">
+    <div class="step-bar">
+      <button type="button" class="back-btn" onclick="goStep(2)">← 품목 다시 보기</button>
+      <span class="step-pill">2단계 · 추가 항목</span>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title">추가 항목 선택</h2>
+      <p class="sec-desc">원하는 추가 항목을 클릭한 뒤 '추가하기'를 눌러 주세요</p>
+      <div class="opt-list" id="addonList"></div>
+      <div class="add-action-bar">
+        <button type="button" class="btn-add" id="addAddonBtn" onclick="commitAddonPick()" disabled>추가 항목을 먼저 선택해 주세요</button>
+      </div>
+
+      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">💡 거리비는 1단계 '냉장고·세탁기' 탭 맨 아래에서 조절할 수 있어요.</p>
+    </div>
+
+    <div class="card" id="cartCardStep3" style="display:none;">
+      <h3 class="sec-title" style="font-size:14.5px;">담긴 추가 항목</h3>
+      <div class="cart-pill-list" id="cartListStep3"></div>
+    </div>
+  </div>
+
+  <!-- 4단계: 최종 견적 결과 -->
+  <div id="step4" class="screen">
+    <div class="step-bar">
+      <button type="button" class="back-btn" onclick="goStep(3)">← 추가 항목 수정</button>
+      <span class="step-pill">3단계 · 최종 견적 확인</span>
+    </div>
+
+    <div class="card">
+      <h2 class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
+        선택 내역 및 예상 견적
+        <button type="button" onclick="resetAll()" style="font-size:12px;border:none;background:none;color:var(--muted);cursor:pointer;">처음부터</button>
+      </h2>
+      <div class="summary-box" id="summaryBox"></div>
+      <div class="field">
+        <label>방문 지역 (예: 의정부시 신곡동)</label>
+        <input type="text" id="inArea" placeholder="시·구·동 입력">
+      </div>
+      <div class="field">
+        <label>연락받으실 번호</label>
+        <input type="tel" id="inPhone" placeholder="010-0000-0000">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label>희망 날짜</label>
+        <input type="text" id="inDate" placeholder="예: 이번 주 토요일 오전">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar" id="bottomBar" style="display:none;">
+  <div class="bottom-inner">
+    <div>
+      <div class="b-price-label" id="bottomCount">담긴 항목 0건</div>
+      <div class="b-price" id="totalBar">0원</div>
+    </div>
+    <div style="display:flex;gap:8px;" id="bottomActions"></div>
+  </div>
+</div>
+
+<div id="copyModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:40;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:var(--card);border-radius:16px;padding:18px;max-width:420px;width:100%;border:1px solid var(--border);">
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px;">견적 내역 보내기</div>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">아래 내역을 길게 눌러 복사한 뒤 카톡이나 문자로 붙여넣어 보내 주세요.</p>
+    <pre id="copyText" style="white-space:pre-wrap;word-break:break-word;background:var(--bg);padding:12px;border-radius:10px;font-size:13px;font-family:inherit;margin:0 0 12px;user-select:text;-webkit-user-select:text;"></pre>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a id="smsLink" href="sms:01030932007" class="btn-main" style="flex:1;text-align:center;background:#16A34A;">📩 문자로 보내기</a>
+      <a href="https://open.kakao.com/o/sAwvZKZi" class="btn-main" style="flex:1;text-align:center;">💬 카톡 보내기</a>
+      <button type="button" onclick="document.getElementById('copyModal').style.display='none'" class="btn-sub" style="width:100%;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TV_PRICES = {
+    wall: [
+      { id: 'tv-w-65', name: 'TV 방문(벽걸이) · 65인치 이하', label: '65인치 이하', price: 70000 },
+      { id: 'tv-w-75', name: 'TV 방문(벽걸이) · 75인치 이하', label: '75인치 이하', price: 100000 },
+      { id: 'tv-w-90', name: 'TV 방문(벽걸이) · 90인치 이하', label: '90인치 이하', price: 150000 }
+    ]
+  };
+
+  const NOTAP_PRICES = {
+    center: [
+      { id: 'nt-c-65', name: '무타공 중앙단자 · 65인치 이하', label: '65인치 이하', price: 210000 },
+      { id: 'nt-c-70', name: '무타공 중앙단자 · 70인치 이상', label: '70인치 이상', price: 240000 },
+      { id: 'nt-c-80', name: '무타공 중앙단자 · 80인치 이상', label: '80인치 이상', price: 270000 }
+    ],
+    bottom: [
+      { id: 'nt-b-65', name: '하단무타공 · 65인치 이하', label: '65인치 이하', price: 280000 },
+      { id: 'nt-b-70', name: '하단무타공 · 70인치 이상', label: '70인치 이상', price: 310000 },
+      { id: 'nt-b-80', name: '하단무타공 · 80인치 이상', label: '80인치 이상', price: 340000 }
+    ]
+  };
+
+  const APPLIANCES = [
+    { id: 'ref-s-v', name: '냉장고 650L 이하 · 방문 설치', sub: '일반 방문 설치', price: 50000 },
+    { id: 'ref-s-m', name: '냉장고 650L 이하 · 이전 설치', sub: '10km 이내 기준 · 철거 및 재설치', price: 130000 },
+    { id: 'ref-l-v', name: '냉장고 650L 이상 · 방문 설치', sub: '양문형·대용량', price: 70000 },
+    { id: 'ref-l-m', name: '냉장고 650L 이상 · 이전 설치', sub: '10km 이내 기준 · 철거 및 재설치', price: 150000 },
+    { id: 'wash-v', name: '세탁기·건조기 직렬 · 방문 설치', sub: '직렬 설치 기준', price: 110000 },
+    { id: 'wash-m', name: '세탁기·건조기 직렬 · 이전 설치', sub: '10km 이내 기준 · 철거 및 재설치', price: 190000 }
+  ];
+
+  const ADDONS = [
+    { id: 'tv-m-65', name: 'TV 이전 설치 · 65인치 이하', sub: '철거 및 이동 재설치', price: 130000 },
+    { id: 'tv-m-75', name: 'TV 이전 설치 · 75인치 이하', sub: '철거 및 이동 재설치', price: 180000 },
+    { id: 'tv-m-90', name: 'TV 이전 설치 · 90인치 이하', sub: '철거 및 이동 재설치', price: 260000 },
+    { id: 'mat-fix', name: '벽걸이 자재 (고정형)', sub: '자재 추가 주문 시', price: 50000 },
+    { id: 'mat-rot', name: '벽걸이 자재 (회전형)', sub: '자재 추가 주문 시', price: 80000 },
+    { id: 'sb', name: '사운드바 무타공 설치', sub: 'TV 하단 깔끔 시공', price: 50000 },
+    { id: 'ai', name: 'AI 스피커 설치', sub: '서비스 개념 시공', price: 25000 },
+    { id: 'fakewall', name: '가벽 추가 (빈벽)', sub: '콘크리트가 아닌 벽일 때', price: 70000 },
+    { id: 'plywood', name: '합판 보강', sub: '벽면 보강 필요 시', price: 60000 },
+    { id: 'ladder', name: '사다리차', sub: '고층 운반 필요 시', price: 70000 },
+    { id: 'sky', name: '스카이차', sub: '고소 작업 필요 시', price: 130000 }
+  ];
+
+  let currentStep = 1;
+  let tvType = 'wall';
+  let notapKind = 'center';
+  let distUnits = 0;
+
+  let pendingMain = null;
+  let pendingAddon = null;
+  const cartMain = [];
+  const cartAddon = [];
+
+  function formatWon(n) { return n.toLocaleString('ko-KR') + '원'; }
+
+  function goStep(step) {
+    currentStep = step;
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + step).classList.add('active');
+    const bar = document.getElementById('bottomBar');
+    const acts = document.getElementById('bottomActions');
+    if (step === 1) {
+      bar.style.display = 'none';
+    } else {
+      bar.style.display = 'block';
+      if (step === 2) {
+        acts.innerHTML = `<button type="button" class="btn-main" onclick="goStep(3)">다음: 추가 항목 →</button>`;
+      } else if (step === 3) {
+        acts.innerHTML = `<button type="button" class="btn-main" onclick="goStep(4)">견적 결과 보기 →</button>`;
+      } else if (step === 4) {
+        acts.innerHTML = `<button type="button" class="btn-sub" onclick="sendSmsOrCopy()">견적 보내기</button><a href="tel:01030932007" class="btn-main">전화 문의</a>`;
+        renderSummary();
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function switchTab(tab) {
+    pendingMain = null;
+    updateAddMainBtns();
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    document.getElementById('tab-tv').style.display = tab === 'tv' ? 'block' : 'none';
+    document.getElementById('tab-notap').style.display = tab === 'notap' ? 'block' : 'none';
+    document.getElementById('tab-app').style.display = tab === 'app' ? 'block' : 'none';
+    renderTvSizes();
+    renderNotapSizes();
+    renderApps();
+  }
+
+  function updateAddMainBtns() {
+    ['addMainBtnTv', 'addMainBtnNotap', 'addMainBtnApp'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (!pendingMain) {
+        btn.disabled = true;
+        btn.textContent = '항목을 먼저 선택해 주세요';
+      } else {
+        btn.disabled = false;
+        btn.textContent = `+ ${pendingMain.name} 추가하기`;
+      }
+    });
+  }
+
+  function updateAddAddonBtn() {
+    const btn = document.getElementById('addAddonBtn');
+    if (!pendingAddon) {
+      btn.disabled = true;
+      btn.textContent = '추가 항목을 먼저 선택해 주세요';
+    } else {
+      btn.disabled = false;
+      btn.textContent = `+ ${pendingAddon.name} 추가하기`;
+    }
+  }
+
+  function commitMainPick() {
+    if (!pendingMain) return;
+    cartMain.push({ ...pendingMain, uid: Date.now() + Math.random() });
+    pendingMain = null;
+    updateAddMainBtns();
+    renderTvSizes();
+    renderNotapSizes();
+    renderApps();
+    renderCarts();
+    updateTotal();
+  }
+
+  function commitAddonPick() {
+    if (!pendingAddon) return;
+    cartAddon.push({ ...pendingAddon, uid: Date.now() + Math.random() });
+    pendingAddon = null;
+    updateAddAddonBtn();
+    renderAddons();
+    renderCarts();
+    updateTotal();
+  }
+
+  function removeCartItem(type, idx) {
+    if (type === 'main') cartMain.splice(idx, 1);
+    else cartAddon.splice(idx, 1);
+    renderCarts();
+    updateTotal();
+  }
+
+  function renderCarts() {
+    const c2 = document.getElementById('cartCardStep2');
+    const l2 = document.getElementById('cartListStep2');
+    c2.style.display = cartMain.length ? 'block' : 'none';
+    l2.innerHTML = cartMain.map((it, i) => `
+      <div class="cart-row">
+        <span><b>${it.name}</b> · ${formatWon(it.price)}</span>
+        <button type="button" class="cart-del" onclick="removeCartItem('main', ${i})">삭제</button>
+      </div>
+    `).join('');
+
+    const c3 = document.getElementById('cartCardStep3');
+    const l3 = document.getElementById('cartListStep3');
+    c3.style.display = cartAddon.length ? 'block' : 'none';
+    l3.innerHTML = cartAddon.map((it, i) => `
+      <div class="cart-row">
+        <span><b>${it.name}</b> · +${formatWon(it.price)}</span>
+        <button type="button" class="cart-del" onclick="removeCartItem('addon', ${i})">삭제</button>
+      </div>
+    `).join('');
+  }
+
+  function renderTvSizes() {
+    const box = document.getElementById('tvSizeList');
+    box.innerHTML = '';
+    TV_PRICES[tvType].forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (pendingMain && pendingMain.id === item.id ? ' active-pick' : '');
+      btn.innerHTML = `<span>${item.label}</span><span class="price">${formatWon(item.price)}</span>`;
+      btn.onclick = () => {
+        pendingMain = (pendingMain && pendingMain.id === item.id) ? null : item;
+        updateAddMainBtns();
+        renderTvSizes();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function renderNotapSizes() {
+    const box = document.getElementById('notapSizeList');
+    box.innerHTML = '';
+    NOTAP_PRICES[notapKind].forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (pendingMain && pendingMain.id === item.id ? ' active-pick' : '');
+      btn.innerHTML = `<span>${item.label}</span><span class="price">${formatWon(item.price)}</span>`;
+      btn.onclick = () => {
+        pendingMain = (pendingMain && pendingMain.id === item.id) ? null : item;
+        updateAddMainBtns();
+        renderNotapSizes();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function renderApps() {
+    const box = document.getElementById('appList');
+    box.innerHTML = '';
+    APPLIANCES.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (pendingMain && pendingMain.id === item.id ? ' active-pick' : '');
+      btn.innerHTML = `<span>${item.name}<span class="sub">${item.sub}</span></span><span class="price">${formatWon(item.price)}</span>`;
+      btn.onclick = () => {
+        pendingMain = (pendingMain && pendingMain.id === item.id) ? null : item;
+        updateAddMainBtns();
+        renderApps();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function renderAddons() {
+    const box = document.getElementById('addonList');
+    box.innerHTML = '';
+    ADDONS.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn' + (pendingAddon && pendingAddon.id === item.id ? ' active-pick' : '');
+      btn.innerHTML = `<span>${item.name}<span class="sub">${item.sub}</span></span><span class="price">+${formatWon(item.price)}</span>`;
+      btn.onclick = () => {
+        pendingAddon = (pendingAddon && pendingAddon.id === item.id) ? null : item;
+        updateAddAddonBtn();
+        renderAddons();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  document.querySelectorAll('#tvTypeSeg .seg-btn').forEach(b => {
+    b.onclick = () => {
+      tvType = b.dataset.type;
+      pendingMain = null;
+      updateAddMainBtns();
+      document.querySelectorAll('#tvTypeSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+      renderTvSizes();
+    };
+  });
+
+  document.querySelectorAll('#notapSeg .seg-btn').forEach(b => {
+    b.onclick = () => {
+      notapKind = b.dataset.kind;
+      pendingMain = null;
+      updateAddMainBtns();
+      document.querySelectorAll('#notapSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+      renderNotapSizes();
+    };
+  });
+
+  function chgDist(d) {
+    distUnits = Math.max(0, distUnits + d);
+    document.getElementById('distVal').textContent = (distUnits * 10) + 'km';
+    updateTotal();
+  }
+
+  function getAllItems() {
+    const items = [...cartMain, ...cartAddon];
+    if (distUnits > 0) items.push({ name: `거리비 (${distUnits * 10}km)`, price: distUnits * 20000 });
+    return items;
+  }
+
+  function updateTotal() {
+    const items = getAllItems();
+    const total = items.reduce((s, i) => s + i.price, 0);
+    document.getElementById('bottomCount').textContent = `담긴 항목 ${items.length}건`;
+    document.getElementById('totalBar').textContent = formatWon(total) + ' ~';
+    if (currentStep === 4) renderSummary();
+    return total;
+  }
+
+  function renderSummary() {
+    const items = getAllItems();
+    const total = items.reduce((s, i) => s + i.price, 0);
+    let html = '';
+    if (items.length === 0) {
+      html = '<div class="sum-row"><span>담긴 항목이 없습니다</span><span>0원</span></div>';
+    } else {
+      items.forEach(it => {
+        html += `<div class="sum-row"><span>${it.name}</span><span>${formatWon(it.price)}</span></div>`;
+      });
+    }
+    html += `<div class="sum-total"><span>예상 합계</span><span class="num">${formatWon(total)} ~</span></div>`;
+    html += `<div style="font-size:11.5px;color:var(--muted);margin-top:6px;">※ 현장 상황에 따라 추가 비용이 발생할 수 있습니다.</div>`;
+    document.getElementById('summaryBox').innerHTML = html;
+  }
+
+  function resetAll() {
+    cartMain.length = 0;
+    cartAddon.length = 0;
+    pendingMain = null;
+    pendingAddon = null;
+    distUnits = 0;
+    document.getElementById('distVal').textContent = '0km';
+    updateAddMainBtns();
+    updateAddAddonBtn();
+    renderTvSizes();
+    renderNotapSizes();
+    renderApps();
+    renderAddons();
+    renderCarts();
+    updateTotal();
+    goStep(1);
+  }
+
+  function buildQuoteText() {
+    const items = getAllItems();
+    const total = items.reduce((s, i) => s + i.price, 0);
+    const area = document.getElementById('inArea').value.trim();
+    const phone = document.getElementById('inPhone').value.trim();
+    const date = document.getElementById('inDate').value.trim();
+    return [
+      '[명장프로 간편 자동 견적]',
+      ...items.map(i => `- ${i.name}: ${formatWon(i.price)}`),
+      `예상 합계: ${formatWon(total)} ~`,
+      area ? `방문 지역: ${area}` : '',
+      phone ? `연락처: ${phone}` : '',
+      date ? `희망 일정: ${date}` : ''
+    ].filter(Boolean).join('\n');
+  }
+
+  function sendSmsOrCopy() {
+    const text = buildQuoteText();
+    document.getElementById('copyText').textContent = text;
+    document.getElementById('smsLink').href = 'sms:01030932007?body=' + encodeURIComponent(text);
+    document.getElementById('copyModal').style.display = 'flex';
+  }
+
+  renderTvSizes();
+  renderNotapSizes();
+  renderApps();
+  renderAddons();
+  updateTotal();
+</script>
+</body>
+</html>
