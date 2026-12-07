@@ -659,7 +659,39 @@
       resize: vertical;
     }
 
-    .job-card.flash { animation: jobFlash 1.8s ease; }
+    /* ---------- 팀 공지 ---------- */
+    .notice-board { margin-bottom: 14px; }
+    .notice-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #F59E0B;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .notice-card + .notice-card { margin-top: 10px; }
+    .notice-title { font-size: 15px; font-weight: 800; line-height: 1.35; }
+    .notice-body { font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+    .notice-meta { font-size: 11.5px; color: var(--muted); }
+    .notice-empty { font-size: 12.5px; color: var(--muted); padding: 2px 2px 4px; }
+
+    /* ---------- 카톡 공유 버튼 ---------- */
+    .btn-kakao {
+      background: #FEE500;
+      color: #3C1E1E;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+    .action-btn.kakao { background: #FEE500; color: #3C1E1E; border-color: #FEE500; font-weight: 800; }
+
+    .job-card.flash, .notice-card.flash { animation: jobFlash 1.8s ease; }
     @keyframes jobFlash {
       0% { box-shadow: 0 0 0 4px #FBBF24; }
       100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
@@ -727,6 +759,15 @@
 
   <main class="container">
     <div class="notice-bar" id="noticeBar"></div>
+
+    <section class="card notice-board" id="noticeBoard">
+      <div class="section-head">
+        <div class="section-title">📢 팀 공지</div>
+        <button class="icon-btn" type="button" onclick="openNoticeModal()">+ 공지 쓰기</button>
+      </div>
+      <div id="noticeList"></div>
+    </section>
+
     <div class="tabs">
       <button class="tab-btn active" id="tabCal" onclick="setView('calendar')">📅 달력 보기</button>
       <button class="tab-btn" id="tabList" onclick="setView('list')">📋 전체 목록</button>
@@ -777,24 +818,48 @@
   </div>
 
   <div class="save-prompt" id="savePrompt" role="dialog" aria-live="polite">
-    <div class="save-prompt-title">✅ 일정이 저장됐어요!</div>
+    <div class="save-prompt-title" id="savePromptTitle">✅ 일정이 저장됐어요!</div>
     <div class="save-prompt-sub" id="savePromptSub">팀 단톡방에 알릴까요?</div>
-    <div class="save-prompt-actions">
-      <button type="button" class="btn-primary" onclick="shareLastSaved()">📢 팀에 공유하기</button>
-      <button type="button" class="btn-secondary" onclick="hideSavePrompt()">닫기</button>
+    <div class="save-prompt-actions" style="flex-direction:column; align-items:stretch; gap:8px;">
+      <button type="button" class="btn-kakao" onclick="shareLastSaved()">💬 카톡방에 공유하기</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-secondary" style="flex:1; text-align:center;" onclick="copyLastSaved()">📋 문구 복사</button>
+        <button type="button" class="btn-secondary" style="flex:1; text-align:center;" onclick="hideSavePrompt()">닫기</button>
+      </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="shareBackdrop" onclick="if(event.target===this) closeShareModal()">
     <div class="modal" style="max-width:480px;">
       <div class="modal-head">
-        <div class="modal-title">📢 팀에 공유</div>
+        <div class="modal-title">💬 카톡 공유</div>
         <button type="button" class="icon-btn" onclick="closeShareModal()">닫기</button>
       </div>
       <p class="share-hint" id="shareHint">아래 문구를 복사해서 팀 단톡방에 붙여 넣으세요.</p>
       <textarea class="share-text" id="shareText" rows="8" readonly onclick="this.select()"></textarea>
-      <button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="copyShareText(false)">📋 문구 복사</button>
+      <button type="button" class="btn-primary" style="width:100%;margin-top:10px;" onclick="copyShareText()">📋 문구 복사</button>
       <div class="lock-err" id="shareErr" style="text-align:center;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="noticeBackdrop" onclick="if(event.target===this) closeNoticeModal()">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-head">
+        <div class="modal-title" id="noticeModalTitle">📢 팀 공지 쓰기</div>
+        <button type="button" class="icon-btn" onclick="closeNoticeModal()">닫기</button>
+      </div>
+      <form id="noticeForm" onsubmit="saveNotice(event)">
+        <input type="hidden" id="nEditId" />
+        <div class="field">
+          <label>공지 제목 *</label>
+          <input type="text" id="nTitle" placeholder="예: 내일 오전 9시 안전교육 있습니다" required />
+        </div>
+        <div class="field">
+          <label>내용</label>
+          <textarea id="nBody" rows="6" placeholder="팀원들이 알아야 할 내용을 적어 주세요. (선택)"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">공지 올리기</button>
+      </form>
     </div>
   </div>
 
@@ -913,6 +978,7 @@
     const PUSH_TABLE = 'push_subscriptions';
     const VAPID_PUBLIC_KEY = 'BDZ61Up8Mbhz2XSCX7ZNm_1mV-1Eh5u1fwpgMFtwQhhALX6cx3kDiaPQq4xCccMcCNctBu-j4lb2yVK3U1PjnmU';
     const EDGE_PUSH_URL = `${SUPABASE_URL}/functions/v1/team-push`;
+    const SCHEDULE_URL = 'https://cha890508-ship-it.github.io/team/';
 
     const PIN_DEFAULT = '2007';
     const LS_PIN = 'mj_team_pin';
@@ -1013,9 +1079,19 @@
         phone: row.phone || '',
         price: row.price || '',
         memo: row.memo || '',
-        status: row.status === 'done' ? 'done' : 'planned',
+        status: row.status === 'done' ? 'done' : row.status === 'notice' ? 'notice' : 'planned',
         updated_at: Number(row.updated_at || 0)
       };
+    }
+
+    /* 공지는 같은 표(team_schedules)에 status='notice'로 저장합니다. 스키마를 바꾸지 않고
+       기존 일정 데이터와 섞이지 않도록 일정 화면에서는 모두 걸러냅니다. */
+    function isNotice(row) { return Boolean(row) && row.status === 'notice'; }
+
+    function scheduleJobs() { return JOBS.filter(j => !isNotice(j)); }
+
+    function noticeJobs() {
+      return JOBS.filter(isNotice).slice().sort((a, b) => b.updated_at - a.updated_at);
     }
 
     function signature() {
@@ -1059,7 +1135,7 @@
         const old = prevMap.get(job.id);
         if (!old) {
           if (MY_CHANGES.has(job.id)) continue;
-          changes.push({ job, type: 'added' });
+          changes.push({ job, type: isNotice(job) ? 'notice' : 'added' });
           continue;
         }
         if (old.status !== job.status) {
@@ -1073,9 +1149,12 @@
       const lines = changes.slice(0, 3).map(changeLine);
       if (changes.length > 3) lines.push(`외 ${changes.length - 3}건 더 있어요`);
       const added = changes.filter(c => c.type === 'added').length;
-      const title = added === changes.length
-        ? '🔔 새 일정이 올라왔어요'
-        : (added > 0 ? '🔔 팀 일정이 바뀌었어요' : '🔔 시공 상태가 바뀌었어요');
+      const noticeCount = changes.filter(c => c.type === 'notice').length;
+      const title = noticeCount === changes.length
+        ? '📢 새 공지가 올라왔어요'
+        : added === changes.length
+          ? '🔔 새 일정이 올라왔어요'
+          : (added > 0 ? '🔔 팀 일정이 바뀌었어요' : '🔔 시공 상태가 바뀌었어요');
 
       showToast({ title, lines, jobs: changes.map(c => c.job) });
       // 푸시를 켜 둔 기기에는 서버(Web Push)가 알림을 보내므로 여기서 또 띄우지 않습니다.
@@ -1085,6 +1164,7 @@
     function changeLine(c) {
       const j = c.job;
       const who = j.tech ? ` (${j.tech})` : '';
+      if (c.type === 'notice') return `새 공지 · ${j.item}${who}`;
       const label = c.type === 'added' ? '새 일정' : c.type === 'done' ? '시공 완료' : '완료 취소';
       return `${label} · ${shortWhen(j)} · ${j.item}${who}`;
     }
@@ -1294,8 +1374,9 @@
     }
 
     function visibleJobs() {
-      if (techFilter === 'all') return JOBS;
-      return JOBS.filter(j => (j.tech || '') === techFilter);
+      const base = scheduleJobs();
+      if (techFilter === 'all') return base;
+      return base.filter(j => (j.tech || '') === techFilter);
     }
 
     function renderStats(jobs) {
@@ -1316,7 +1397,7 @@
     function renderTechFilter() {
       const wrap = document.getElementById('techFilter');
       const names = [];
-      JOBS.forEach(j => {
+      scheduleJobs().forEach(j => {
         const t = (j.tech || '').trim();
         if (t && !names.includes(t)) names.push(t);
       });
@@ -1465,10 +1546,16 @@
       actions.appendChild(editBtn);
 
       const shareBtn = document.createElement('button');
-      shareBtn.className = 'action-btn';
-      shareBtn.textContent = '📢 공유';
-      shareBtn.onclick = () => shareJob(job);
+      shareBtn.className = 'action-btn kakao';
+      shareBtn.textContent = '💬 카톡 공유';
+      shareBtn.onclick = () => shareItem(job);
       actions.appendChild(shareBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'action-btn';
+      copyBtn.textContent = '📋 복사';
+      copyBtn.onclick = () => copyItem(job);
+      actions.appendChild(copyBtn);
 
       const delBtn = document.createElement('button');
       delBtn.className = 'action-btn' + (pendingDeleteId === job.id ? ' del-confirm' : '');
@@ -1486,6 +1573,82 @@
 
       card.appendChild(actions);
       return card;
+    }
+
+    function createNoticeCard(n) {
+      const card = document.createElement('div');
+      card.className = 'notice-card';
+      card.dataset.id = n.id;
+
+      const title = document.createElement('div');
+      title.className = 'notice-title';
+      title.textContent = `📢 ${n.item || '공지'}`;
+      card.appendChild(title);
+
+      if (n.memo) {
+        const body = document.createElement('div');
+        body.className = 'notice-body';
+        body.textContent = n.memo;
+        card.appendChild(body);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'notice-meta';
+      meta.textContent = `${n.tech ? n.tech + ' · ' : ''}${shareDate(n.date)}`;
+      card.appendChild(meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'job-actions';
+
+      const shareBtn = document.createElement('button');
+      shareBtn.className = 'action-btn kakao';
+      shareBtn.textContent = '💬 카톡 공유';
+      shareBtn.onclick = () => shareItem(n);
+      actions.appendChild(shareBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'action-btn';
+      copyBtn.textContent = '📋 복사';
+      copyBtn.onclick = () => copyItem(n);
+      actions.appendChild(copyBtn);
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'action-btn';
+      editBtn.textContent = '수정';
+      editBtn.onclick = () => openNoticeModal(n);
+      actions.appendChild(editBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'action-btn' + (pendingDeleteId === n.id ? ' del-confirm' : '');
+      delBtn.textContent = pendingDeleteId === n.id ? '한 번 더 누르면 삭제' : '삭제';
+      delBtn.onclick = () => {
+        if (pendingDeleteId === n.id) {
+          pendingDeleteId = null;
+          deleteJob(n.id);
+        } else {
+          pendingDeleteId = n.id;
+          renderAll();
+        }
+      };
+      actions.appendChild(delBtn);
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function renderNotices() {
+      const wrap = document.getElementById('noticeList');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      const list = noticeJobs();
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'notice-empty';
+        empty.textContent = '아직 올린 공지가 없어요. + 공지 쓰기로 팀에 알릴 소식을 올리면 바로 카톡방에 공유할 수 있어요.';
+        wrap.appendChild(empty);
+        return;
+      }
+      list.forEach(n => wrap.appendChild(createNoticeCard(n)));
     }
 
     function renderDayList(jobs) {
@@ -1538,6 +1701,7 @@
     function renderAll() {
       const jobs = visibleJobs();
       lastSig = signature();
+      renderNotices();
       renderStats(jobs);
       renderTechFilter();
       renderCalendar(jobs);
@@ -1593,6 +1757,53 @@
     }
 
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    /* ---------- 팀 공지 쓰기/수정 ---------- */
+    function openNoticeModal(notice) {
+      document.getElementById('noticeModalTitle').textContent = notice ? '📢 팀 공지 수정' : '📢 팀 공지 쓰기';
+      document.getElementById('nEditId').value = notice ? notice.id : '';
+      document.getElementById('nTitle').value = notice ? (notice.item || '') : '';
+      document.getElementById('nBody').value = notice ? (notice.memo || '') : '';
+      document.getElementById('noticeBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('nTitle').focus(), 200);
+    }
+
+    function closeNoticeModal() {
+      document.getElementById('noticeBackdrop').classList.remove('open');
+    }
+
+    function saveNotice(e) {
+      e.preventDefault();
+      const editId = document.getElementById('nEditId').value;
+      const existing = editId ? JOBS.find(j => j.id === editId) : null;
+      const title = document.getElementById('nTitle').value.trim();
+      if (!title) return;
+      const notice = {
+        id: editId || `notice_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+        date: existing ? existing.date : toYMD(new Date()),
+        time: '',
+        item: title,
+        area: '',
+        tech: existing ? (existing.tech || MY_TECH) : MY_TECH,
+        customer: '',
+        phone: '',
+        price: '',
+        memo: document.getElementById('nBody').value.trim(),
+        status: 'notice',
+        updated_at: Date.now()
+      };
+
+      if (existing) JOBS = JOBS.map(j => j.id === notice.id ? notice : j);
+      else JOBS.push(notice);
+      markMyChange(notice);
+      closeNoticeModal();
+      renderAll();
+      pushJob(notice);
+      if (!existing) {
+        sendTeamPush('📢 새 공지가 올라왔어요', `${title}${MY_TECH ? ' · ' + MY_TECH : ''}`, notice);
+      }
+      showSavePrompt(notice);
+    }
 
     function syncTimeChips() {
       const el = document.getElementById('fTime');
@@ -1723,6 +1934,18 @@
 
     function focusJob(job) {
       if (!job || !job.date) return;
+      if (isNotice(job)) {
+        renderAll();
+        let card = null;
+        document.querySelectorAll('#noticeList .notice-card').forEach(el => {
+          if (el.dataset.id === job.id) card = el;
+        });
+        if (card) {
+          card.classList.add('flash');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
       selectedDate = job.date;
       const [y, m] = job.date.split('-').map(Number);
       viewYear = y;
@@ -1905,7 +2128,10 @@
       }
     }
 
-    /* ---------- 공유 ---------- */
+    /* ---------- 카톡 공유 ---------- */
+    const SHARE_TITLE_JOB = '명장프로 팀 시공 일정';
+    const SHARE_TITLE_NOTICE = '명장프로 팀 공지';
+
     function shareDate(ymd) {
       if (!ymd) return '';
       const [y, m, d] = ymd.split('-').map(Number);
@@ -1916,26 +2142,86 @@
       return `${shareDate(job.date)} ${job.time || '시간 미정'}`;
     }
 
-    function buildShareText(job) {
-      const head = [shortWhen(job), job.item, job.area].filter(Boolean).join(' · ');
-      const lines = ['[명장프로 시공 일정]', head];
-      if (job.customer) lines.push(`고객: ${job.customer}`);
-      if (job.tech) lines.push(`담당: ${job.tech}`);
-      if (job.phone) lines.push(`연락처: ${job.phone}`);
-      if (job.memo) lines.push(`메모: ${job.memo.replace(/\s*\n+\s*/g, ' / ').trim()}`);
+    function buildJobShareText(job) {
+      const lines = ['[명장프로 일정]'];
+      lines.push(`📅 ${shortWhen(job)}`);
+      if (job.item) lines.push(`🔧 ${job.item}`);
+      if (job.area) lines.push(`📍 ${job.area}`);
+      if (job.tech) lines.push(`👷 담당 ${job.tech}`);
+      if (job.customer) lines.push(`👤 ${job.customer}`);
+      if (job.phone) lines.push(`📱 ${job.phone}`);
+      if (job.price) lines.push(`💰 ${job.price}`);
+      if (job.memo) lines.push(`📝 ${job.memo.replace(/\s*\n+\s*/g, ' / ').trim()}`);
+      lines.push('');
+      lines.push(`일정표 열기: ${SCHEDULE_URL}`);
       return lines.join('\n');
     }
 
-    async function shareJob(job) {
-      if (!job) return;
-      const text = buildShareText(job);
+    function buildNoticeShareText(n) {
+      const lines = ['[명장프로 공지]'];
+      if (n.item) lines.push(n.item.trim());
+      if (n.memo) lines.push(String(n.memo).trim());
+      lines.push('');
+      lines.push(`${n.tech ? n.tech + ' · ' : ''}${shareDate(n.date)}`);
+      lines.push(`일정표 열기: ${SCHEDULE_URL}`);
+      return lines.join('\n');
+    }
+
+    function buildShareText(item) {
+      return isNotice(item) ? buildNoticeShareText(item) : buildJobShareText(item);
+    }
+
+    /* 폰에서는 공유창(카톡 선택)을 바로 열고, PC 등에서는 복사 + 안내를 띄웁니다. */
+    async function shareItem(item) {
+      if (!item) return;
+      const text = buildShareText(item);
       if (navigator.share) {
         try {
-          await navigator.share({ title: '명장프로 시공 일정', text });
+          await navigator.share({ title: isNotice(item) ? SHARE_TITLE_NOTICE : SHARE_TITLE_JOB, text });
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
+      }
+      await copyItemText(text);
+    }
+
+    function copyItem(item) {
+      if (!item) return;
+      return copyItemText(buildShareText(item));
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function copyItemText(text) {
+      const ok = await copyToClipboard(text);
+      if (ok) {
+        showInfoToast('📋 복사되었습니다!', '카톡방에 붙여넣기 하세요.');
+        return;
       }
       openShareModal(text);
     }
@@ -1943,46 +2229,32 @@
     function openShareModal(text) {
       document.getElementById('shareText').value = text;
       document.getElementById('shareErr').textContent = '';
-      document.getElementById('shareHint').textContent = '아래 문구를 복사해서 팀 단톡방에 붙여 넣으세요.';
+      document.getElementById('shareHint').textContent = '자동 복사가 막혔어요. 문구를 길게 눌러 전체 선택 → 복사한 뒤 팀 단톡방에 붙여 넣으세요.';
       document.getElementById('shareBackdrop').classList.add('open');
-      copyShareText(true);
     }
 
     function closeShareModal() {
       document.getElementById('shareBackdrop').classList.remove('open');
     }
 
-    async function copyShareText(auto) {
+    async function copyShareText() {
       const el = document.getElementById('shareText');
       const hint = document.getElementById('shareHint');
-      const text = el.value;
-      let ok = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        }
-      } catch (e) { ok = false; }
-      if (!ok) {
-        try {
-          el.focus();
-          el.select();
-          el.setSelectionRange(0, text.length);
-          ok = document.execCommand('copy');
-        } catch (e) { ok = false; }
-      }
-      if (ok) {
-        hint.textContent = '복사됐어요. 팀 단톡방에 붙여 넣으면 됩니다.';
-        if (!auto) document.getElementById('shareErr').textContent = '';
-      } else if (!auto) {
-        hint.textContent = '자동 복사가 막혔어요. 아래 문구를 길게 눌러 전체 선택 → 복사해 주세요.';
-      }
+      const ok = await copyToClipboard(el.value);
+      hint.textContent = ok
+        ? '복사됐어요. 팀 단톡방에 붙여 넣으면 됩니다.'
+        : '자동 복사가 막혔어요. 아래 문구를 길게 눌러 전체 선택 → 복사해 주세요.';
+      if (ok) showInfoToast('📋 복사되었습니다!', '카톡방에 붙여넣기 하세요.');
     }
 
     /* ---------- 저장 직후 공유 알림창 ---------- */
-    function showSavePrompt(job) {
-      lastSavedJob = job;
-      document.getElementById('savePromptSub').textContent = `${shortWhen(job)} · ${job.item} — 팀 단톡방에 알릴까요?`;
+    function showSavePrompt(item) {
+      lastSavedJob = item;
+      const n = isNotice(item);
+      document.getElementById('savePromptTitle').textContent = n ? '✅ 공지가 올라갔어요!' : '✅ 일정이 저장됐어요!';
+      document.getElementById('savePromptSub').textContent = n
+        ? `${item.item} — 팀 단톡방에 알릴까요?`
+        : `${shortWhen(item)} · ${item.item} — 팀 단톡방에 알릴까요?`;
       document.getElementById('savePrompt').classList.add('show');
       if (savePromptTimer) clearTimeout(savePromptTimer);
       savePromptTimer = setTimeout(hideSavePrompt, 20000);
@@ -1994,9 +2266,15 @@
     }
 
     function shareLastSaved() {
-      const job = lastSavedJob;
+      const item = lastSavedJob;
       hideSavePrompt();
-      if (job) shareJob(job);
+      if (item) shareItem(item);
+    }
+
+    function copyLastSaved() {
+      const item = lastSavedJob;
+      hideSavePrompt();
+      if (item) copyItem(item);
     }
 
     document.getElementById('pinInput').addEventListener('keydown', (ev) => {
