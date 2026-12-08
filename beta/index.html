@@ -638,6 +638,8 @@
     .qb-head { display: grid; gap: 2px; }
     .qb-head .section-title { text-wrap: balance; }
     .qb-style[hidden] { display: none !important; }
+    /* .btn 등 display 규칙이 [hidden]을 덮지 않도록 */
+    .s1-wizard [hidden], .s2-card [hidden] { display: none !important; }
     .qb-badge {
       display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px;
       padding: 5px 12px; border-radius: 999px;
