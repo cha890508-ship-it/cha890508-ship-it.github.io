@@ -669,15 +669,10 @@
       position: relative; display: flex; align-items: center; gap: 8px;
       font-size: 0.86rem; font-weight: 800; letter-spacing: -0.015em;
     }
-    .s1-feed-head .live {
-      width: 8px; height: 8px; border-radius: 50%; flex: none;
-      background: #5EE0A0; box-shadow: 0 0 0 4px rgba(94,224,160,0.14);
-      animation: s1live 1.9s ease-in-out infinite;
-    }
-    @keyframes s1live { 0%,100% { opacity: 1; } 50% { opacity: 0.32; } }
-    .s1-sample {
+    .s1-feed-title { display: inline-flex; align-items: center; gap: 4px; }
+    .s1-feed-tag {
       margin-left: auto; font-size: 0.65rem; font-weight: 700;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.68);
       border: 1px solid rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 999px;
       white-space: nowrap;
     }
@@ -689,12 +684,21 @@
     }
     .s1-feed-list .av {
       width: 32px; height: 32px; flex: none; border-radius: 50%;
-      display: grid; place-items: center; font-size: 0.82rem; font-weight: 800;
-      background: rgba(199,161,90,0.22); color: #F5E2B9; border: 1px solid rgba(199,161,90,0.4);
+      display: grid; place-items: center;
+      background: rgba(199,161,90,0.22); color: rgba(245,226,185,0.85); border: 1px solid rgba(199,161,90,0.4);
     }
-    .s1-feed-list strong { display: block; font-size: 0.83rem; font-weight: 700; letter-spacing: -0.01em; }
-    .s1-feed-list small { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.62); }
-    .s1-feed-list .ago { margin-left: auto; font-size: 0.68rem; color: rgba(255,255,255,0.52); white-space: nowrap; }
+    .s1-feed-list .av svg { display: block; }
+    .s1-feed-list li > div { min-width: 0; flex: 1; }
+    .s1-feed-list strong { display: block; font-size: 0.83rem; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
+    .s1-feed-list small { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.62); line-height: 1.45; word-break: keep-all; }
+    .s1-feed-list .st {
+      margin-left: auto; flex: none; white-space: nowrap;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em;
+      padding: 4px 8px; border-radius: 999px; border: 1px solid transparent;
+    }
+    .s1-feed-list .st.done { background: rgba(110,231,168,0.14); border-color: rgba(110,231,168,0.3); color: #9EF0C6; }
+    .s1-feed-list .st.plan { background: rgba(199,161,90,0.2); border-color: rgba(199,161,90,0.44); color: #F7E5BE; }
+    @keyframes s1live { 0%,100% { opacity: 1; } 50% { opacity: 0.32; } }
     .s1-feed-cta { margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.18); position: relative; }
     .s1-feed-cta p { font-size: 0.79rem; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
     .s1-tel {
@@ -965,33 +969,47 @@
       <div class="qb-style" id="style1Panel" data-style="1" role="tabpanel" aria-labelledby="tabStyle1">
         <div class="s1-grid">
 
-          <!-- 왼쪽: 실시간 접수 예시 -->
+          <!-- 왼쪽: 최근 시공 현장 -->
           <aside class="s1-feed">
             <div class="s1-feed-head">
-              <span class="live" aria-hidden="true"></span>
-              실시간 견적 접수 예시
-              <span class="s1-sample">※ 화면 예시</span>
+              <span class="s1-feed-title">📍 최근 시공 현장</span>
+              <span class="s1-feed-tag">경기·서울 북부</span>
             </div>
             <ul class="s1-feed-list">
               <li>
-                <span class="av" aria-hidden="true">김</span>
-                <div><strong>김** · 의정부 민락동</strong><small>75인치 무타공</small></div>
-                <span class="ago">방금</span>
+                <span class="av" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                </span>
+                <div><strong>의정부 민락동</strong><small>75인치 무타공 · 셋톱 매립</small></div>
+                <span class="st done">시공 완료</span>
               </li>
               <li>
-                <span class="av" aria-hidden="true">이</span>
-                <div><strong>이** · 양주 옥정</strong><small>세탁기/건조기 직렬</small></div>
-                <span class="ago">3분 전</span>
+                <span class="av" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                </span>
+                <div><strong>양주 옥정</strong><small>세탁기·건조기 직렬 설치</small></div>
+                <span class="st done">시공 완료</span>
               </li>
               <li>
-                <span class="av" aria-hidden="true">박</span>
-                <div><strong>박** · 남양주 다산</strong><small>65인치 벽걸이</small></div>
-                <span class="ago">7분 전</span>
+                <span class="av" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                </span>
+                <div><strong>남양주 다산</strong><small>65인치 벽걸이 · 타일 아트월</small></div>
+                <span class="st done">시공 완료</span>
               </li>
               <li>
-                <span class="av" aria-hidden="true">최</span>
-                <div><strong>최** · 파주 운정</strong><small>냉장고 4도어</small></div>
-                <span class="ago">12분 전</span>
+                <span class="av" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                </span>
+                <div><strong>파주 운정</strong><small>냉장고 4도어 이전 설치</small></div>
+                <span class="st done">시공 완료</span>
+              </li>
+              <li>
+                <span class="av" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+                </span>
+                <div><strong>서울 마포(마래푸)</strong><small>77인치 무타공 TV</small></div>
+                <span class="st plan">예약 확정</span>
               </li>
             </ul>
             <div class="s1-feed-cta">
