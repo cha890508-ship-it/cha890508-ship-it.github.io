@@ -1196,6 +1196,25 @@
     }
 
     /* ══════════════════════════════════════════
+       모바일 하단 고정 바 — '30초 견적 바로가기' 버튼 1개
+       (전화·문자 버튼 제거 → 1열 풀폭)
+       ══════════════════════════════════════════ */
+    .bottom-bar {
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-bar .bottom-inner {
+      display: block; max-width: 1080px; margin: 0 auto;
+    }
+    .bottom-bar .bottom-quote {
+      display: flex; width: 100%; align-items: center; justify-content: center; gap: 7px;
+      padding: 14px 16px; border-radius: 13px;
+      font-size: 0.97rem; font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .bottom-bar .bottom-quote span[aria-hidden] { font-size: 1.05rem; line-height: 1; }
+    .bottom-bar .bottom-quote:active { transform: scale(0.99); }
+
+    /* ══════════════════════════════════════════
        히어로 오른쪽 사진 슬라이드 (시공 완료 ⇄ 과정)
        ══════════════════════════════════════════ */
     .hero-photo.hero-slider {
@@ -2094,9 +2113,7 @@
 
 <div class="bottom-bar">
   <div class="bottom-inner">
-    <a class="btn btn-primary" href="https://cha890508-ship-it.github.io/quote/" target="_blank" rel="noopener">🧮 자동 견적</a>
-    <a class="btn btn-outline" href="tel:01030932007">📞 전화</a>
-    <a class="btn btn-outline" href="sms:01030932007">💬 문자</a>
+    <button class="btn btn-primary bottom-quote" type="button" id="btmQuote"><span aria-hidden="true">⚡</span> 30초 견적 바로가기</button>
   </div>
 </div>
 
@@ -2968,6 +2985,29 @@
         window.setTimeout(function () { wizard.classList.remove('is-flash'); }, 1600);
       }
     }, 40);
+  }
+
+  /* ══════════════════════════════════════════
+     하단 고정 바 · '30초 견적 바로가기'
+     → 외부 /quote/ 로 나가지 않고 이 페이지의 4단계 견적 위저드로 스크롤
+     ══════════════════════════════════════════ */
+  var btmQuote = document.getElementById('btmQuote');
+  if (btmQuote) {
+    btmQuote.addEventListener('click', function () {
+      var wizard = document.getElementById('s1Wizard');
+      var section = document.getElementById('quote-beta');
+      var wide = window.matchMedia('(min-width: 900px)').matches;
+      /* 모바일은 위저드 바로, 넓은 화면은 견적 섹션 제목부터 */
+      var target = (wide || !wizard) ? (section || wizard) : wizard;
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (wizard) {
+        wizard.classList.remove('is-flash');
+        void wizard.offsetWidth;
+        wizard.classList.add('is-flash');
+        window.setTimeout(function () { wizard.classList.remove('is-flash'); }, 1600);
+      }
+    });
   }
 
   if (hdrMenuBtn) {
