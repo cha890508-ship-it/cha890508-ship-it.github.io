@@ -1021,72 +1021,55 @@
     .qb-note span { flex: none; }
 
     /* ══════════════════════════════════════════
-       상단 오른쪽 · 품목 바로가기 메뉴
+       상단 오른쪽 · 메뉴 (시공사진 · FAQ · 출장지역)
        ══════════════════════════════════════════ */
-    .hnav { position: relative; flex: none; }
-    .hnav-btn {
+    .hmenu { position: relative; flex: none; }
+    .hmenu-btn {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 13px; border-radius: 999px;
+      padding: 9px 14px; border-radius: 999px;
       background: #fff;
       border: 1.5px solid var(--gold); color: var(--navy);
       font-size: 0.86rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
       box-shadow: 0 3px 10px rgba(199, 161, 90, 0.22);
-      transition: background .15s ease, border-color .15s ease, color .15s ease;
+      transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
     }
-    .hnav-btn:hover { border-color: var(--gold-deep); background: var(--gold-soft); }
-    .hnav-ico { font-size: 0.92rem; line-height: 1; }
-    .hnav-chev { font-size: 0.7rem; transform: translateY(1px); transition: transform .18s ease; }
-    .hnav.is-open .hnav-btn { background: var(--navy); border-color: var(--navy); color: #fff; }
-    .hnav.is-open .hnav-chev { transform: rotate(180deg) translateY(-1px); }
+    .hmenu-btn:hover { border-color: var(--gold-deep); background: var(--gold-soft); }
+    .hmenu-ico { font-size: 0.95rem; line-height: 1; }
+    .hmenu.is-open .hmenu-btn {
+      background: var(--navy); border-color: var(--navy); color: #fff;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.28);
+    }
 
-    .hnav-panel {
-      position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
-      width: 272px; padding: 10px;
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(11, 37, 89, 0.2);
-      animation: hnavIn .16s ease;
+    .hmenu-panel {
+      position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+      width: 304px; padding: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 20px 44px rgba(11, 37, 89, 0.22);
+      animation: hmenuIn .16s ease;
     }
-    .hnav-panel[hidden] { display: none; }
-    @keyframes hnavIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-    .hnav-tip {
-      padding: 2px 4px 8px; font-size: 0.7rem; font-weight: 700;
-      color: var(--muted); line-height: 1.45; word-break: keep-all;
-    }
-    .hnav-tip b { color: var(--navy); font-weight: 800; }
-    .hnav-list { display: grid; gap: 6px; }
-    .hnav-item {
-      display: grid; grid-template-columns: 22px 1fr; align-items: center;
-      column-gap: 8px; row-gap: 0; text-align: left; padding: 8px 10px;
-      border-radius: 11px; border: 1px solid var(--border); background: #fff;
+    .hmenu-panel[hidden] { display: none; }
+    @keyframes hmenuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .hmenu-item {
+      display: grid; grid-template-columns: 30px 1fr auto; align-items: center;
+      column-gap: 9px; padding: 10px; border-radius: 12px;
+      border: 1px solid transparent; color: var(--text); text-decoration: none;
       transition: background .13s ease, border-color .13s ease;
     }
-    .hnav-item > span { grid-row: 1 / 3; font-size: 1rem; line-height: 1; }
-    .hnav-item b { font-size: 0.86rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    .hnav-item small { font-size: 0.69rem; font-weight: 600; color: var(--muted); }
-    .hnav-item:hover, .hnav-item:focus-visible { background: var(--navy-soft); border-color: #C4D4EE; }
+    .hmenu-item + .hmenu-item { margin-top: 2px; }
+    .hmenu-item:hover, .hmenu-item:focus-visible { background: var(--navy-soft); border-color: #C4D4EE; }
+    .hmenu-emo { font-size: 1.05rem; line-height: 1; text-align: center; }
+    .hmenu-txt { display: block; min-width: 0; }
+    .hmenu-txt b { display: block; font-size: 0.9rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; word-break: keep-all; }
+    .hmenu-txt small { display: block; margin-top: 2px; font-size: 0.7rem; font-weight: 600; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+    .hmenu-arr { font-size: 0.78rem; font-weight: 800; color: var(--gold-deep); }
 
-    @media (min-width: 900px) {
-      .topbar .nav { margin-left: auto; gap: 20px; }
-      .hnav { margin-left: 16px; }
-    }
     @media (max-width: 899px) {
-      .topbar-inner { height: 56px; gap: 8px; }
-      .brand { gap: 8px; font-size: 0.98rem; }
-      .brand small { display: none; }
-      .brand img { width: 28px; height: 28px; }
-      .hnav { margin-left: auto; }
-      .hnav-btn { padding: 8px 11px; font-size: 0.8rem; gap: 5px; }
-      .top-call { padding: 8px 11px; font-size: 0.82rem; }
-      .hnav-panel {
+      .hmenu { margin-left: auto; }
+      .hmenu-btn { padding: 8px 12px; font-size: 0.8rem; gap: 5px; }
+      .hmenu-panel {
         position: fixed; left: 12px; right: 12px; width: auto;
         top: calc(var(--beta-h, 0px) + 58px);
       }
-    }
-    @media (max-width: 400px) {
-      .hnav-ico { display: none; }
-      .call-txt { display: none; }
-      .top-call { padding: 9px 12px; }
-      .top-call::after { content: '전화'; }
     }
 
     /* ══════════════════════════════════════════
@@ -1232,38 +1215,30 @@
       <img src="../logo-512.png" alt="명장프로 로고" width="32" height="32" />
       <span>명장프로<small>가전 설치 전문 · 10년 이상</small></span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#services">설치 품목</a>
-      <a href="#portfolio">시공 사례</a>
-      <a href="#area">출장 지역</a>
-      <a href="#faq">자주 묻는 질문</a>
-    </nav>
-    <!-- 상단 오른쪽 · 품목 바로가기 메뉴 (베타 전용) -->
-    <div class="hnav" id="itemMenu">
-      <button class="hnav-btn" type="button" id="itemMenuBtn" aria-expanded="false" aria-controls="itemMenuPanel">
-        <span class="hnav-ico" aria-hidden="true">📦</span>
-        <span>품목 선택</span>
-        <span class="hnav-chev" aria-hidden="true">▾</span>
+    <!-- 상단 오른쪽 · 메뉴 (베타 전용) -->
+    <div class="hmenu" id="hdrMenu">
+      <button class="hmenu-btn" type="button" id="hdrMenuBtn" aria-expanded="false" aria-controls="hdrMenuPanel" aria-label="메뉴 열기">
+        <span class="hmenu-ico" aria-hidden="true">☰</span>
+        <span>메뉴</span>
       </button>
-      <div class="hnav-panel" id="itemMenuPanel" hidden>
-        <p class="hnav-tip">품목을 누르면 바로 <b>세부 조건(2단계)</b>로 이동합니다</p>
-        <div class="hnav-list">
-          <button class="hnav-item" type="button" data-jump="tv">
-            <span aria-hidden="true">📺</span><b>벽걸이 TV</b><small>타공 설치</small>
-          </button>
-          <button class="hnav-item" type="button" data-jump="notap">
-            <span aria-hidden="true">🪄</span><b>무타공 TV</b><small>선 숨김 포함</small>
-          </button>
-          <button class="hnav-item" type="button" data-jump="wash">
-            <span aria-hidden="true">🧺</span><b>세탁기·건조기</b><small>단독 · 직렬</small>
-          </button>
-          <button class="hnav-item" type="button" data-jump="fridge">
-            <span aria-hidden="true">🧊</span><b>냉장고</b><small>김치냉장고 포함</small>
-          </button>
-        </div>
+      <div class="hmenu-panel" id="hdrMenuPanel" hidden>
+        <a class="hmenu-item" href="#gallery" data-sec="#gallery">
+          <span class="hmenu-emo" aria-hidden="true">📷</span>
+          <span class="hmenu-txt"><b>시공완료 사진 보러가기</b><small>실제 시공 현장 24컷</small></span>
+          <span class="hmenu-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="hmenu-item" href="#faq" data-sec="#faq">
+          <span class="hmenu-emo" aria-hidden="true">💬</span>
+          <span class="hmenu-txt"><b>자주 묻는 질문</b><small>비용·일정·준비물 한 번에</small></span>
+          <span class="hmenu-arr" aria-hidden="true">→</span>
+        </a>
+        <a class="hmenu-item" href="#area" data-sec="#area">
+          <span class="hmenu-emo" aria-hidden="true">📍</span>
+          <span class="hmenu-txt"><b>출장 가능지역</b><small>의정부·양주·포천·남양주·파주·일산·노원·도봉</small></span>
+          <span class="hmenu-arr" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
-    <a class="top-call" href="tel:01030932007" aria-label="전화 걸기 010-3093-2007"><span aria-hidden="true">📞</span><span class="call-txt">010-3093-2007</span></a>
   </div>
 </header>
 
@@ -2799,18 +2774,28 @@
   }
 
   /* ══════════════════════════════════════════
-     상단 오른쪽 · 품목 선택 메뉴
-     → 품목을 누르면 견적 2단계(세부 조건)가 바로 열립니다
+     상단 오른쪽 · 메뉴
+     → 시공완료 사진 / 자주 묻는 질문 / 출장 가능지역
      ══════════════════════════════════════════ */
-  var menu = document.getElementById('itemMenu');
-  var menuBtn = document.getElementById('itemMenuBtn');
-  var menuPanel = document.getElementById('itemMenuPanel');
+  var hdrMenu = document.getElementById('hdrMenu');
+  var hdrMenuBtn = document.getElementById('hdrMenuBtn');
+  var hdrMenuPanel = document.getElementById('hdrMenuPanel');
 
-  function setMenu(open) {
-    if (!menu || !menuBtn || !menuPanel) return;
-    menuPanel.hidden = !open;
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menu.classList.toggle('is-open', open);
+  function setHdrMenu(open) {
+    if (!hdrMenu || !hdrMenuBtn || !hdrMenuPanel) return;
+    hdrMenuPanel.hidden = !open;
+    hdrMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hdrMenuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    hdrMenu.classList.toggle('is-open', open);
+  }
+
+  function jumpToSection(sel) {
+    var target = document.querySelector(sel);
+    setHdrMenu(false);
+    if (!target) return;
+    window.setTimeout(function () {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   }
 
   function jumpToItem(key) {
@@ -2822,7 +2807,6 @@
     renderS1Items();
     renderS1Groups();
     renderS1Step();
-    setMenu(false);
 
     var wizard = document.getElementById('s1Wizard');
     var wide = window.matchMedia('(min-width: 900px)').matches;
@@ -2839,20 +2823,33 @@
     }, 40);
   }
 
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () { setMenu(menuPanel ? menuPanel.hidden : false); });
+  if (hdrMenuBtn) {
+    hdrMenuBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setHdrMenu(hdrMenuPanel ? hdrMenuPanel.hidden : false);
+    });
+  }
+  if (hdrMenuPanel) {
+    [].forEach.call(hdrMenuPanel.querySelectorAll('[data-sec]'), function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        jumpToSection(a.getAttribute('data-sec'));
+      });
+    });
   }
   document.addEventListener('click', function (e) {
-    var jump = e.target.closest ? e.target.closest('[data-jump]') : null;
-    if (jump) {
-      e.preventDefault();
-      jumpToItem(jump.getAttribute('data-jump'));
-      return;
-    }
-    if (menu && menuPanel && !menuPanel.hidden && !menu.contains(e.target)) setMenu(false);
+    if (hdrMenu && hdrMenuPanel && !hdrMenuPanel.hidden && !hdrMenu.contains(e.target)) setHdrMenu(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setMenu(false);
+    if (e.key === 'Escape') setHdrMenu(false);
+  });
+
+  /* 품목 카드·품목 링크에서도 바로 견적 2단계로 */
+  document.addEventListener('click', function (e) {
+    var jump = e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (!jump) return;
+    e.preventDefault();
+    jumpToItem(jump.getAttribute('data-jump'));
   });
 
   /* ── 설치 품목 카드에서도 바로 견적 2단계로 ── */
