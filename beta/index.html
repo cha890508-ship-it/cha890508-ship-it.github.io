@@ -1027,12 +1027,13 @@
     .hnav-btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 9px 13px; border-radius: 999px;
-      background: #fff; border: 1px solid var(--border); color: var(--navy);
+      background: linear-gradient(180deg, #FFFDF8 0%, var(--gold-soft) 100%);
+      border: 1px solid var(--gold-line); color: #7A5B12;
       font-size: 0.86rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(11, 37, 89, 0.06);
+      box-shadow: 0 2px 8px rgba(199, 161, 90, 0.18);
       transition: background .15s ease, border-color .15s ease, color .15s ease;
     }
-    .hnav-btn:hover { border-color: #C4D4EE; }
+    .hnav-btn:hover { border-color: var(--gold); background: #FBF0D8; }
     .hnav-ico { font-size: 0.92rem; line-height: 1; }
     .hnav-chev { font-size: 0.7rem; transform: translateY(1px); transition: transform .18s ease; }
     .hnav.is-open .hnav-btn { background: var(--navy); border-color: var(--navy); color: #fff; }
@@ -1066,7 +1067,7 @@
 
     @media (min-width: 900px) {
       .topbar .nav { margin-left: auto; gap: 20px; }
-      .hnav { margin-left: 4px; }
+      .hnav { margin-left: 16px; }
     }
     @media (max-width: 899px) {
       .topbar-inner { height: 56px; gap: 8px; }
@@ -1084,7 +1085,8 @@
     @media (max-width: 400px) {
       .hnav-ico { display: none; }
       .call-txt { display: none; }
-      .top-call { padding: 9px 10px; }
+      .top-call { padding: 9px 12px; }
+      .top-call::after { content: '전화'; }
     }
 
     /* ══════════════════════════════════════════
