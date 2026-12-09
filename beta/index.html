@@ -1195,6 +1195,92 @@
       .qb-note { margin-top: 12px; font-size: 0.75rem; }
     }
 
+    /* ══════════════════════════════════════════
+       히어로 오른쪽 사진 슬라이드 (시공 완료 ⇄ 과정)
+       ══════════════════════════════════════════ */
+    .hero-photo.hero-slider {
+      aspect-ratio: 5 / 6;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+      outline: none;
+    }
+    .hero-photo.hero-slider:focus-visible { box-shadow: 0 0 0 3px rgba(199, 161, 90, 0.55), var(--shadow); }
+
+    .hs-track {
+      position: absolute; inset: 0; display: flex;
+      height: 100%; margin: 0; padding: 0;
+      transition: transform .46s cubic-bezier(.4, 0, .2, 1);
+      will-change: transform;
+    }
+    .hs-slide {
+      position: relative; flex: 0 0 100%;
+      height: 100%; margin: 0; overflow: hidden;
+    }
+    .hs-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hs-slide[data-i="0"] img { object-position: 50% 46%; }
+    .hs-slide[data-i="1"] img { object-position: 50% 64%; }
+
+    /* 상단 오른쪽 · 클릭 안내 */
+    .hs-hint {
+      position: absolute; right: 11px; top: 11px; z-index: 3;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      background: rgba(8, 22, 47, 0.6);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      color: #fff; font-size: 0.72rem; font-weight: 800; letter-spacing: -0.02em;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      pointer-events: none; white-space: nowrap;
+    }
+
+    /* 좌우 화살표 */
+    .hs-arrow {
+      position: absolute; top: 50%; margin-top: -17px; z-index: 4;
+      width: 34px; height: 34px; padding: 0 0 2px;
+      display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid rgba(11, 37, 89, 0.08);
+      background: rgba(255, 255, 255, 0.9); color: #0B2559;
+      font-size: 1.15rem; font-weight: 800; line-height: 1;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      opacity: .88; transition: opacity .16s ease, background .16s ease, transform .12s ease;
+    }
+    .hs-arrow:hover { background: #fff; opacity: 1; }
+    .hs-arrow:active { transform: scale(0.94); }
+    .hs-prev { left: 10px; }
+    .hs-next { right: 10px; }
+
+    /* 하단 오른쪽 · 도트 */
+    .hs-dots {
+      position: absolute; right: 14px; bottom: 19px; z-index: 4;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .hs-dot {
+      width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transition: width .22s ease, background .22s ease;
+    }
+    .hs-dot.is-on { width: 20px; background: #fff; }
+
+    /* 하단 왼쪽 · 현재 사진 배지 */
+    .hero-photo.hero-slider .hs-tags { pointer-events: none; z-index: 4; align-items: center; }
+    .hero-photo.hero-slider .hs-tags span { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22); }
+    .hero-photo.hero-slider .hs-count {
+      background: #0B2559; color: #fff;
+      font-variant-numeric: tabular-nums; letter-spacing: 0;
+    }
+
+    @media (max-width: 420px) {
+      .hs-hint { font-size: 0.68rem; padding: 5px 9px; right: 9px; top: 9px; }
+      .hs-arrow { width: 30px; height: 30px; margin-top: -15px; font-size: 1rem; }
+      .hero-photo.hero-slider .hs-tags span { font-size: 0.71rem; padding: 4px 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hs-track { transition: none; }
+      .hs-dot { transition: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1258,11 +1344,26 @@
         </div>
       </div>
 
-      <div class="hero-photo">
-        <img src="../photos/tv-yangju-after.jpg" alt="양주시 덕계동 타일벽 대형 벽걸이 TV 시공 완료 현장" width="1243" height="1400" fetchpriority="high" />
-        <div class="float-tag">
-          <span>타일벽 무타공</span>
-          <span>선정리 완료</span>
+      <div class="hero-photo hero-slider" id="heroSlider" role="group" tabindex="0"
+           aria-label="중계동 아파트 벽걸이 TV 시공 사진 2장" data-labels="시공 완료|배선·브라켓 정리">
+        <div class="hs-track" id="hsTrack">
+          <figure class="hs-slide" data-i="0" aria-label="1 / 2 시공 완료">
+            <img src="hero-junggye-after.jpg" alt="중계동 아파트 타일벽 대형 벽걸이 TV 시공 완료 현장" width="1200" height="1406" fetchpriority="high" />
+          </figure>
+          <figure class="hs-slide" data-i="1" aria-label="2 / 2 배선·브라켓 정리">
+            <img src="hero-junggye-wire.jpg" alt="벽걸이 브라켓·공유기·콘센트 배선 정리 과정" width="1200" height="1406" />
+          </figure>
+        </div>
+        <div class="hs-hint">사진 눌러 과정 보기 ⇄</div>
+        <button class="hs-arrow hs-prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="hs-arrow hs-next" type="button" aria-label="다음 사진">›</button>
+        <div class="float-tag hs-tags" aria-live="polite">
+          <span class="hs-count" id="hsCount">1/2</span>
+          <span class="hs-name" id="hsName">시공 완료</span>
+        </div>
+        <div class="hs-dots" role="group" aria-label="사진 선택">
+          <button class="hs-dot is-on" type="button" aria-label="1번째 사진 · 시공 완료" aria-selected="true"></button>
+          <button class="hs-dot" type="button" aria-label="2번째 사진 · 배선·브라켓 정리" aria-selected="false"></button>
         </div>
       </div>
     </div>
@@ -2918,6 +3019,94 @@
       });
     });
     apply();
+  })();
+
+  /* ══════════════════════════════════════════
+     히어로 오른쪽 사진 슬라이드
+     클릭 · 좌우 화살표 · 하단 도트 · 모바일 스와이프 · ←/→ 키
+     ══════════════════════════════════════════ */
+  (function () {
+    var box = document.getElementById('heroSlider');
+    if (!box) return;
+    var track = document.getElementById('hsTrack');
+    var slides = [].slice.call(box.querySelectorAll('.hs-slide'));
+    var dots = [].slice.call(box.querySelectorAll('.hs-dot'));
+    var countEl = document.getElementById('hsCount');
+    var nameEl = document.getElementById('hsName');
+    if (!track || slides.length < 2) return;
+
+    var LABELS = (box.getAttribute('data-labels') || '').split('|');
+    var cur = 0;
+    var startX = 0, startY = 0, tracking = false, suppress = false;
+
+    function render() {
+      track.style.transform = 'translateX(' + (-cur * 100) + '%)';
+      slides.forEach(function (s, i) {
+        s.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-on', i === cur);
+        d.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      });
+      if (countEl) countEl.textContent = (cur + 1) + '/' + slides.length;
+      if (nameEl) nameEl.textContent = LABELS[cur] || '';
+    }
+    function go(i) {
+      cur = (i + slides.length) % slides.length;
+      render();
+    }
+    function next() { go(cur + 1); }
+    function prev() { go(cur - 1); }
+
+    /* 사진 영역 클릭 → 다음 사진 (두 장이면 다시 처음 사진) */
+    track.addEventListener('click', function () {
+      if (suppress) { suppress = false; return; }
+      next();
+    });
+
+    [].forEach.call(box.querySelectorAll('.hs-arrow'), function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (b.classList.contains('hs-prev')) prev(); else next();
+      });
+    });
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function (e) {
+        e.stopPropagation();
+        go(i);
+      });
+    });
+
+    /* 모바일 좌우 스와이프 */
+    box.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+      suppress = false;
+    }, { passive: true });
+
+    box.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) next(); else prev();
+        suppress = true;            /* 스와이프 직후 따라오는 click 무시 */
+        window.setTimeout(function () { suppress = false; }, 400);
+      }
+    }, { passive: true });
+
+    /* 키보드 ← → */
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    render();
   })();
 
 })();
