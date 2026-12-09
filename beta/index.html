@@ -603,43 +603,31 @@
       background: #6EE7A8; box-shadow: 0 0 0 3px rgba(110, 231, 168, 0.16);
     }
     .beta-note em { font-style: normal; font-weight: 600; color: rgba(255,255,255,0.62); font-size: 0.72rem; }
-
-    .beta-tabs {
-      margin-left: auto; display: flex; gap: 5px; padding: 4px;
-      border-radius: 999px; background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.16);
+    .beta-style-tag {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.76rem; font-weight: 800; letter-spacing: -0.01em; color: #fff;
+      white-space: nowrap;
     }
-    .beta-tab {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px; border-radius: 999px;
-      font-size: 0.79rem; font-weight: 800; letter-spacing: -0.01em;
-      color: rgba(255,255,255,0.76); white-space: nowrap;
-      transition: background .15s ease, color .15s ease, box-shadow .15s ease;
-    }
-    .beta-tab:hover { color: #fff; }
-    .beta-tab .n {
+    .beta-style-tag .n {
       display: grid; place-items: center; width: 17px; height: 17px; flex: none;
-      border-radius: 50%; background: rgba(255,255,255,0.2);
-      font-size: 0.66rem; font-weight: 800; color: #fff;
+      border-radius: 50%; background: var(--gold); color: #241a06;
+      font-size: 0.66rem; font-weight: 800;
     }
-    .beta-tab.is-on { background: #fff; color: var(--navy); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
-    .beta-tab.is-on .n { background: var(--gold); color: #241a06; }
     @media (max-width: 719px) {
       .beta-bar-inner { padding: 6px 12px; gap: 5px 8px; }
       .beta-note { font-size: 0.73rem; width: 100%; }
       .beta-note em { font-size: 0.68rem; }
-      .beta-tabs { margin-left: 0; width: 100%; gap: 4px; padding: 3px; }
-      .beta-tab { flex: 1; justify-content: center; padding: 8px 4px; font-size: 0.71rem; gap: 4px; }
-      .beta-tab .n { width: 15px; height: 15px; font-size: 0.62rem; }
+      .beta-style-tag { margin-left: 0; padding: 5px 11px; font-size: 0.72rem; }
     }
 
     /* ── 견적 비교 섹션 ─────────────────────── */
     #quote-beta { scroll-margin-top: calc(var(--beta-h, 0px) + 76px); padding-top: 26px; }
     .qb-head { display: grid; gap: 2px; }
     .qb-head .section-title { text-wrap: balance; }
-    .qb-style[hidden] { display: none !important; }
     /* .btn 등 display 규칙이 [hidden]을 덮지 않도록 */
-    .s1-wizard [hidden], .s2-card [hidden] { display: none !important; }
+    .s1-wizard [hidden] { display: none !important; }
     .qb-badge {
       justify-self: start; align-self: start; width: fit-content;
       display: inline-flex; align-items: center; gap: 6px; margin-bottom: 7px;
@@ -937,7 +925,7 @@
     }
 
     /* ── 4단계 예상 견적 강조 박스 ─────────────── */
-    .s1-est, .s2-est {
+    .s1-est {
       position: relative; overflow: hidden;
       margin-top: 14px; padding: 16px 18px 14px;
       border-radius: 16px;
@@ -946,9 +934,7 @@
       box-shadow: 0 14px 30px rgba(11, 37, 89, 0.22);
       animation: s1estIn .34s cubic-bezier(.4, 0, .2, 1);
     }
-    .s2-est { margin-top: 12px; animation: none; }
-    .s2-est[hidden] { display: none; }
-    .s1-est::after, .s2-est::after {
+    .s1-est::after {
       content: ''; position: absolute; right: -46px; top: -46px;
       width: 150px; height: 150px; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle, rgba(199,161,90,0.34) 0%, rgba(199,161,90,0) 70%);
@@ -979,14 +965,6 @@
       color: #116B43; word-break: keep-all;
     }
     .s1-incl span { font-size: 0.84rem; line-height: 1.25; color: #0E9F5C; flex: none; }
-    .s2-incl {
-      display: flex; align-items: flex-start; gap: 6px;
-      margin: 0 0 11px; padding: 9px 12px; border-radius: 11px;
-      background: #ECFAF2; border: 1px solid #BFEBD2;
-      font-size: 0.75rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.45;
-      color: #116B43; word-break: keep-all;
-    }
-    .s2-incl span { color: #0E9F5C; flex: none; }
     .s1-est-amount {
       position: relative; margin-top: 3px;
       font-size: clamp(1.6rem, 6vw, 2rem); font-weight: 800; letter-spacing: -0.03em;
@@ -1034,91 +1012,6 @@
       transform: none;
     }
 
-    /* ── 스타일 2 · 한 화면 선택 ────────────── */
-    .s2-wrap { display: flex; justify-content: center; }
-    .s2-card {
-      width: 100%; max-width: 760px; background: #fff;
-      border: 1px solid var(--border); border-radius: 22px;
-      box-shadow: var(--shadow); padding: 24px 20px 22px;
-    }
-    @media (min-width: 900px) { .s2-card { padding: 34px 34px 30px; } }
-    .s2-head h3 {
-      font-size: clamp(1.18rem, 3vw, 1.44rem); font-weight: 800;
-      letter-spacing: -0.035em; line-height: 1.4; margin: 8px 0 7px; text-wrap: balance;
-    }
-    .s2-head p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
-
-    .s2-block { padding: 16px 0 0; }
-    .s2-block + .s2-block { margin-top: 15px; border-top: 1px solid #F1F4F9; }
-    .s2-step {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-      font-size: 0.89rem; font-weight: 800; color: var(--navy);
-      letter-spacing: -0.01em; margin-bottom: 11px;
-    }
-    .s2-step b {
-      display: grid; place-items: center; width: 22px; height: 22px; flex: none;
-      border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--gold-line);
-      color: var(--gold-deep); font-size: 0.75rem; font-weight: 800;
-    }
-    .s2-step small { font-size: 0.72rem; font-weight: 600; color: #97A2B4; letter-spacing: 0; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      padding: 10px 15px; border-radius: 999px;
-      border: 1px solid var(--border); background: #fff;
-      font-size: 0.86rem; font-weight: 700; color: #3A4658; letter-spacing: -0.015em;
-      transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
-    }
-    .chip:hover { border-color: #C4D4EE; }
-    .chip small { display: block; font-size: 0.64rem; font-weight: 700; opacity: 0.68; margin-top: 1px; }
-    .chip.is-on {
-      background: var(--navy); border-color: var(--navy); color: #fff;
-      box-shadow: 0 8px 18px rgba(11,37,89,0.2);
-    }
-
-    /* ── 스타일 2 · 벽걸이 세부 옵션(브라켓·선 숨김) ── */
-    .s2-extra {
-      display: grid; gap: 12px; margin-top: 14px; padding-top: 13px;
-      border-top: 1px dashed #E6ECF5;
-    }
-    .s2-extra[hidden] { display: none; }
-    .s2-sub-t {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.76rem; font-weight: 800; color: var(--navy); margin-bottom: 7px;
-    }
-    .s2-sub-t i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: none; }
-    .s2-sub-note { margin: -3px 0 8px; font-size: 0.71rem; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
-    .s2-input {
-      width: 100%; padding: 14px 15px; border-radius: 13px;
-      border: 1px solid var(--border); background: #fff;
-      font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--text);
-    }
-    .s2-input::placeholder { font-weight: 500; color: #A6B0BE; }
-    .s2-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.16); }
-
-    .s2-auto {
-      margin-top: 18px; padding: 14px 16px; border-radius: 16px;
-      border: 1px solid var(--gold-line);
-      background: linear-gradient(180deg, var(--gold-soft) 0%, #FFFFFF 100%);
-    }
-    .s2-auto-head {
-      display: flex; align-items: center; gap: 7px;
-      font-size: 0.72rem; font-weight: 800; color: var(--gold-deep);
-      letter-spacing: 0.04em; margin-bottom: 8px;
-    }
-    .s2-auto-head .rec {
-      width: 6px; height: 6px; border-radius: 50%; background: #D9534F;
-      animation: s1live 1.6s ease-in-out infinite;
-    }
-    .s2-auto-box {
-      font-size: 0.89rem; line-height: 1.75; white-space: pre-line;
-      color: #26313F; font-weight: 600; letter-spacing: -0.012em; word-break: keep-all;
-    }
-    .s2-auto-box .ph { color: #A6B0BE; font-weight: 600; }
-
-    .s2-actions { display: grid; gap: 9px; margin-top: 16px; }
-    .s2-actions .btn { padding: 13px 12px; font-size: 0.87rem; }
-    @media (min-width: 720px) { .s2-actions { grid-template-columns: 1fr 1.1fr 1.1fr; } }
-
     .qb-note {
       margin-top: 16px; font-size: 0.78rem; color: var(--muted);
       display: flex; align-items: flex-start; gap: 7px; line-height: 1.6;
@@ -1135,10 +1028,7 @@
       <span class="dot" aria-hidden="true"></span>
       <span>🧪 베타 미리보기 <em>(실제 홈페이지는 변경되지 않았습니다)</em></span>
     </div>
-    <div class="beta-tabs" role="tablist" aria-label="견적 문의 스타일 선택">
-      <button class="beta-tab is-on" type="button" role="tab" id="tabStyle1" aria-selected="true" aria-controls="style1Panel" data-style="1"><span class="n">1</span>번 스타일 · 단계별 30초 견적</button>
-      <button class="beta-tab" type="button" role="tab" id="tabStyle2" aria-selected="false" aria-controls="style2Panel" data-style="2"><span class="n">2</span>번 스타일 · 한 화면 버튼 선택</button>
-    </div>
+    <span class="beta-style-tag"><span class="n">1</span>단계별 30초 견적</span>
   </div>
 </div>
 
@@ -1190,13 +1080,13 @@
     <div class="container">
       <div class="section-head qb-head">
         <div class="qb-badge">🧪 BETA · 견적 문의 화면 시안</div>
-        <div class="eyebrow">Quote Style Test</div>
-        <h2 class="section-title">견적 문의 화면, 두 가지로 만들어 봤습니다</h2>
-        <p class="section-desc">위쪽 탭에서 <strong>1번 · 2번</strong>을 눌러 바꿔 보세요. 손님이 덜 망설이는 쪽을 골라 주시면 그 화면으로 실제 홈페이지에 반영해 드립니다.</p>
+        <div class="eyebrow">Quote · 30초 단계별 견적</div>
+        <h2 class="section-title">견적 문의, 4단계 30초면 끝납니다</h2>
+        <p class="section-desc"><strong>품목 → 조건 → 지역·사진 → 확인</strong> 순서로 손님이 직접 고르고, 마지막 단계에서 예상 견적이 바로 나옵니다. 아래 화면을 직접 눌러 보시고, 손님이 헷갈려 할 만한 곳이 있으면 말씀해 주세요.</p>
       </div>
 
       <!-- ── 스타일 1 : 단계별 30초 견적 ── -->
-      <div class="qb-style" id="style1Panel" data-style="1" role="tabpanel" aria-labelledby="tabStyle1">
+      <div class="qb-style" id="style1Panel" data-style="1">
         <div class="s1-grid">
 
           <!-- 왼쪽: 실시간 견적 현황 -->
@@ -1334,56 +1224,7 @@
         </div>
       </div>
 
-      <!-- ── 스타일 2 : 한 화면 버튼 선택 ── -->
-      <div class="qb-style" id="style2Panel" data-style="2" role="tabpanel" aria-labelledby="tabStyle2" hidden>
-        <div class="s2-wrap">
-          <div class="s2-card">
-            <div class="s2-head">
-              <div class="eyebrow" style="color:var(--gold-deep);">Style 2 · 한 화면 버튼 선택</div>
-              <h3>우리 집도 될까요? · 10초 간편 견적 문의</h3>
-              <p>골라 주신 내용이 아래 문장으로 자동 정리됩니다. 그대로 복사하시거나 문자로 바로 보내세요.</p>
-            </div>
-
-            <div class="s2-block">
-              <div class="s2-step"><b>1</b> 설치 품목</div>
-              <div class="chip-row" id="s2Items" role="group" aria-label="설치 품목"></div>
-            </div>
-
-            <div class="s2-block">
-              <div class="s2-step"><b>2</b> 세부 조건 <small id="s2CondHint">품목을 먼저 골라 주세요</small></div>
-              <div class="chip-row" id="s2Conds" role="group" aria-label="세부 조건"></div>
-              <div class="s2-extra" id="s2Extra" hidden></div>
-            </div>
-
-            <div class="s2-block">
-              <div class="s2-step"><b>3</b> 지역과 아파트명</div>
-              <input class="s2-input" id="s2Area" type="text" placeholder="예: 양주 옥정 ○○아파트" autocomplete="off" />
-            </div>
-
-            <div class="s2-auto">
-              <div class="s2-auto-head"><span class="rec" aria-hidden="true"></span> 실시간 자동 완성</div>
-              <div class="s2-auto-box" id="s2Msg" aria-live="polite"></div>
-            </div>
-
-            <div class="s1-est s2-est" id="s2Est" hidden>
-              <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
-              <div class="s1-est-badge" id="s2EstBadge" hidden></div>
-              <div class="s1-est-amount" id="s2EstAmount">-</div>
-              <div class="s1-est-extra" id="s2EstExtra" hidden></div>
-              <div class="s1-est-basis" id="s2EstBasis"></div>
-              <p class="s1-est-note">※ 현장 벽면 재질·추가 자재(선정리 등)에 따라 최종 금액이 달라질 수 있습니다.</p>
-            </div>
-
-            <div class="s2-actions">
-              <button class="btn btn-outline" type="button" id="s2Copy">📋 문구 복사하기</button>
-              <a class="btn btn-primary" id="s2Sms" href="sms:01030932007">💬 문자로 바로 보내기</a>
-              <a class="btn btn-outline" href="https://tally.so/r/PR5rVQ" target="_blank" rel="noopener">📸 사진 포함해 탈리로 접수</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p class="qb-note"><span aria-hidden="true">ℹ️</span><span>1번은 단계별로, 2번은 한 화면에서 문의 내용이 자동으로 만들어집니다. 1번은 마지막 4단계에서 단가표 기준 예상 견적이 저절로 계산되고, 최종 금액은 현장 사진과 벽 상태를 확인한 뒤 확정합니다. 추가 비용이 생기면 작업 전에 먼저 말씀드립니다.</span></p>
+      <p class="qb-note"><span aria-hidden="true">ℹ️</span><span>마지막 4단계에서 단가표 기준 예상 견적이 저절로 계산됩니다. 최종 금액은 현장 사진과 벽 상태를 확인한 뒤 확정하고, 추가 비용이 생기면 작업 전에 먼저 말씀드립니다.</span></p>
     </div>
   </section>
 
@@ -2071,38 +1912,6 @@
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function ph() { return '<span class="ph">-</span>'; }
-
-  /* ── 스타일 전환 탭 ── */
-  var tabs = [].slice.call(document.querySelectorAll('.beta-tab'));
-  var panels = [].slice.call(document.querySelectorAll('.qb-style'));
-
-  function setStyle(n, doScroll) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('data-style') === String(n);
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function (p) {
-      p.hidden = p.getAttribute('data-style') !== String(n);
-    });
-    if (doScroll) {
-      var sec = document.getElementById('quote-beta');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (window.history && history.replaceState) {
-      if (String(n) === '2') history.replaceState(null, '', '#style2');
-      else history.replaceState(null, '', location.pathname + location.search);
-    }
-    syncBarHeight();
-  }
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { setStyle(t.getAttribute('data-style'), true); });
-  });
-  window.addEventListener('hashchange', function () {
-    setStyle(location.hash === '#style2' ? 2 : 1, false);
-  });
 
   /* ══════════════════════════════════════════
      스타일 1 · 단계별 30초 견적
@@ -2797,379 +2606,6 @@
     if (elTally) elTally.addEventListener('click', feedAdd);
   }
 
-  /* ══════════════════════════════════════════
-     스타일 2 · 한 화면 버튼 선택
-     ══════════════════════════════════════════ */
-  var S2_ITEMS = [
-    {
-      key: 'tv', label: '벽걸이 TV', conds: ['65인치 이하', '75인치 이하', '90인치 이하', '콘크리트 벽', '타일·대리석', '가벽·석고'],
-      extra: [
-        {
-          title: '브라켓 유무',
-          note: "TV에 브라켓이 같이 들어 있으면 '있음', 따로 사셔야 하면 '없음'을 골라 주세요.",
-          opts: [
-            { v: '브라켓 있음 (보유 중)' },
-            { v: '브라켓 없음 · 고정형 필요', sub: '+5만 원' },
-            { v: '브라켓 없음 · 회전형 필요', sub: '+8만 원' }
-          ]
-        },
-        {
-          title: '선 숨김 옵션',
-          note: '콘센트·셋톱 숨김(선 매립)은 5만 원이 예상 견적에 함께 계산됩니다. 몰딩은 현장 확인 후 추가됩니다.',
-          opts: [
-            { v: '선 숨김 안 함 (기본)' },
-            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '+5만 원' },
-            { v: '깔끔 몰딩 처리', sub: '현장 확인' }
-          ]
-        }
-      ]
-    },
-    {
-      key: 'notap', label: '무타공 TV',
-      conds: ['중앙단자 기본형', '하단 무타공', '65인치 이하', '70인치 이상', '80인치 이상', '콘크리트 벽'],
-      subs: {
-        '중앙단자 기본형': '중앙콘센트 기준 60cm 이상',
-        '하단 무타공': '중앙콘센트 50cm 미만일 경우'
-      },
-      incl: '선 숨김 포함가 — 셋톱·선 정리까지 금액에 포함',
-      extra: [
-        {
-          title: '브라켓 유무',
-          note: "TV에 브라켓이 같이 들어 있으면 '있음', 따로 사셔야 하면 '없음'을 골라 주세요.",
-          opts: [
-            { v: '브라켓 있음 (보유 중)' },
-            { v: '브라켓 없음 · 고정형 필요', sub: '+5만 원' },
-            { v: '브라켓 없음 · 회전형 필요', sub: '+8만 원' }
-          ]
-        }
-      ]
-    },
-    { key: 'wash', label: '세탁기·건조기', conds: ['신규 설치', '이전 설치', '단독 설치', '직렬 설치', '드럼 세탁기', '통돌이 세탁기'] },
-    { key: 'fridge', label: '냉장고', conds: ['650L 이하', '650L 이상', '김치냉장고', '신규 설치', '이전 설치', '스카이차 양중'] },
-    { key: 'etc', label: '기타 가전', conds: ['사운드바', 'AI 스피커', 'TV 이전 설치', '합판 보강', '가벽 추가', '스카이차·사다리차'] }
-  ];
-  var s2 = { item: null, conds: [], area: '' };
-
-  var elS2Items = document.getElementById('s2Items');
-  var elS2Conds = document.getElementById('s2Conds');
-  var elS2Hint = document.getElementById('s2CondHint');
-  var elS2Area = document.getElementById('s2Area');
-  var elS2Msg = document.getElementById('s2Msg');
-  var elS2Est = document.getElementById('s2Est');
-  var elS2EstAmount = document.getElementById('s2EstAmount');
-  var elS2EstBasis = document.getElementById('s2EstBasis');
-  var elS2Copy = document.getElementById('s2Copy');
-  var elS2Sms = document.getElementById('s2Sms');
-
-  function s2It() {
-    return s2.item ? S2_ITEMS.filter(function (x) { return x.key === s2.item; })[0] : null;
-  }
-  /* 브라켓·선 숨김은 한 줄에 하나만 — 같은 그룹을 고르면 이전 선택은 풀림 */
-  var S2_RADIO = {
-    '브라켓 있음 (보유 중)': 'bracket',
-    '브라켓 없음 · 고정형 필요': 'bracket',
-    '브라켓 없음 · 회전형 필요': 'bracket',
-    '선 숨김 안 함 (기본)': 'wire',
-    '콘센트·셋톱 숨김 (선 매립)': 'wire',
-    '깔끔 몰딩 처리': 'wire'
-  };
-  function s2BaseConds() {
-    return s2.conds.filter(function (c) { return !S2_RADIO[c]; });
-  }
-  function s2Pick(group) {
-    return s2.conds.filter(function (c) { return S2_RADIO[c] === group; })[0] || '';
-  }
-  function s2Message() {
-    var it = s2It();
-    var est = s2Estimate();
-    var base = s2BaseConds();
-    var lines = [
-      '[명장프로 견적 문의]',
-      '품목: ' + (it ? it.label : '-'),
-      '조건: ' + (base.length ? base.join(', ') : '-')
-    ];
-    if (s2.item === 'tv' || s2.item === 'notap') {
-      if (s2.item === 'notap') lines.push('선 숨김: 포함 (무타공 기본 포함가)');
-      var br = s2Pick('bracket');
-      if (br) {
-        var bp = TV_BRACKET_PRICE[br] || 0;
-        lines.push('브라켓: ' + bracketShort(br) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)'));
-      }
-      var wi = s2Pick('wire');
-      if (s2.item === 'tv' && wi) lines.push('선 숨김: ' + wi + wireNote(wi));
-    }
-    if (est) {
-      lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내'
-        : est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '')) + ']');
-    }
-    lines.push('지역: ' + (s2.area || '-'));
-    lines.push('설치 가능 여부와 예상 비용 안내 부탁드립니다.');
-    return lines.join('\n');
-  }
-
-  /* ── 스타일 2 예상 견적 (같은 단가표 · 확실한 조합만 표시) ── */
-  var S2_ADD = {
-    '사운드바': [50000, 50000],
-    'AI 스피커': [25000, 25000],
-    'TV 이전 설치': [130000, 260000],
-    '합판 보강': [60000, 60000],
-    '가벽 추가': [70000, 70000],
-    '스카이차·사다리차': [70000, 130000]
-  };
-  function sumRange(list) {
-    var lo = 0, hi = 0;
-    list.forEach(function (v) { lo += v[0]; hi += v[1]; });
-    return [lo, hi];
-  }
-
-  function s2Estimate() {
-    if (!s2.item) return null;
-    var c = s2.conds;
-    function sel(v) { return c.indexOf(v) > -1; }
-    var parts = [];
-
-    if (s2.item === 'tv') {
-      var sz = [];
-      if (sel('65인치 이하')) sz.push(70000);
-      if (sel('75인치 이하')) sz.push(100000);
-      if (sel('90인치 이하')) sz.push(150000);
-      if (!sz.length) return null;
-      parts.push([Math.min.apply(null, sz), Math.max.apply(null, sz)]);
-      if (sel('가벽·석고')) parts.push([60000, 70000]);
-      var wiSel = s2Pick('wire');
-      var wiVal = WIRE_PRICE[wiSel] || 0;
-      if (wiVal) parts.push([wiVal, wiVal]);
-      var brSel = s2Pick('bracket');
-      var brVal = TV_BRACKET_PRICE[brSel] || 0;
-      if (brVal) parts.push([brVal, brVal]);
-      var tvSum = sumRange(parts);
-      var tvEst = mkEst(tvSum[0], tvSum[1], '벽걸이 TV'
-        + (sel('가벽·석고') ? ' · 가벽·석고 보강 포함' : '')
-        + (wiVal ? ' · ' + wireShort(wiSel) + ' +' + won(wiVal) + '원' : '')
-        + (brSel ? ' · ' + bracketShort(brSel) + (brVal ? ' +' + won(brVal) + '원' : ' (추가 없음)') : ''));
-      tvEst.wire = (!wiVal && wireNeedsCheck(wiSel)) ? wireShort(wiSel) : '';
-      return tvEst;
-    }
-
-    if (s2.item === 'notap') {
-      var ways = [];
-      if (sel('중앙단자 기본형')) ways.push('중앙단자 기본형');
-      if (sel('하단 무타공')) ways.push('하단 무타공');
-      var szs = [];
-      if (sel('65인치 이하')) szs.push('65인치 이하');
-      if (sel('70인치 이상')) szs.push('70인치 이상');
-      if (sel('80인치 이상')) szs.push('80인치 이상');
-      if (!ways.length || !szs.length) return null;
-      var vals = [];
-      ways.forEach(function (w) { szs.forEach(function (s) { var v = NOTAP_PRICE[w][s]; if (v) vals.push(v); }); });
-      if (!vals.length) return null;
-      var nLo = Math.min.apply(null, vals), nHi = Math.max.apply(null, vals);
-      var nBrSel = s2Pick('bracket');
-      var nBrVal = TV_BRACKET_PRICE[nBrSel] || 0;
-      if (nBrVal) { nLo += nBrVal; nHi += nBrVal; }
-      var nEst = mkEst(nLo, nHi, '무타공 ' + ways.join(' · ') + ' · 선 숨김 포함'
-        + (nBrSel ? ' · ' + bracketShort(nBrSel) + (nBrVal ? ' +' + won(nBrVal) + '원' : ' (추가 없음)') : ''));
-      nEst.badge = '✓ 선 숨김 포함가';
-      return nEst;
-    }
-
-    if (s2.item === 'wash') {
-      var mv = sel('이전 설치');
-      var nw = sel('신규 설치');
-      if (sel('단독 설치') && !sel('직렬 설치')) {
-        return pendingEst('현장 확인 후 안내', '현장 확인',
-          '세탁기·건조기 1대 단독 설치는 현장 상태를 보고 안내드립니다 · 2대(직렬) 기준 110,000원 / 이전 190,000원 (10km 이내)');
-      }
-      if (sel('단독 설치') && sel('직렬 설치')) {
-        return pendingEst('현장 확인 후 안내', '현장 확인', '단독·직렬을 함께 고르셨습니다 · 직렬 기준 110,000원 / 이전 190,000원');
-      }
-      var lo2 = WASH_STACK.install;
-      var hi2 = mv ? WASH_STACK.move : (nw ? WASH_STACK.install : WASH_STACK.move);
-      return mkEst(lo2, hi2, '세탁기·건조기 직렬' + (mv && !nw ? ' 이전 설치 · 10km 이내' : ''));
-    }
-
-    if (s2.item === 'fridge') {
-      var kinds = [];
-      if (sel('650L 이하')) kinds.push('냉장고 650L 이하');
-      if (sel('650L 이상')) kinds.push('냉장고 650L 이상');
-      if (!kinds.length) {
-        if (sel('김치냉장고')) {
-          return pendingEst('현장 확인 후 안내', '현장 확인', '김치냉장고는 크기·양중 여부에 따라 달라집니다 · 냉장고 기준 방문 50,000 ~ 70,000원');
-        }
-        return null;
-      }
-      var mv3 = sel('이전 설치'), nw3 = sel('신규 설치');
-      var fv = [];
-      kinds.forEach(function (k) {
-        if (mv3) fv.push(FRIDGE_PRICE[k].move);
-        if (nw3) fv.push(FRIDGE_PRICE[k].install);
-        if (!mv3 && !nw3) { fv.push(FRIDGE_PRICE[k].install, FRIDGE_PRICE[k].move); }
-      });
-      parts.push([Math.min.apply(null, fv), Math.max.apply(null, fv)]);
-      if (sel('스카이차 양중')) parts.push([130000, 130000]);
-      var sum = sumRange(parts);
-      return mkEst(sum[0], sum[1], kinds.join('·').replace(/냉장고 /g, '') + (mv3 && !nw3 ? ' 이전 설치 · 10km 이내' : '') + (sel('스카이차 양중') ? ' · 스카이차 포함' : ''));
-    }
-
-    if (s2.item === 'etc') {
-      var any = false;
-      Object.keys(S2_ADD).forEach(function (k) {
-        if (sel(k)) { parts.push(S2_ADD[k]); any = true; }
-      });
-      if (!any) return null;
-      var s3 = sumRange(parts);
-      return mkEst(s3[0], s3[1], '추가 항목 ' + c.filter(function (x) { return !!S2_ADD[x]; }).join(' · '));
-    }
-    return null;
-  }
-
-  function renderS2Est() {
-    if (!elS2Est) return;
-    var est = s2Estimate();
-    elS2Est.hidden = !est;
-    if (!est) return;
-    if (elS2EstAmount) {
-      if (est.pending) {
-        elS2EstAmount.className = 's1-est-amount is-pending';
-        elS2EstAmount.textContent = est.amount;
-      } else if (est.min === est.max) {
-        elS2EstAmount.className = 's1-est-amount';
-        elS2EstAmount.innerHTML = won(est.min) + '<span class="unit">원</span>';
-      } else {
-        elS2EstAmount.className = 's1-est-amount';
-        elS2EstAmount.innerHTML = '<span class="approx">약</span> ' + won(est.min) + '원 ~ ' + won(est.max) + '원';
-      }
-    }
-    if (elS2EstBasis) elS2EstBasis.textContent = est.basis;
-    renderEstBadge(document.getElementById('s2EstBadge'), est);
-    renderEstExtra(document.getElementById('s2EstExtra'), est);
-  }
-
-  function renderS2Extra() {
-    var el = document.getElementById('s2Extra');
-    if (!el) return;
-    var it = s2It();
-    var rows = (it && it.extra) || [];
-    var incl = (it && it.incl) || '';
-    if (!rows.length && !incl) { el.hidden = true; el.innerHTML = ''; return; }
-    el.hidden = false;
-    el.innerHTML = (incl
-      ? '<p class="s2-incl"><span aria-hidden="true">✓</span>' + esc(incl) + '</p>'
-      : '') + rows.map(function (g) {
-      var chips = g.opts.map(function (o) {
-        var on = s2.conds.indexOf(o.v) > -1;
-        return '<button class="chip' + (on ? ' is-on' : '') + '" type="button"'
-          + ' data-s2cond="' + esc(o.v) + '">' + esc(o.v)
-          + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
-      }).join('');
-      return '<div class="s2-sub"><div class="s2-sub-t"><i></i>' + esc(g.title) + '</div>'
-        + (g.note ? '<p class="s2-sub-note">' + esc(g.note) + '</p>' : '')
-        + '<div class="chip-row">' + chips + '</div></div>';
-    }).join('');
-  }
-
-  function renderS2Items() {
-    if (!elS2Items) return;
-    elS2Items.innerHTML = S2_ITEMS.map(function (it) {
-      return '<button class="chip' + (s2.item === it.key ? ' is-on' : '') + '" type="button"'
-        + ' data-s2item="' + it.key + '">' + esc(it.label) + '</button>';
-    }).join('');
-  }
-  function renderS2Conds() {
-    if (!elS2Conds) return;
-    var it = s2It();
-    if (!it) {
-      elS2Conds.innerHTML = '<span style="font-size:.82rem;color:#97A2B4;font-weight:600;">위에서 설치 품목을 고르면 조건 버튼이 나옵니다.</span>';
-      if (elS2Hint) elS2Hint.textContent = '품목을 먼저 골라 주세요';
-      renderS2Extra();
-      return;
-    }
-    elS2Conds.innerHTML = it.conds.map(function (c) {
-      var sub = (it.subs || {})[c];
-      return '<button class="chip' + (s2.conds.indexOf(c) > -1 ? ' is-on' : '') + '" type="button"'
-        + ' data-s2cond="' + esc(c) + '">' + esc(c)
-        + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
-    }).join('');
-    if (elS2Hint) elS2Hint.textContent = '여러 개 골라도 됩니다';
-    renderS2Extra();
-  }
-  function renderS2Msg() {
-    if (!elS2Msg) return;
-    var it = s2It();
-    var base = s2BaseConds();
-    var html = [
-      '[명장프로 견적 문의]',
-      '품목: ' + (it ? esc(it.label) : ph()),
-      '조건: ' + (base.length ? esc(base.join(', ')) : ph())
-    ];
-    if (s2.item === 'tv' || s2.item === 'notap') {
-      if (s2.item === 'notap') html.push('선 숨김: 포함 (무타공 기본 포함가)');
-      var br = s2Pick('bracket');
-      var bp = TV_BRACKET_PRICE[br] || 0;
-      html.push('브라켓: ' + (br ? esc(bracketShort(br)) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)') : ph()));
-      if (s2.item === 'tv') {
-        html.push('선 숨김: ' + (s2Pick('wire') ? esc(s2Pick('wire')) + wireNote(s2Pick('wire')) : ph()));
-      }
-    }
-    var est = s2Estimate();
-    if (est) {
-      html.push('[예상 견적: ' + esc(est.pending ? '현장 확인 후 안내'
-        : est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '')) + ']');
-    }
-    html.push(
-      '지역: ' + (s2.area ? esc(s2.area) : ph()),
-      '설치 가능 여부와 예상 비용 안내 부탁드립니다.'
-    );
-    elS2Msg.innerHTML = html.join('\n');
-    if (elS2Sms) elS2Sms.setAttribute('href', encodeForSms(s2Message()));
-    renderS2Est();
-  }
-
-  if (elS2Items) {
-    renderS2Items();
-    renderS2Conds();
-    renderS2Msg();
-
-    elS2Items.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-s2item]');
-      if (!b) return;
-      var key = b.getAttribute('data-s2item');
-      if (s2.item !== key) { s2.item = key; s2.conds = []; }
-      /* 선 숨김은 '안 함'이 기본값 */
-      if (key === 'tv' && !s2Pick('wire')) s2.conds.push('선 숨김 안 함 (기본)');
-      renderS2Items();
-      renderS2Conds();
-      renderS2Msg();
-    });
-
-    /* 세부 조건 + 브라켓·선 숨김 칩 (같은 그룹끼리는 하나만) */
-    var elS2Card = document.querySelector('.s2-card');
-    if (elS2Card) elS2Card.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-s2cond]');
-      if (!b) return;
-      var c = b.getAttribute('data-s2cond');
-      var grp = S2_RADIO[c];
-      var i = s2.conds.indexOf(c);
-      if (i > -1) {
-        s2.conds.splice(i, 1);
-      } else {
-        if (grp) s2.conds = s2.conds.filter(function (x) { return S2_RADIO[x] !== grp; });
-        s2.conds.push(c);
-      }
-      renderS2Conds();
-      renderS2Msg();
-    });
-
-    elS2Area.addEventListener('input', function () {
-      s2.area = elS2Area.value;
-      renderS2Msg();
-    });
-
-    elS2Copy.addEventListener('click', function () { copyText(s2Message(), elS2Copy); });
-  }
-
-  /* ── 최초 진입 스타일 (#style2 지원) ── */
-  setStyle(location.hash === '#style2' ? 2 : 1, false);
 })();
 </script>
 </body>
