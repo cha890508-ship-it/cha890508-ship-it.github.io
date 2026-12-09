@@ -1192,6 +1192,9 @@
 
     /* 견적 섹션 여백 */
     #quote-beta { padding-top: 18px; }
+    /* 아래 안내문 두 번째 span 이 flex:none 이라 모바일에서 가로로 넘치던 문제 */
+    .qb-note span { flex: 1 1 auto; min-width: 0; }
+    .qb-note span:first-child { flex: none; }
     .s1-wizard { scroll-margin-top: calc(var(--beta-h, 0px) + 72px); }
     .s1-wizard.is-flash { animation: wizardFlash 1.5s ease; }
     @keyframes wizardFlash {
