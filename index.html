@@ -1292,6 +1292,31 @@
     @media (prefers-reduced-motion: reduce) {
       .s1-feed-track { transform: none !important; }
     }
+
+    /* ── 3단계 성함 · 희망 일정 (선택) ─────────── */
+    .s1-opt-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 16px;
+    }
+    .s1-opt-row .s1-field { margin: 0; }
+    .s1-field span em {
+      font-style: normal; font-weight: 700; font-size: 0.72rem; color: var(--muted);
+    }
+    .s1-when-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .s1-when-chips button {
+      padding: 7px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+      border: 1px dashed var(--gold-line); background: var(--gold-soft); color: var(--gold-deep);
+      transition: transform .12s ease, background .12s ease, color .12s ease;
+    }
+    .s1-when-chips button.is-on {
+      border-style: solid; border-color: var(--gold-deep);
+      background: var(--gold-deep); color: #fff;
+    }
+    .s1-when-chips button:active { transform: scale(0.98); }
+    @media (max-width: 479px) {
+      .s1-opt-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1446,14 +1471,33 @@
 
               <!-- 3단계 -->
               <div class="s1-step" data-step="3" hidden>
-                <h3>방문 지역과 아파트명을 적어 주세요</h3>
+                <h3>방문하실 지역을 알려 주세요</h3>
                 <p class="s1-sub">의정부·양주·남양주·파주 등 경기 북부, 서울 노원·도봉·강북도 다닙니다.</p>
                 <label class="s1-field" for="s1Area">
-                  <span>지역 · 아파트명</span>
-                  <input id="s1Area" type="text" placeholder="예: 의정부 민락동 ○○아파트" autocomplete="off" enterkeyhint="next" />
+                  <span>방문 지역 (시·동)</span>
+                  <input id="s1Area" type="text" placeholder="예: 의정부시 민락동 (시·동까지만 적으셔도 됩니다)" autocomplete="off" enterkeyhint="next" />
                 </label>
                 <div class="s1-regions" id="s1Regions" role="group" aria-label="지역 빠르게 선택"></div>
-                <div class="s1-hint">아파트명까지 적어 주시면 출장 동선과 주차 여부를 먼저 확인해 드립니다.</div>
+                <div class="s1-hint">시·동까지만 적어 주셔도 예상 견적 안내가 가능합니다. 상세 주소는 예약 확정 시 확인합니다.</div>
+
+                <!-- 성함 · 희망 일정 (선택) -->
+                <div class="s1-opt-row">
+                  <label class="s1-field" for="s1Name">
+                    <span>성함 <em>(선택)</em></span>
+                    <input id="s1Name" type="text" placeholder="예: 홍길동 (생략 가능)" autocomplete="name" enterkeyhint="next" />
+                  </label>
+                  <label class="s1-field" for="s1When">
+                    <span>희망 날짜·시간대 <em>(선택)</em></span>
+                    <input id="s1When" type="text" placeholder="예: 12/14(일) 오전 또는 평일 오후" autocomplete="off" enterkeyhint="done" />
+                  </label>
+                </div>
+                <div class="s1-when-chips" id="s1WhenChips" role="group" aria-label="희망 일정 빠르게 선택">
+                  <button type="button" data-when="이번 주 평일">이번 주 평일</button>
+                  <button type="button" data-when="이번 주말">이번 주말</button>
+                  <button type="button" data-when="다음 주">다음 주</button>
+                  <button type="button" data-when="일정 협의">일정 협의</button>
+                </div>
+                <div class="s1-hint">성함과 희망 일정은 비워 두셔도 그대로 접수됩니다.</div>
 
                 <!-- 설치환경 사진 첨부 (선택) -->
                 <div class="s1-photo" id="s1PhotoBlock">
@@ -2273,7 +2317,7 @@
     }
   };
 
-  var s1 = { cur: 1, item: null, picks: {}, area: '', photos: [] };
+  var s1 = { cur: 1, item: null, picks: {}, area: '', name: '', when: '', photos: [] };
   var S1_PHOTO_MAX = 4;
 
   var elItems = document.getElementById('s1Items');
@@ -2292,6 +2336,9 @@
   var elSmsCopy = document.getElementById('s1Copy');
   var elStep2Title = document.getElementById('s1Step2Title');
   var elRegions = document.getElementById('s1Regions');
+  var elName = document.getElementById('s1Name');
+  var elWhen = document.getElementById('s1When');
+  var elWhenChips = document.getElementById('s1WhenChips');
   var elPhotoBlock = document.getElementById('s1PhotoBlock');
   var elPhotoInput = document.getElementById('s1PhotoInput');
   var elPhotoDrop = document.getElementById('s1PhotoDrop');
@@ -2302,6 +2349,21 @@
   var elShare = document.getElementById('s1Share');
 
   function s1Item() { return s1.item ? S1_ITEMS[s1.item] : null; }
+
+  /* 3단계 선택 입력 · 성함 · 희망 일정 (비워 두어도 접수에 지장 없음) */
+  function s1NameVal() {
+    return ((elName ? elName.value : s1.name) || '').replace(/\s+/g, ' ').trim();
+  }
+  function s1WhenVal() {
+    return ((elWhen ? elWhen.value : s1.when) || '').replace(/\s+/g, ' ').trim();
+  }
+  function syncWhenChips() {
+    if (!elWhenChips) return;
+    var v = s1WhenVal();
+    [].slice.call(elWhenChips.querySelectorAll('[data-when]')).forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-when') === v);
+    });
+  }
 
   /* ══════════════════════════════════════════
      예상 견적 계산 — /quote/ 실제 단가표와 같은 금액
@@ -2516,6 +2578,8 @@
         : est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '')) + ']');
     }
     lines.push('지역: ' + (s1.area || '-'));
+    if (s1NameVal()) lines.push('성함: ' + s1NameVal());
+    if (s1WhenVal()) lines.push('희망 일정: ' + s1WhenVal());
     lines.push(s1PhotoLine());
     lines.push('설치 가능 여부와 예상 비용 안내 부탁드립니다.');
     return lines.join('\n');
@@ -2693,6 +2757,8 @@
       }
     }
     rows.push({ k: '지역', v: s1.area || '-' });
+    if (s1NameVal()) rows.push({ k: '성함', v: s1NameVal() });
+    if (s1WhenVal()) rows.push({ k: '희망 일정', v: s1WhenVal() });
     rows.push({
       k: '설치환경 사진',
       v: s1.photos.length ? s1.photos.length + '장 첨부됨' : '미첨부 (선택)',
@@ -2722,6 +2788,7 @@
     renderS1Regions();
     renderS1Step();
     renderS1Photos();
+    syncWhenChips();
 
     elItems.addEventListener('click', function (e) {
       var b = e.target.closest('[data-item]');
@@ -2749,6 +2816,25 @@
       s1.area = elArea.value;
       s1SyncNav();
     });
+
+    /* 성함 · 희망 일정 — 선택 입력이라 비워 두어도 다음 단계로 넘어갑니다 */
+    if (elName) {
+      elName.addEventListener('input', function () { s1.name = elName.value; });
+    }
+    if (elWhen) {
+      elWhen.addEventListener('input', function () { s1.when = elWhen.value; syncWhenChips(); });
+    }
+    if (elWhenChips) {
+      elWhenChips.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-when]');
+        if (!b || !elWhen) return;
+        var v = b.getAttribute('data-when');
+        elWhen.value = (s1WhenVal() === v) ? '' : v;   /* 한 번 더 누르면 해제 */
+        s1.when = elWhen.value;
+        syncWhenChips();
+        elWhen.focus();
+      });
+    }
 
     elRegions.addEventListener('click', function (e) {
       var b = e.target.closest('[data-region]');
