@@ -1424,7 +1424,7 @@
 
             <div class="s1-feed-sum">
               <span>예약확정 <b id="s1FeedPlan">–</b>건</span>
-              <span>실제 시공 <b id="s1FeedDone">28</b>건</span>
+              <span>누적 시공 <b id="s1FeedDone">7,200+</b>건</span>
             </div>
 
             <div class="s1-feed-board" id="s1FeedBoard">
@@ -2927,6 +2927,10 @@
   var FEED_PIN_MAX = 3;       /* 위에 고정하는 예약 건 최대 줄 수 */
   var FEED_ROLL_MS = 3800;    /* 한 칸 넘어가는 간격 (3.8초) */
   var FEED_MOVE_MS = 700;     /* 넘어가는 데 걸리는 시간 */
+  /* 누적 시공 — 10년 넘게 해 온 실제 시공 건수(7,000건 이상)를 조금 낮게 잡은 라운드 숫자.
+     갤러리 28컷과 DB 시공완료 건은 이 누적 수치 안에 이미 포함되므로 더하지 않고,
+     '7,200+'의 '+'로 '그 이상'만 표시합니다. */
+  var FEED_DONE_TOTAL = '7,200+';
 
   /* 시공 사례 갤러리(#gallery)에 실제로 올라간 28건 — 지역·품목·한 줄 설명만. */
   var FEED_CASES = [
@@ -3149,7 +3153,7 @@
       elFeedPin.hidden = !planned.length;
     }
     if (elFeedPlan) elFeedPlan.textContent = planned.length;
-    if (elFeedDone) elFeedDone.textContent = done.length + FEED_CASES.length;
+    if (elFeedDone) elFeedDone.textContent = FEED_DONE_TOTAL;
 
     paintFeedCases(done);
     measureFeed();
