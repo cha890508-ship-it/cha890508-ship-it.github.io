@@ -2912,7 +2912,10 @@
       }
     });
     [].forEach.call(document.querySelectorAll('.filter-btn'), function (b) {
-      b.addEventListener('click', function () { window.setTimeout(apply, 0); });
+      b.addEventListener('click', function () {
+        expanded = false;                 /* 분류를 바꾸면 다시 6장부터 */
+        window.setTimeout(apply, 0);
+      });
     });
     apply();
   })();
