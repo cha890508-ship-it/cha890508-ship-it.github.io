@@ -660,6 +660,9 @@
       color: #fff; border-radius: 22px; padding: 22px 20px;
       box-shadow: 0 20px 44px rgba(11, 37, 89, 0.24);
     }
+    @media (min-width: 900px) {
+      .s1-feed { position: sticky; top: calc(var(--beta-h, 0px) + 78px); }
+    }
     .s1-feed::after {
       content: ''; position: absolute; right: -60px; top: -60px;
       width: 210px; height: 210px; border-radius: 50%; pointer-events: none;
@@ -669,35 +672,62 @@
       position: relative; display: flex; align-items: center; gap: 8px;
       font-size: 0.86rem; font-weight: 800; letter-spacing: -0.015em;
     }
-    .s1-feed-title { display: inline-flex; align-items: center; gap: 4px; }
+    .s1-feed-title { display: inline-flex; align-items: center; gap: 5px; }
+    .s1-feed-head .live {
+      width: 8px; height: 8px; border-radius: 50%; flex: none;
+      background: #5EE0A0; box-shadow: 0 0 0 4px rgba(94,224,160,0.14);
+      animation: s1live 1.9s ease-in-out infinite;
+    }
     .s1-feed-tag {
       margin-left: auto; font-size: 0.65rem; font-weight: 700;
       color: rgba(255,255,255,0.68);
       border: 1px solid rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 999px;
       white-space: nowrap;
     }
-    .s1-feed-list { list-style: none; display: grid; gap: 9px; margin-top: 14px; position: relative; }
+    .s1-feed-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 11px; position: relative; }
+    .s1-feed-sum span {
+      display: inline-flex; align-items: baseline; gap: 3px;
+      font-size: 0.69rem; font-weight: 700; color: rgba(255,255,255,0.62);
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.13);
+      padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .s1-feed-sum b { font-size: 0.78rem; font-weight: 800; color: #F3DFB6; font-variant-numeric: tabular-nums; }
+
+    .s1-feed-list { list-style: none; display: grid; gap: 8px; margin-top: 11px; position: relative; }
     .s1-feed-list li {
-      display: flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 10px 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 13px; padding: 10px 13px;
+      transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
     }
-    .s1-feed-list .av {
-      width: 32px; height: 32px; flex: none; border-radius: 50%;
-      display: grid; place-items: center;
-      background: rgba(199,161,90,0.24); color: #F3DFB6; border: 1px solid rgba(199,161,90,0.45);
+    .s1-feed-list .f-main { display: flex; align-items: center; gap: 8px; }
+    .s1-feed-list .f-main strong {
+      flex: 1; min-width: 0; font-size: 0.84rem; font-weight: 800; letter-spacing: -0.015em;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .s1-feed-list .av svg { display: block; }
-    .s1-feed-list li > div { min-width: 0; flex: 1; }
-    .s1-feed-list strong { display: block; font-size: 0.83rem; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
-    .s1-feed-list small { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.62); line-height: 1.45; word-break: keep-all; }
+    .s1-feed-list .f-sub { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; }
+    .s1-feed-list .f-sub .item {
+      flex: 1; min-width: 0; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.64);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .s1-feed-list .f-sub .tm {
+      flex: none; font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.46);
+      font-variant-numeric: tabular-nums;
+    }
     .s1-feed-list .st {
-      margin-left: auto; flex: none; white-space: nowrap;
+      flex: none; white-space: nowrap;
       font-size: 0.64rem; font-weight: 800; letter-spacing: -0.01em;
-      padding: 4px 8px; border-radius: 999px; border: 1px solid transparent;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid transparent;
     }
-    .s1-feed-list .st.done { background: rgba(110,231,168,0.14); border-color: rgba(110,231,168,0.3); color: #9EF0C6; }
-    .s1-feed-list .st.plan { background: rgba(199,161,90,0.2); border-color: rgba(199,161,90,0.44); color: #F7E5BE; }
+    .s1-feed-list .st.wait { background: rgba(126,166,255,0.16); border-color: rgba(126,166,255,0.32); color: #BACDFF; }
+    .s1-feed-list .st.ing { background: rgba(199,161,90,0.2); border-color: rgba(199,161,90,0.44); color: #F7E5BE; }
+    .s1-feed-list .st.plan { background: rgba(110,231,168,0.14); border-color: rgba(110,231,168,0.3); color: #9EF0C6; }
+    .s1-feed-list li.is-new {
+      border-color: rgba(199,161,90,0.7); background: rgba(199,161,90,0.16);
+      box-shadow: 0 0 0 3px rgba(199,161,90,0.12);
+      animation: feedPop .5s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes feedPop { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: none; } }
+    .s1-feed-note { margin-top: 10px; font-size: 0.66rem; line-height: 1.5; color: rgba(255,255,255,0.42); position: relative; }
     @keyframes s1live { 0%,100% { opacity: 1; } 50% { opacity: 0.32; } }
     .s1-feed-cta { margin-top: 16px; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.18); position: relative; }
     .s1-feed-cta p { font-size: 0.79rem; color: rgba(255,255,255,0.72); margin-bottom: 8px; }
@@ -710,6 +740,24 @@
     }
     .s1-tel:active { transform: scale(0.99); }
     .s1-feed-cta .note { display: block; margin-top: 8px; font-size: 0.71rem; color: rgba(255,255,255,0.55); text-align: center; }
+
+    /* ── 접수 알림 토스트 ─────────────────────── */
+    .s1-toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 18px);
+      z-index: 90; max-width: calc(100vw - 32px);
+      display: flex; align-items: center; gap: 8px;
+      padding: 11px 16px; border-radius: 999px;
+      background: linear-gradient(180deg, #D9B371 0%, var(--gold) 100%);
+      color: #241a06; font-size: 0.82rem; font-weight: 800; letter-spacing: -0.01em;
+      box-shadow: 0 14px 30px rgba(6,22,52,0.34);
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .s1-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      .s1-toast { transition: none; }
+      .s1-feed-list li.is-new { animation: none; }
+    }
 
     .s1-wizard {
       background: #fff; border: 1px solid var(--border); border-radius: 22px;
@@ -969,49 +1017,48 @@
       <div class="qb-style" id="style1Panel" data-style="1" role="tabpanel" aria-labelledby="tabStyle1">
         <div class="s1-grid">
 
-          <!-- 왼쪽: 최근 시공 현장 -->
-          <aside class="s1-feed">
+          <!-- 왼쪽: 실시간 견적 현황 -->
+          <aside class="s1-feed" aria-labelledby="s1FeedTitle">
             <div class="s1-feed-head">
-              <span class="s1-feed-title">📍 최근 시공 현장</span>
+              <span class="live" aria-hidden="true"></span>
+              <span class="s1-feed-title" id="s1FeedTitle">📋 실시간 견적 현황</span>
               <span class="s1-feed-tag">경기·서울 북부</span>
             </div>
-            <ul class="s1-feed-list">
-              <li>
-                <span class="av" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-                </span>
-                <div><strong>의정부 민락동</strong><small>75인치 무타공 · 셋톱 매립</small></div>
-                <span class="st done">시공 완료</span>
+
+            <div class="s1-feed-sum">
+              <span>진행 중 <b id="s1FeedOpen">6</b>건</span>
+              <span>예약확정 <b id="s1FeedPlan">2</b>건</span>
+            </div>
+
+            <ul class="s1-feed-list" id="s1Feed" aria-live="polite">
+              <li data-status="ing">
+                <div class="f-main"><strong>의정부 민락동 · 김*수</strong><span class="st ing">상담중</span></div>
+                <div class="f-sub"><span class="item">77인치 무타공 TV</span><span class="tm">오늘 12:41</span></div>
               </li>
-              <li>
-                <span class="av" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-                </span>
-                <div><strong>양주 옥정</strong><small>세탁기·건조기 직렬 설치</small></div>
-                <span class="st done">시공 완료</span>
+              <li data-status="plan">
+                <div class="f-main"><strong>서울 마포(마래푸)</strong><span class="st plan">예약확정</span></div>
+                <div class="f-sub"><span class="item">77인치 무타공 TV</span><span class="tm">12/12 (금)</span></div>
               </li>
-              <li>
-                <span class="av" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-                </span>
-                <div><strong>남양주 다산</strong><small>65인치 벽걸이 · 타일 아트월</small></div>
-                <span class="st done">시공 완료</span>
+              <li data-status="plan">
+                <div class="f-main"><strong>양주 옥정 · 이*영</strong><span class="st plan">예약확정</span></div>
+                <div class="f-sub"><span class="item">세탁기·건조기 직렬 설치</span><span class="tm">12/11 (목)</span></div>
               </li>
-              <li>
-                <span class="av" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-                </span>
-                <div><strong>파주 운정</strong><small>냉장고 4도어 이전 설치</small></div>
-                <span class="st done">시공 완료</span>
+              <li data-status="wait">
+                <div class="f-main"><strong>남양주 다산 · 박*호</strong><span class="st wait">접수완료</span></div>
+                <div class="f-sub"><span class="item">65인치 벽걸이 TV</span><span class="tm">오늘 11:58</span></div>
               </li>
-              <li>
-                <span class="av" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-                </span>
-                <div><strong>서울 마포(마래푸)</strong><small>77인치 무타공 TV</small></div>
-                <span class="st plan">예약 확정</span>
+              <li data-status="ing">
+                <div class="f-main"><strong>파주 운정 · 최*진</strong><span class="st ing">상담중</span></div>
+                <div class="f-sub"><span class="item">냉장고 4도어 이전 설치</span><span class="tm">오늘 10:22</span></div>
+              </li>
+              <li data-status="wait">
+                <div class="f-main"><strong>서울 노원 · 정*아</strong><span class="st wait">접수완료</span></div>
+                <div class="f-sub"><span class="item">75인치 벽걸이 TV</span><span class="tm">어제 19:05</span></div>
               </li>
             </ul>
+
+            <p class="s1-feed-note">※ 이름은 개인정보 보호를 위해 가렸고, 상태는 상담·예약 진행에 따라 바뀝니다.</p>
+
             <div class="s1-feed-cta">
               <p>사진 없이 바로 상담</p>
               <a class="s1-tel" href="tel:01030932007">📞 010-3093-2007</a>
@@ -1058,10 +1105,11 @@
                 <h3>이대로 접수하시면 됩니다</h3>
                 <p class="s1-sub">아래 내용이 그대로 문자로 전달됩니다. 사진은 탈리 폼에서 함께 보내실 수 있어요.</p>
                 <div class="s1-summary" id="s1Summary"></div>
+                <p class="s1-hint" id="s1TestHint">🧪 테스트: 아래 <strong>문자로 바로 접수</strong>를 누르면 왼쪽 <strong>실시간 견적 현황</strong> 맨 위에 방금 접수한 건으로 바로 올라갑니다.</p>
                 <div class="s1-actions">
                   <a class="btn btn-primary span2" id="s1Sms" href="sms:01030932007">💬 문자로 바로 접수</a>
                   <button class="btn btn-outline" type="button" id="s1Copy">📋 내용 복사</button>
-                  <a class="btn btn-outline" href="https://tally.so/r/PR5rVQ" target="_blank" rel="noopener">📸 사진 첨부해 탈리로 보내기</a>
+                  <a class="btn btn-outline" id="s1Tally" href="https://tally.so/r/PR5rVQ" target="_blank" rel="noopener">📸 사진 첨부해 탈리로 보내기</a>
                 </div>
               </div>
             </div>
@@ -2042,6 +2090,73 @@
     });
 
     elSmsCopy.addEventListener('click', function () { copyText(s1Message(), elSmsCopy); });
+  }
+
+  /* ══════════════════════════════════════════
+     스타일 1 · 실시간 견적 현황 (로컬 상태 반영)
+     ══════════════════════════════════════════ */
+  var elFeed = document.getElementById('s1Feed');
+  var elFeedOpen = document.getElementById('s1FeedOpen');
+  var elFeedPlan = document.getElementById('s1FeedPlan');
+  var s1FeedLast = '';
+
+  function feedStats() {
+    if (!elFeed) return;
+    var rows = [].slice.call(elFeed.querySelectorAll('li'));
+    if (elFeedOpen) elFeedOpen.textContent = rows.length;
+    if (elFeedPlan) {
+      elFeedPlan.textContent = rows.filter(function (li) {
+        return li.getAttribute('data-status') === 'plan';
+      }).length;
+    }
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('s1Toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 's1Toast';
+      t.className = 's1-toast';
+      t.setAttribute('role', 'status');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    void t.offsetWidth;
+    t.classList.add('is-on');
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () { t.classList.remove('is-on'); }, 3200);
+  }
+
+  /* 견적 접수(문자·탈리 버튼) 시 방금 입력한 건을 현황 맨 위에 추가 */
+  function feedAdd() {
+    if (!elFeed || !s1.item) return;
+    var area = (s1.area || '').trim();
+    if (!area) return;
+    var it = s1Item();
+    var conds = s1CondList();
+    var sig = s1.item + '|' + conds.join('|') + '|' + area;
+    if (sig === s1FeedLast) return;
+    s1FeedLast = sig;
+
+    var li = document.createElement('li');
+    li.className = 'is-new';
+    li.setAttribute('data-status', 'wait');
+    li.innerHTML =
+      '<div class="f-main"><strong>' + esc(area) + '</strong><span class="st wait">접수완료</span></div>'
+      + '<div class="f-sub"><span class="item">'
+      + esc(it.label + (conds.length ? ' · ' + conds.join(' · ') : ''))
+      + '</span><span class="tm">방금</span></div>';
+    elFeed.insertBefore(li, elFeed.firstChild);
+    window.setTimeout(function () { li.classList.remove('is-new'); }, 6000);
+    feedStats();
+    toast('✅ 실시간 견적 현황 맨 위에 접수되었습니다');
+  }
+
+  if (elFeed) {
+    feedStats();
+    if (elSms) elSms.addEventListener('click', feedAdd);
+    var elTally = document.getElementById('s1Tally');
+    if (elTally) elTally.addEventListener('click', feedAdd);
   }
 
   /* ══════════════════════════════════════════
