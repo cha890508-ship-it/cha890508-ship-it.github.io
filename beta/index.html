@@ -1034,7 +1034,7 @@
       transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
     }
     .hmenu-btn:hover { border-color: var(--gold-deep); background: var(--gold-soft); }
-    .hmenu-ico { font-size: 0.95rem; line-height: 1; }
+    .hmenu-ico { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
     .hmenu.is-open .hmenu-btn {
       background: var(--navy); border-color: var(--navy); color: #fff;
       box-shadow: 0 6px 16px rgba(11, 37, 89, 0.28);
@@ -1218,7 +1218,7 @@
     <!-- 상단 오른쪽 · 메뉴 (베타 전용) -->
     <div class="hmenu" id="hdrMenu">
       <button class="hmenu-btn" type="button" id="hdrMenuBtn" aria-expanded="false" aria-controls="hdrMenuPanel" aria-label="메뉴 열기">
-        <span class="hmenu-ico" aria-hidden="true">☰</span>
+        <span class="hmenu-ico" aria-hidden="true"><svg width="14" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1 1.5h12M1 6h12M1 10.5h12"/></svg></span>
         <span>메뉴</span>
       </button>
       <div class="hmenu-panel" id="hdrMenuPanel" hidden>
