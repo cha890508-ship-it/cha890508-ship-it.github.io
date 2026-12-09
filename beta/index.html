@@ -845,6 +845,49 @@
     .s1-summary .row { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 12px 14px; background: #fff; }
     .s1-summary .k { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
     .s1-summary .v { font-size: 0.87rem; font-weight: 700; letter-spacing: -0.015em; }
+
+    /* ── 4단계 예상 견적 강조 박스 ─────────────── */
+    .s1-est, .s2-est {
+      position: relative; overflow: hidden;
+      margin-top: 14px; padding: 16px 18px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #071A40 0%, #0B2559 58%, #16357A 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(11, 37, 89, 0.22);
+      animation: s1estIn .34s cubic-bezier(.4, 0, .2, 1);
+    }
+    .s2-est { margin-top: 12px; animation: none; }
+    .s1-est::after, .s2-est::after {
+      content: ''; position: absolute; right: -46px; top: -46px;
+      width: 150px; height: 150px; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(199,161,90,0.34) 0%, rgba(199,161,90,0) 70%);
+    }
+    @keyframes s1estIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .s1-est { animation: none; } }
+    .s1-est-label {
+      position: relative; display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.02em;
+      color: #F3DFB6;
+    }
+    .s1-est-amount {
+      position: relative; margin-top: 3px;
+      font-size: clamp(1.6rem, 6vw, 2rem); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.25; color: #fff; font-variant-numeric: tabular-nums;
+    }
+    .s1-est-amount .unit { font-size: 0.72em; font-weight: 700; margin-left: 2px; }
+    .s1-est-amount.is-pending { font-size: 1.22rem; letter-spacing: -0.02em; color: #F3DFB6; }
+    .s1-est-amount .approx { font-size: 0.62em; font-weight: 700; color: rgba(255,255,255,0.72); margin-right: 3px; }
+    .s1-est-basis {
+      position: relative; margin-top: 5px;
+      font-size: 0.76rem; font-weight: 600; line-height: 1.5;
+      color: rgba(255,255,255,0.72); word-break: keep-all;
+    }
+    .s1-est-note {
+      position: relative; margin-top: 10px; padding-top: 9px;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+      font-size: 0.68rem; font-weight: 600; line-height: 1.5;
+      color: rgba(255,255,255,0.52); word-break: keep-all;
+    }
     .s1-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
     .s1-actions .btn { padding: 13px 12px; font-size: 0.88rem; }
     .s1-actions .span2 { grid-column: 1 / -1; }
@@ -1077,14 +1120,14 @@
               <!-- 1단계 -->
               <div class="s1-step" data-step="1">
                 <h3>어떤 설치를 도와드릴까요?</h3>
-                <p class="s1-sub">품목을 하나만 골라 주세요. 30초면 견적 문의가 끝납니다.</p>
+                <p class="s1-sub">품목을 하나만 골라 주세요. 30초면 끝, 마지막 단계에서 예상 견적까지 한 번에 나옵니다.</p>
                 <div class="opt-grid" id="s1Items" role="group" aria-label="설치 품목"></div>
               </div>
 
               <!-- 2단계 -->
               <div class="s1-step" data-step="2" hidden>
                 <h3 id="s1Step2Title">조건을 골라 주세요</h3>
-                <p class="s1-sub">현장에 맞는 항목만 눌러 주세요.</p>
+                <p class="s1-sub">현장에 맞는 항목만 눌러 주세요. 금액은 마지막 단계에서 한 번에 보여 드립니다.</p>
                 <div id="s1Groups"></div>
               </div>
 
@@ -1105,6 +1148,12 @@
                 <h3>이대로 접수하시면 됩니다</h3>
                 <p class="s1-sub">아래 내용이 그대로 문자로 전달됩니다. 사진은 탈리 폼에서 함께 보내실 수 있어요.</p>
                 <div class="s1-summary" id="s1Summary"></div>
+                <div class="s1-est" id="s1Est">
+                  <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
+                  <div class="s1-est-amount" id="s1EstAmount">-</div>
+                  <div class="s1-est-basis" id="s1EstBasis"></div>
+                  <p class="s1-est-note">※ 현장 벽면 재질·추가 자재(선정리 등)에 따라 최종 금액이 달라질 수 있습니다.</p>
+                </div>
                 <p class="s1-hint" id="s1TestHint">🧪 테스트: 아래 <strong>문자로 바로 접수</strong>를 누르면 왼쪽 <strong>실시간 견적 현황</strong> 맨 위에 방금 접수한 건으로 바로 올라갑니다.</p>
                 <div class="s1-actions">
                   <a class="btn btn-primary span2" id="s1Sms" href="sms:01030932007">💬 문자로 바로 접수</a>
@@ -1153,6 +1202,13 @@
               <div class="s2-auto-box" id="s2Msg" aria-live="polite"></div>
             </div>
 
+            <div class="s1-est s2-est" id="s2Est" hidden>
+              <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
+              <div class="s1-est-amount" id="s2EstAmount">-</div>
+              <div class="s1-est-basis" id="s2EstBasis"></div>
+              <p class="s1-est-note">※ 현장 벽면 재질·추가 자재(선정리 등)에 따라 최종 금액이 달라질 수 있습니다.</p>
+            </div>
+
             <div class="s2-actions">
               <button class="btn btn-outline" type="button" id="s2Copy">📋 문구 복사하기</button>
               <a class="btn btn-primary" id="s2Sms" href="sms:01030932007">💬 문자로 바로 보내기</a>
@@ -1162,7 +1218,7 @@
         </div>
       </div>
 
-      <p class="qb-note"><span aria-hidden="true">ℹ️</span><span>1번은 단계별로, 2번은 한 화면에서 문의 내용이 자동으로 만들어집니다. 금액은 현장 사진과 벽 상태를 확인한 뒤 확정하고, 추가 비용이 생기면 작업 전에 먼저 말씀드립니다.</span></p>
+      <p class="qb-note"><span aria-hidden="true">ℹ️</span><span>1번은 단계별로, 2번은 한 화면에서 문의 내용이 자동으로 만들어집니다. 1번은 마지막 4단계에서 단가표 기준 예상 견적이 저절로 계산되고, 최종 금액은 현장 사진과 벽 상태를 확인한 뒤 확정합니다. 추가 비용이 생기면 작업 전에 먼저 말씀드립니다.</span></p>
     </div>
   </section>
 
@@ -1927,12 +1983,117 @@
   var elPrev = document.getElementById('s1Back');
   var elNext = document.getElementById('s1Next');
   var elSummary = document.getElementById('s1Summary');
+  var elEst = document.getElementById('s1Est');
+  var elEstAmount = document.getElementById('s1EstAmount');
+  var elEstBasis = document.getElementById('s1EstBasis');
   var elSms = document.getElementById('s1Sms');
   var elSmsCopy = document.getElementById('s1Copy');
   var elStep2Title = document.getElementById('s1Step2Title');
   var elRegions = document.getElementById('s1Regions');
 
   function s1Item() { return s1.item ? S1_ITEMS[s1.item] : null; }
+
+  /* ══════════════════════════════════════════
+     예상 견적 계산 — /quote/ 실제 단가표와 같은 금액
+     (2026-12-06 무타공 2만 원 인하 반영분 기준)
+     ══════════════════════════════════════════ */
+  var TV_SIZE_PRICE = { '65인치 이하': 70000, '75인치 이하': 100000, '90인치 이하': 150000 };
+  var NOTAP_PRICE = {
+    '중앙단자 기본형': { '65인치 이하': 210000, '70인치 이상': 240000, '80인치 이상': 270000 },
+    '하단 무타공': { '65인치 이하': 280000, '70인치 이상': 310000, '80인치 이상': 340000 }
+  };
+  var WASH_STACK = { install: 110000, move: 190000 };      /* 세탁기·건조기 직렬 */
+  var FRIDGE_PRICE = {
+    '냉장고 650L 이하': { install: 50000, move: 130000 },
+    '냉장고 650L 이상': { install: 70000, move: 150000 }
+  };
+
+  function won(n) { return Number(n).toLocaleString('ko-KR'); }
+  function manText(n) { return (Math.round(n / 1000) / 10) + '만'; }
+  function mkEst(min, max, basis) {
+    return {
+      min: min, max: max,
+      amount: (min === max) ? won(min) + '원' : '약 ' + won(min) + '원 ~ ' + won(max) + '원',
+      short: (min === max) ? manText(min) + ' 원' : manText(min) + '~' + manText(max) + ' 원',
+      basis: basis
+    };
+  }
+  function pendingEst(amount, short, basis) {
+    return { pending: true, amount: amount, short: short, basis: basis };
+  }
+
+  function s1Estimate() {
+    var p = s1.picks;
+    if (!s1.item) return null;
+
+    if (s1.item === 'tv') {
+      var base = TV_SIZE_PRICE[p.size];
+      if (!base) return null;
+      var min = base, max = base;
+      var basis = '벽걸이 TV ' + p.size;
+      if (p.wall === '가벽·석고') {
+        min += 60000; max += 70000;
+        basis += ' · 가벽·석고 (합판 보강 6만 ~ 가벽 시공 7만 원) 현장 확인';
+      } else if (p.wall) {
+        basis += ' · ' + p.wall;
+      }
+      return mkEst(min, max, basis);
+    }
+
+    if (s1.item === 'notap') {
+      var row = NOTAP_PRICE[p.way];
+      var nv = row && row[p.size];
+      if (!nv) return null;
+      return mkEst(nv, nv, '무타공 ' + p.way + ' · ' + p.size);
+    }
+
+    if (s1.item === 'wash') {
+      var mv = (p.type === '이전 설치');
+      if (p.layout === '직렬 설치') {
+        var wv = mv ? WASH_STACK.move : WASH_STACK.install;
+        return mkEst(wv, wv, '세탁기·건조기 직렬 ' + (mv ? '이전 설치 · 10km 이내' : '신규 설치'));
+      }
+      return pendingEst(
+        '현장 확인 후 안내', '현장 확인',
+        '세탁기·건조기 1대(단독) 설치는 단가표에 없는 항목입니다 · 직렬(2대) 기준 ' + won(WASH_STACK.install) + '원' + (mv ? ' / 이전 190,000원 (10km 이내)' : '')
+      );
+    }
+
+    if (s1.item === 'fridge') {
+      var mv2 = (p.type === '이전 설치');
+      var frow = FRIDGE_PRICE[p.kind];
+      if (!frow) {
+        return pendingEst(
+          '현장 확인 후 안내', '현장 확인',
+          '김치냉장고는 크기·양중 여부에 따라 달라집니다 · 냉장고 기준 방문 50,000 ~ 70,000원'
+        );
+      }
+      return mkEst(mv2 ? frow.move : frow.install, mv2 ? frow.move : frow.install,
+        p.kind + (mv2 ? ' 이전 설치 · 10km 이내 (10km마다 20,000원 추가)' : ' 방문 설치'));
+    }
+    return null;
+  }
+
+  function renderS1Estimate() {
+    if (!elEst) return;
+    var est = s1Estimate();
+    if (elEstAmount) {
+      if (!est) {
+        elEstAmount.className = 's1-est-amount is-pending';
+        elEstAmount.textContent = '조건을 모두 고르면 금액이 나옵니다';
+      } else if (est.pending) {
+        elEstAmount.className = 's1-est-amount is-pending';
+        elEstAmount.textContent = est.amount;
+      } else if (est.min === est.max) {
+        elEstAmount.className = 's1-est-amount';
+        elEstAmount.innerHTML = won(est.min) + '<span class="unit">원</span>';
+      } else {
+        elEstAmount.className = 's1-est-amount';
+        elEstAmount.innerHTML = '<span class="approx">약</span>' + won(est.min) + '원 ~ ' + won(est.max) + '원';
+      }
+    }
+    if (elEstBasis) elEstBasis.textContent = est ? est.basis : '';
+  }
 
   function s1CondList() {
     var it = s1Item();
@@ -1949,11 +2110,16 @@
   function s1Message() {
     var it = s1Item();
     var conds = s1CondList();
-    return '[명장프로 견적 문의]\n'
-      + '품목: ' + (it ? it.label : '-') + '\n'
-      + '조건: ' + (conds.length ? conds.join(' · ') : '-') + '\n'
-      + '지역: ' + (s1.area || '-') + '\n'
-      + '설치 가능 여부와 예상 비용 안내 부탁드립니다.';
+    var est = s1Estimate();
+    var lines = [
+      '[명장프로 견적 문의]',
+      '품목: ' + (it ? it.label : '-'),
+      '조건: ' + (conds.length ? conds.join(' · ') : '-')
+    ];
+    if (est) lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내' : est.amount) + ']');
+    lines.push('지역: ' + (s1.area || '-'));
+    lines.push('설치 가능 여부와 예상 비용 안내 부탁드립니다.');
+    return lines.join('\n');
   }
 
   function renderS1Items() {
@@ -2034,6 +2200,7 @@
         }).join('');
       }
       if (elSms) elSms.setAttribute('href', encodeForSms(s1Message()));
+      renderS1Estimate();
     }
     s1SyncNav();
   }
@@ -2134,6 +2301,7 @@
     if (!area) return;
     var it = s1Item();
     var conds = s1CondList();
+    var est = s1Estimate();
     var sig = s1.item + '|' + conds.join('|') + '|' + area;
     if (sig === s1FeedLast) return;
     s1FeedLast = sig;
@@ -2144,7 +2312,7 @@
     li.innerHTML =
       '<div class="f-main"><strong>' + esc(area) + '</strong><span class="st wait">접수완료</span></div>'
       + '<div class="f-sub"><span class="item">'
-      + esc(it.label + (conds.length ? ' · ' + conds.join(' · ') : ''))
+      + esc(it.label + (conds.length ? ' · ' + conds.join(' · ') : '') + (est ? ' · ' + est.short : ''))
       + '</span><span class="tm">방금</span></div>';
     elFeed.insertBefore(li, elFeed.firstChild);
     window.setTimeout(function () { li.classList.remove('is-new'); }, 6000);
@@ -2176,6 +2344,9 @@
   var elS2Hint = document.getElementById('s2CondHint');
   var elS2Area = document.getElementById('s2Area');
   var elS2Msg = document.getElementById('s2Msg');
+  var elS2Est = document.getElementById('s2Est');
+  var elS2EstAmount = document.getElementById('s2EstAmount');
+  var elS2EstBasis = document.getElementById('s2EstBasis');
   var elS2Copy = document.getElementById('s2Copy');
   var elS2Sms = document.getElementById('s2Sms');
 
@@ -2184,11 +2355,133 @@
   }
   function s2Message() {
     var it = s2It();
-    return '[명장프로 견적 문의]\n'
-      + '품목: ' + (it ? it.label : '-') + '\n'
-      + '조건: ' + (s2.conds.length ? s2.conds.join(', ') : '-') + '\n'
-      + '지역: ' + (s2.area || '-') + '\n'
-      + '설치 가능 여부와 예상 비용 안내 부탁드립니다.';
+    var est = s2Estimate();
+    var lines = [
+      '[명장프로 견적 문의]',
+      '품목: ' + (it ? it.label : '-'),
+      '조건: ' + (s2.conds.length ? s2.conds.join(', ') : '-')
+    ];
+    if (est) lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내' : est.amount) + ']');
+    lines.push('지역: ' + (s2.area || '-'));
+    lines.push('설치 가능 여부와 예상 비용 안내 부탁드립니다.');
+    return lines.join('\n');
+  }
+
+  /* ── 스타일 2 예상 견적 (같은 단가표 · 확실한 조합만 표시) ── */
+  var S2_ADD = {
+    '사운드바': [50000, 50000],
+    'AI 스피커': [25000, 25000],
+    'TV 이전 설치': [130000, 260000],
+    '합판 보강': [60000, 60000],
+    '가벽 추가': [70000, 70000],
+    '스카이차·사다리차': [70000, 130000]
+  };
+  function sumRange(list) {
+    var lo = 0, hi = 0;
+    list.forEach(function (v) { lo += v[0]; hi += v[1]; });
+    return [lo, hi];
+  }
+
+  function s2Estimate() {
+    if (!s2.item) return null;
+    var c = s2.conds;
+    function sel(v) { return c.indexOf(v) > -1; }
+    var parts = [];
+
+    if (s2.item === 'tv') {
+      var sz = [];
+      if (sel('65인치 이하')) sz.push(70000);
+      if (sel('75인치 이하')) sz.push(100000);
+      if (sel('90인치 이하')) sz.push(150000);
+      if (!sz.length) return null;
+      parts.push([Math.min.apply(null, sz), Math.max.apply(null, sz)]);
+      if (sel('가벽·석고')) parts.push([60000, 70000]);
+      return mkEst(sumRange(parts)[0], sumRange(parts)[1], '벽걸이 TV' + (sel('가벽·석고') ? ' · 가벽·석고 보강 포함' : ''));
+    }
+
+    if (s2.item === 'notap') {
+      var ways = [];
+      if (sel('중앙단자 기본형')) ways.push('중앙단자 기본형');
+      if (sel('하단 무타공')) ways.push('하단 무타공');
+      var szs = [];
+      if (sel('65인치 이하')) szs.push('65인치 이하');
+      if (sel('70인치 이상')) szs.push('70인치 이상');
+      if (sel('80인치 이상')) szs.push('80인치 이상');
+      if (!ways.length || !szs.length) return null;
+      var vals = [];
+      ways.forEach(function (w) { szs.forEach(function (s) { var v = NOTAP_PRICE[w][s]; if (v) vals.push(v); }); });
+      if (!vals.length) return null;
+      return mkEst(Math.min.apply(null, vals), Math.max.apply(null, vals), '무타공 ' + ways.join(' · '));
+    }
+
+    if (s2.item === 'wash') {
+      var mv = sel('이전 설치');
+      var nw = sel('신규 설치');
+      if (sel('단독 설치') && !sel('직렬 설치')) {
+        return pendingEst('현장 확인 후 안내', '현장 확인',
+          '세탁기·건조기 1대(단독)는 단가표에 없는 항목입니다 · 직렬 기준 110,000원 / 이전 190,000원 (10km 이내)');
+      }
+      if (sel('단독 설치') && sel('직렬 설치')) {
+        return pendingEst('현장 확인 후 안내', '현장 확인', '단독·직렬을 함께 고르셨습니다 · 직렬 기준 110,000원 / 이전 190,000원');
+      }
+      var lo2 = WASH_STACK.install;
+      var hi2 = mv ? WASH_STACK.move : (nw ? WASH_STACK.install : WASH_STACK.move);
+      return mkEst(lo2, hi2, '세탁기·건조기 직렬' + (mv && !nw ? ' 이전 설치 · 10km 이내' : ''));
+    }
+
+    if (s2.item === 'fridge') {
+      var kinds = [];
+      if (sel('650L 이하')) kinds.push('냉장고 650L 이하');
+      if (sel('650L 이상')) kinds.push('냉장고 650L 이상');
+      if (!kinds.length) {
+        if (sel('김치냉장고')) {
+          return pendingEst('현장 확인 후 안내', '현장 확인', '김치냉장고는 크기·양중 여부에 따라 달라집니다 · 냉장고 기준 방문 50,000 ~ 70,000원');
+        }
+        return null;
+      }
+      var mv3 = sel('이전 설치'), nw3 = sel('신규 설치');
+      var fv = [];
+      kinds.forEach(function (k) {
+        if (mv3) fv.push(FRIDGE_PRICE[k].move);
+        if (nw3) fv.push(FRIDGE_PRICE[k].install);
+        if (!mv3 && !nw3) { fv.push(FRIDGE_PRICE[k].install, FRIDGE_PRICE[k].move); }
+      });
+      parts.push([Math.min.apply(null, fv), Math.max.apply(null, fv)]);
+      if (sel('스카이차 양중')) parts.push([130000, 130000]);
+      var sum = sumRange(parts);
+      return mkEst(sum[0], sum[1], kinds.join('·').replace(/냉장고 /g, '') + (mv3 && !nw3 ? ' 이전 설치 · 10km 이내' : '') + (sel('스카이차 양중') ? ' · 스카이차 포함' : ''));
+    }
+
+    if (s2.item === 'etc') {
+      var any = false;
+      Object.keys(S2_ADD).forEach(function (k) {
+        if (sel(k)) { parts.push(S2_ADD[k]); any = true; }
+      });
+      if (!any) return null;
+      var s3 = sumRange(parts);
+      return mkEst(s3[0], s3[1], '추가 항목 ' + c.filter(function (x) { return !!S2_ADD[x]; }).join(' · '));
+    }
+    return null;
+  }
+
+  function renderS2Est() {
+    if (!elS2Est) return;
+    var est = s2Estimate();
+    elS2Est.hidden = !est;
+    if (!est) return;
+    if (elS2EstAmount) {
+      if (est.pending) {
+        elS2EstAmount.className = 's1-est-amount is-pending';
+        elS2EstAmount.textContent = est.amount;
+      } else if (est.min === est.max) {
+        elS2EstAmount.className = 's1-est-amount';
+        elS2EstAmount.innerHTML = won(est.min) + '<span class="unit">원</span>';
+      } else {
+        elS2EstAmount.className = 's1-est-amount';
+        elS2EstAmount.innerHTML = '<span class="approx">약</span>' + won(est.min) + '원 ~ ' + won(est.max) + '원';
+      }
+    }
+    if (elS2EstBasis) elS2EstBasis.textContent = est.basis;
   }
 
   function renderS2Items() {
@@ -2218,12 +2511,17 @@
     var html = [
       '[명장프로 견적 문의]',
       '품목: ' + (it ? esc(it.label) : ph()),
-      '조건: ' + (s2.conds.length ? esc(s2.conds.join(', ')) : ph()),
+      '조건: ' + (s2.conds.length ? esc(s2.conds.join(', ')) : ph())
+    ];
+    var est = s2Estimate();
+    if (est) html.push('[예상 견적: ' + esc(est.pending ? '현장 확인 후 안내' : est.amount) + ']');
+    html.push(
       '지역: ' + (s2.area ? esc(s2.area) : ph()),
       '설치 가능 여부와 예상 비용 안내 부탁드립니다.'
-    ].join('\n');
-    elS2Msg.innerHTML = html;
+    );
+    elS2Msg.innerHTML = html.join('\n');
     if (elS2Sms) elS2Sms.setAttribute('href', encodeForSms(s2Message()));
+    renderS2Est();
   }
 
   if (elS2Items) {
