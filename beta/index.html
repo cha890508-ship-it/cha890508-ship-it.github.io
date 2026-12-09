@@ -871,6 +871,33 @@
       font-size: 0.74rem; font-weight: 800; letter-spacing: 0.02em;
       color: #F3DFB6;
     }
+    /* ── 예상 견적 박스 · '선 숨김 포함가' 배지 ── */
+    .s1-est-badge {
+      position: relative; display: inline-flex; align-items: center; gap: 4px;
+      margin: 4px 0 1px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(110, 231, 168, 0.14); border: 1px solid rgba(110, 231, 168, 0.5);
+      font-size: 0.71rem; font-weight: 800; letter-spacing: -0.015em;
+      color: #9CF3C4;
+    }
+    .s1-est-badge[hidden] { display: none; }
+
+    /* ── 무타공 TV '선 숨김 포함가' 안내 (선택 화면) ── */
+    .s1-incl {
+      display: flex; align-items: flex-start; gap: 7px;
+      margin-bottom: 15px; padding: 10px 13px; border-radius: 12px;
+      background: #ECFAF2; border: 1px solid #BFEBD2;
+      font-size: 0.77rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.45;
+      color: #116B43; word-break: keep-all;
+    }
+    .s1-incl span { font-size: 0.84rem; line-height: 1.25; color: #0E9F5C; flex: none; }
+    .s2-incl {
+      display: flex; align-items: flex-start; gap: 6px;
+      margin: 0 0 11px; padding: 9px 12px; border-radius: 11px;
+      background: #ECFAF2; border: 1px solid #BFEBD2;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.45;
+      color: #116B43; word-break: keep-all;
+    }
+    .s2-incl span { color: #0E9F5C; flex: none; }
     .s1-est-amount {
       position: relative; margin-top: 3px;
       font-size: clamp(1.6rem, 6vw, 2rem); font-weight: 800; letter-spacing: -0.03em;
@@ -1173,6 +1200,7 @@
                 <div class="s1-summary" id="s1Summary"></div>
                 <div class="s1-est" id="s1Est">
                   <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
+                  <div class="s1-est-badge" id="s1EstBadge" hidden></div>
                   <div class="s1-est-amount" id="s1EstAmount">-</div>
                   <div class="s1-est-extra" id="s1EstExtra" hidden></div>
                   <div class="s1-est-basis" id="s1EstBasis"></div>
@@ -1229,6 +1257,7 @@
 
             <div class="s1-est s2-est" id="s2Est" hidden>
               <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
+              <div class="s1-est-badge" id="s2EstBadge" hidden></div>
               <div class="s1-est-amount" id="s2EstAmount">-</div>
               <div class="s1-est-extra" id="s2EstExtra" hidden></div>
               <div class="s1-est-basis" id="s2EstBasis"></div>
@@ -1985,20 +2014,37 @@
         },
         {
           key: 'wire', title: '선 숨김 옵션',
-          note: '무타공 TV는 셋톱·선 정리가 기본 포함이지만, 타공 설치는 벽 상태에 따라 선 숨김 비용이 달라집니다.',
+          note: '콘센트·셋톱 숨김(선 매립)은 5만 원이 예상 견적에 함께 계산됩니다. 몰딩 처리는 벽 상태에 따라 현장에서 확인합니다.',
           opts: [
             { v: '선 숨김 안 함 (기본)' },
-            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '현장 확인' },
+            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '+5만 원' },
             { v: '깔끔 몰딩 처리', sub: '현장 확인' }
           ]
         }
       ]
     },
     notap: {
-      label: '무타공 TV', desc: '벽에 구멍 없이 시공',
+      label: '무타공 TV', desc: '벽에 구멍 없이 시공 · 선 숨김 포함',
+      incl: '선 숨김 포함가 — 셋톱·선 정리까지 금액에 포함',
       groups: [
-        { key: 'way', title: '시공 방식', opts: [{ v: '중앙단자 기본형' }, { v: '하단 무타공' }] },
-        { key: 'size', title: 'TV 크기', opts: [{ v: '65인치 이하' }, { v: '70인치 이상' }, { v: '80인치 이상' }] }
+        {
+          key: 'way', title: '시공 방식',
+          note: '중앙콘센트 위치를 먼저 확인해 주세요. 중앙단자 기본형은 중앙콘센트 기준 60cm 이상일 때, 하단 무타공은 중앙콘센트 50cm 미만일 때 맞습니다.',
+          opts: [
+            { v: '중앙단자 기본형', sub: '중앙콘센트 기준 60cm 이상' },
+            { v: '하단 무타공', sub: '중앙콘센트 50cm 미만일 경우' }
+          ]
+        },
+        { key: 'size', title: 'TV 크기', opts: [{ v: '65인치 이하' }, { v: '70인치 이상' }, { v: '80인치 이상' }] },
+        {
+          key: 'bracket', title: '브라켓 유무',
+          note: "TV에 브라켓이 같이 들어 있으면 '있음', 따로 사셔야 하면 '없음'을 골라 주세요. 브라켓 값은 단가표 기준입니다.",
+          opts: [
+            { v: '브라켓 있음 (보유 중)' },
+            { v: '브라켓 없음 · 고정형 필요', sub: '+5만 원' },
+            { v: '브라켓 없음 · 회전형 필요', sub: '+8만 원' }
+          ]
+        }
       ]
     },
     wash: {
@@ -2030,6 +2076,7 @@
   var elEst = document.getElementById('s1Est');
   var elEstAmount = document.getElementById('s1EstAmount');
   var elEstBasis = document.getElementById('s1EstBasis');
+  var elEstBadge = document.getElementById('s1EstBadge');
   var elSms = document.getElementById('s1Sms');
   var elSmsCopy = document.getElementById('s1Copy');
   var elStep2Title = document.getElementById('s1Step2Title');
@@ -2048,6 +2095,8 @@
     '브라켓 없음 · 고정형 필요': 50000,
     '브라켓 없음 · 회전형 필요': 80000
   };
+  /* 콘센트·셋톱 숨김(선 매립) — 2026-12-09 기준 50,000원 합산 */
+  var WIRE_PRICE = { '콘센트·셋톱 숨김 (선 매립)': 50000 };
   function bracketShort(v) {
     if (v === '브라켓 없음 · 고정형 필요') return '브라켓 없음(고정형)';
     if (v === '브라켓 없음 · 회전형 필요') return '브라켓 없음(회전형)';
@@ -2059,6 +2108,13 @@
     if (v.indexOf('매립') > -1) return '선 숨김(선 매립)';
     if (v.indexOf('몰딩') > -1) return '선 숨김(몰딩)';
     return '선 숨김';
+  }
+  /* 견적에 포함된 선 숨김은 금액 안내, 몰딩만 현장 확인 */
+  function wireNote(v) {
+    var wp = WIRE_PRICE[v] || 0;
+    if (wp) return ' +' + won(wp) + '원 · 예상 견적 포함';
+    if (wireNeedsCheck(v)) return ' — 현장 확인 후 추가';
+    return '';
   }
   var NOTAP_PRICE = {
     '중앙단자 기본형': { '65인치 이하': 210000, '70인치 이상': 240000, '80인치 이상': 270000 },
@@ -2099,13 +2155,18 @@
       } else if (p.wall) {
         basis += ' · ' + p.wall;
       }
+      var wp = WIRE_PRICE[p.wire] || 0;
+      if (wp) {
+        min += wp; max += wp;
+        basis += ' · ' + wireShort(p.wire) + ' +' + won(wp) + '원';
+      }
       var bp = TV_BRACKET_PRICE[p.bracket] || 0;
       if (p.bracket) {
         if (bp) { min += bp; max += bp; }
         basis += ' · ' + bracketShort(p.bracket) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)');
       }
       var estTv = mkEst(min, max, basis);
-      estTv.wire = wireNeedsCheck(p.wire) ? wireShort(p.wire) : '';
+      estTv.wire = (!wp && wireNeedsCheck(p.wire)) ? wireShort(p.wire) : '';
       return estTv;
     }
 
@@ -2113,7 +2174,16 @@
       var row = NOTAP_PRICE[p.way];
       var nv = row && row[p.size];
       if (!nv) return null;
-      return mkEst(nv, nv, '무타공 ' + p.way + ' · ' + p.size);
+      var nMin = nv, nMax = nv;
+      var nBasis = '무타공 ' + p.way + ' · ' + p.size + ' · 선 숨김 포함';
+      var nBp = TV_BRACKET_PRICE[p.bracket] || 0;
+      if (p.bracket) {
+        if (nBp) { nMin += nBp; nMax += nBp; }
+        nBasis += ' · ' + bracketShort(p.bracket) + (nBp ? ' +' + won(nBp) + '원' : ' (추가 없음)');
+      }
+      var estNt = mkEst(nMin, nMax, nBasis);
+      estNt.badge = '✓ 선 숨김 포함가';
+      return estNt;
     }
 
     if (s1.item === 'wash') {
@@ -2162,10 +2232,23 @@
       }
     }
     if (elEstBasis) elEstBasis.textContent = est ? est.basis : '';
+    renderEstBadge(elEstBadge, est);
     renderEstExtra(document.getElementById('s1EstExtra'), est);
   }
 
-  /* 선 숨김(매립·몰딩)은 단가표에 고정 금액이 없어 '별도 · 현장 확인'으로 표기 */
+  /* '✓ 선 숨김 포함가' 배지 (무타공 TV) */
+  function renderEstBadge(el, est) {
+    if (!el) return;
+    if (est && est.badge) {
+      el.hidden = false;
+      el.textContent = est.badge;
+    } else {
+      el.hidden = true;
+      el.textContent = '';
+    }
+  }
+
+  /* 몰딩 처리만 단가표에 고정 금액이 없어 '별도 · 현장 확인'으로 표기 (선 매립은 5만 원 합산) */
   function renderEstExtra(el, est) {
     if (!el) return;
     if (est && est.wire) {
@@ -2199,12 +2282,15 @@
       '품목: ' + (it ? it.label : '-'),
       '조건: ' + (conds.length ? conds.join(' · ') : '-')
     ];
-    if (s1.item === 'tv' && s1.picks.bracket) {
+    if (s1.item === 'notap') {
+      lines.push('선 숨김: 포함 (무타공 기본 포함가)');
+    }
+    if ((s1.item === 'tv' || s1.item === 'notap') && s1.picks.bracket) {
       var bp = TV_BRACKET_PRICE[s1.picks.bracket] || 0;
       lines.push('브라켓: ' + bracketShort(s1.picks.bracket) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)'));
     }
     if (s1.item === 'tv' && s1.picks.wire) {
-      lines.push('선 숨김: ' + s1.picks.wire + (wireNeedsCheck(s1.picks.wire) ? ' — 현장 확인 후 추가' : ''));
+      lines.push('선 숨김: ' + s1.picks.wire + wireNote(s1.picks.wire));
     }
     if (est) {
       lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내'
@@ -2229,7 +2315,9 @@
     var it = s1Item();
     if (!it) { elGroups.innerHTML = ''; return; }
     if (elStep2Title) elStep2Title.textContent = it.label + ' · 조건을 골라 주세요';
-    elGroups.innerHTML = it.groups.map(function (g) {
+    elGroups.innerHTML = (it.incl
+      ? '<div class="s1-incl"><span aria-hidden="true">✓</span>' + esc(it.incl) + '</div>'
+      : '') + it.groups.map(function (g) {
       var opts = g.opts.map(function (o) {
         var on = s1.picks[g.key] === o.v;
         return '<button class="pick' + (on ? ' is-on' : '') + '" type="button"'
@@ -2287,13 +2375,16 @@
         { k: '품목', v: it ? it.label : '-' },
         { k: '조건', v: conds.length ? conds.join(' · ') : '-' }
       ];
-      if (s1.item === 'tv') {
+      if (s1.item === 'tv' || s1.item === 'notap') {
         var bp = TV_BRACKET_PRICE[s1.picks.bracket] || 0;
+        if (s1.item === 'notap') {
+          rows.push({ k: '선 숨김', v: '포함 (무타공 기본 포함가)' });
+        }
         if (s1.picks.bracket) {
           rows.push({ k: '브라켓', v: bracketShort(s1.picks.bracket) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)') });
         }
-        if (s1.picks.wire) {
-          rows.push({ k: '선 숨김', v: s1.picks.wire + (wireNeedsCheck(s1.picks.wire) ? ' · 현장 확인' : '') });
+        if (s1.item === 'tv' && s1.picks.wire) {
+          rows.push({ k: '선 숨김', v: s1.picks.wire + wireNote(s1.picks.wire) });
         }
       }
       rows.push({ k: '지역', v: s1.area || '-' });
@@ -2450,16 +2541,35 @@
         },
         {
           title: '선 숨김 옵션',
-          note: '선 매립·몰딩은 현장 상태에 따라 금액이 달라집니다.',
+          note: '콘센트·셋톱 숨김(선 매립)은 5만 원이 예상 견적에 함께 계산됩니다. 몰딩은 현장 확인 후 추가됩니다.',
           opts: [
             { v: '선 숨김 안 함 (기본)' },
-            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '현장 확인' },
+            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '+5만 원' },
             { v: '깔끔 몰딩 처리', sub: '현장 확인' }
           ]
         }
       ]
     },
-    { key: 'notap', label: '무타공 TV', conds: ['중앙단자 기본형', '하단 무타공', '65인치 이하', '70인치 이상', '80인치 이상', '콘크리트 벽'] },
+    {
+      key: 'notap', label: '무타공 TV',
+      conds: ['중앙단자 기본형', '하단 무타공', '65인치 이하', '70인치 이상', '80인치 이상', '콘크리트 벽'],
+      subs: {
+        '중앙단자 기본형': '중앙콘센트 기준 60cm 이상',
+        '하단 무타공': '중앙콘센트 50cm 미만일 경우'
+      },
+      incl: '선 숨김 포함가 — 셋톱·선 정리까지 금액에 포함',
+      extra: [
+        {
+          title: '브라켓 유무',
+          note: "TV에 브라켓이 같이 들어 있으면 '있음', 따로 사셔야 하면 '없음'을 골라 주세요.",
+          opts: [
+            { v: '브라켓 있음 (보유 중)' },
+            { v: '브라켓 없음 · 고정형 필요', sub: '+5만 원' },
+            { v: '브라켓 없음 · 회전형 필요', sub: '+8만 원' }
+          ]
+        }
+      ]
+    },
     { key: 'wash', label: '세탁기·건조기', conds: ['신규 설치', '이전 설치', '단독 설치', '직렬 설치', '드럼 세탁기', '통돌이 세탁기'] },
     { key: 'fridge', label: '냉장고', conds: ['650L 이하', '650L 이상', '김치냉장고', '신규 설치', '이전 설치', '스카이차 양중'] },
     { key: 'etc', label: '기타 가전', conds: ['사운드바', 'AI 스피커', 'TV 이전 설치', '합판 보강', '가벽 추가', '스카이차·사다리차'] }
@@ -2504,14 +2614,15 @@
       '품목: ' + (it ? it.label : '-'),
       '조건: ' + (base.length ? base.join(', ') : '-')
     ];
-    if (s2.item === 'tv') {
+    if (s2.item === 'tv' || s2.item === 'notap') {
+      if (s2.item === 'notap') lines.push('선 숨김: 포함 (무타공 기본 포함가)');
       var br = s2Pick('bracket');
       if (br) {
         var bp = TV_BRACKET_PRICE[br] || 0;
         lines.push('브라켓: ' + bracketShort(br) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)'));
       }
       var wi = s2Pick('wire');
-      if (wi) lines.push('선 숨김: ' + wi + (wireNeedsCheck(wi) ? ' — 현장 확인 후 추가' : ''));
+      if (s2.item === 'tv' && wi) lines.push('선 숨김: ' + wi + wireNote(wi));
     }
     if (est) {
       lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내'
@@ -2551,14 +2662,18 @@
       if (!sz.length) return null;
       parts.push([Math.min.apply(null, sz), Math.max.apply(null, sz)]);
       if (sel('가벽·석고')) parts.push([60000, 70000]);
+      var wiSel = s2Pick('wire');
+      var wiVal = WIRE_PRICE[wiSel] || 0;
+      if (wiVal) parts.push([wiVal, wiVal]);
       var brSel = s2Pick('bracket');
       var brVal = TV_BRACKET_PRICE[brSel] || 0;
       if (brVal) parts.push([brVal, brVal]);
       var tvSum = sumRange(parts);
       var tvEst = mkEst(tvSum[0], tvSum[1], '벽걸이 TV'
         + (sel('가벽·석고') ? ' · 가벽·석고 보강 포함' : '')
+        + (wiVal ? ' · ' + wireShort(wiSel) + ' +' + won(wiVal) + '원' : '')
         + (brSel ? ' · ' + bracketShort(brSel) + (brVal ? ' +' + won(brVal) + '원' : ' (추가 없음)') : ''));
-      tvEst.wire = wireNeedsCheck(s2Pick('wire')) ? wireShort(s2Pick('wire')) : '';
+      tvEst.wire = (!wiVal && wireNeedsCheck(wiSel)) ? wireShort(wiSel) : '';
       return tvEst;
     }
 
@@ -2574,7 +2689,14 @@
       var vals = [];
       ways.forEach(function (w) { szs.forEach(function (s) { var v = NOTAP_PRICE[w][s]; if (v) vals.push(v); }); });
       if (!vals.length) return null;
-      return mkEst(Math.min.apply(null, vals), Math.max.apply(null, vals), '무타공 ' + ways.join(' · '));
+      var nLo = Math.min.apply(null, vals), nHi = Math.max.apply(null, vals);
+      var nBrSel = s2Pick('bracket');
+      var nBrVal = TV_BRACKET_PRICE[nBrSel] || 0;
+      if (nBrVal) { nLo += nBrVal; nHi += nBrVal; }
+      var nEst = mkEst(nLo, nHi, '무타공 ' + ways.join(' · ') + ' · 선 숨김 포함'
+        + (nBrSel ? ' · ' + bracketShort(nBrSel) + (nBrVal ? ' +' + won(nBrVal) + '원' : ' (추가 없음)') : ''));
+      nEst.badge = '✓ 선 숨김 포함가';
+      return nEst;
     }
 
     if (s2.item === 'wash') {
@@ -2645,6 +2767,7 @@
       }
     }
     if (elS2EstBasis) elS2EstBasis.textContent = est.basis;
+    renderEstBadge(document.getElementById('s2EstBadge'), est);
     renderEstExtra(document.getElementById('s2EstExtra'), est);
   }
 
@@ -2653,9 +2776,12 @@
     if (!el) return;
     var it = s2It();
     var rows = (it && it.extra) || [];
-    if (!rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+    var incl = (it && it.incl) || '';
+    if (!rows.length && !incl) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
-    el.innerHTML = rows.map(function (g) {
+    el.innerHTML = (incl
+      ? '<p class="s2-incl"><span aria-hidden="true">✓</span>' + esc(incl) + '</p>'
+      : '') + rows.map(function (g) {
       var chips = g.opts.map(function (o) {
         var on = s2.conds.indexOf(o.v) > -1;
         return '<button class="chip' + (on ? ' is-on' : '') + '" type="button"'
@@ -2685,8 +2811,10 @@
       return;
     }
     elS2Conds.innerHTML = it.conds.map(function (c) {
+      var sub = (it.subs || {})[c];
       return '<button class="chip' + (s2.conds.indexOf(c) > -1 ? ' is-on' : '') + '" type="button"'
-        + ' data-s2cond="' + esc(c) + '">' + esc(c) + '</button>';
+        + ' data-s2cond="' + esc(c) + '">' + esc(c)
+        + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button>';
     }).join('');
     if (elS2Hint) elS2Hint.textContent = '여러 개 골라도 됩니다';
     renderS2Extra();
@@ -2700,11 +2828,14 @@
       '품목: ' + (it ? esc(it.label) : ph()),
       '조건: ' + (base.length ? esc(base.join(', ')) : ph())
     ];
-    if (s2.item === 'tv') {
+    if (s2.item === 'tv' || s2.item === 'notap') {
+      if (s2.item === 'notap') html.push('선 숨김: 포함 (무타공 기본 포함가)');
       var br = s2Pick('bracket');
       var bp = TV_BRACKET_PRICE[br] || 0;
       html.push('브라켓: ' + (br ? esc(bracketShort(br)) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)') : ph()));
-      html.push('선 숨김: ' + (s2Pick('wire') ? esc(s2Pick('wire')) + (wireNeedsCheck(s2Pick('wire')) ? ' — 현장 확인 후 추가' : '') : ph()));
+      if (s2.item === 'tv') {
+        html.push('선 숨김: ' + (s2Pick('wire') ? esc(s2Pick('wire')) + wireNote(s2Pick('wire')) : ph()));
+      }
     }
     var est = s2Estimate();
     if (est) {
