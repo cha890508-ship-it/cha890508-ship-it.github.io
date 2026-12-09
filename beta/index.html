@@ -1345,7 +1345,8 @@
       </div>
 
       <div class="hero-photo hero-slider" id="heroSlider" role="group" tabindex="0"
-           aria-label="중계동 아파트 벽걸이 TV 시공 사진 2장" data-labels="시공 완료|배선·브라켓 정리">
+           aria-label="중계동 아파트 벽걸이 TV 시공 사진 2장" data-labels="시공 완료|배선·브라켓 정리"
+           data-hints="사진 눌러 과정 보기 ⇄|사진 눌러 완성 보기 ⇄">
         <div class="hs-track" id="hsTrack">
           <figure class="hs-slide" data-i="0" aria-label="1 / 2 시공 완료">
             <img src="hero-junggye-after.jpg" alt="중계동 아파트 타일벽 대형 벽걸이 TV 시공 완료 현장" width="1200" height="1406" fetchpriority="high" />
@@ -1354,7 +1355,7 @@
             <img src="hero-junggye-wire.jpg" alt="벽걸이 브라켓·공유기·콘센트 배선 정리 과정" width="1200" height="1406" />
           </figure>
         </div>
-        <div class="hs-hint">사진 눌러 과정 보기 ⇄</div>
+        <div class="hs-hint" id="hsHint">사진 눌러 과정 보기 ⇄</div>
         <button class="hs-arrow hs-prev" type="button" aria-label="이전 사진">‹</button>
         <button class="hs-arrow hs-next" type="button" aria-label="다음 사진">›</button>
         <div class="float-tag hs-tags" aria-live="polite">
@@ -3033,9 +3034,11 @@
     var dots = [].slice.call(box.querySelectorAll('.hs-dot'));
     var countEl = document.getElementById('hsCount');
     var nameEl = document.getElementById('hsName');
+    var hintEl = document.getElementById('hsHint');
     if (!track || slides.length < 2) return;
 
     var LABELS = (box.getAttribute('data-labels') || '').split('|');
+    var HINTS = (box.getAttribute('data-hints') || '').split('|');
     var cur = 0;
     var startX = 0, startY = 0, tracking = false, suppress = false;
 
@@ -3050,6 +3053,7 @@
       });
       if (countEl) countEl.textContent = (cur + 1) + '/' + slides.length;
       if (nameEl) nameEl.textContent = LABELS[cur] || '';
+      if (hintEl && HINTS[cur]) hintEl.textContent = HINTS[cur];
     }
     function go(i) {
       cur = (i + slides.length) % slides.length;
