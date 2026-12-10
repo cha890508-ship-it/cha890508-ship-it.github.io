@@ -161,7 +161,7 @@
   /* ---------- A4 문서 ---------- */
   .paper{
     width:210mm; min-height:297mm; background:#fff; color:#111;
-    padding:30mm 24mm 14mm; margin:0 auto; position:relative;
+    padding:33mm 24mm 14mm; margin:0 auto; position:relative;
     box-shadow:0 6px 24px rgba(15,23,42,.16);
     font-size:10pt; line-height:1.4;
     -webkit-print-color-adjust:exact; print-color-adjust:exact;
@@ -177,12 +177,12 @@
 
   .from-table{width:104mm; border-collapse:collapse; table-layout:fixed; font-size:9.6pt;}
   .from-table th{
-    width:30mm; background:#FBFBFB; border:1px solid #C9C9C9; font-weight:400;
-    text-align:center; padding:2.5mm 1mm; letter-spacing:.6mm; white-space:pre-wrap; color:#111;
+    width:32mm; background:#FBFBFB; border:1px solid #C9C9C9; font-weight:400;
+    text-align:center; padding:2.1mm 1mm; letter-spacing:.6mm; white-space:pre-wrap; color:#111;
   }
   .from-table td{
-    border:1px solid #C9C9C9; text-align:center; padding:2.2mm 2.5mm;
-    line-height:1.4; white-space:pre-line; vertical-align:middle; color:#111;
+    border:1px solid #C9C9C9; text-align:center; padding:2.1mm 2.5mm;
+    line-height:1.35; white-space:pre-line; vertical-align:middle; color:#111;
   }
   .ceo-cell{display:flex; align-items:center; justify-content:center; gap:3.5mm; width:100%;}
   .seal{
@@ -193,7 +193,7 @@
   .seal span{display:block; line-height:1.0;}
   .seal-img{object-fit:contain; display:block;}
 
-  .logo-text{font-size:27pt; font-weight:900; letter-spacing:-1.4px; line-height:1; color:#1a1a1a;}
+  .logo-text{font-size:26pt; font-weight:900; letter-spacing:-1.4px; line-height:1; color:#1a1a1a;}
   .logo-text .pro{color:var(--red); margin-left:1px; letter-spacing:-1px;}
   .logo-img{max-width:66mm; max-height:21mm; object-fit:contain; display:block;}
   .logo-sub{font-size:9.4pt; color:#4A4A4A; letter-spacing:.2px; margin-top:1.6mm; text-align:center; width:100%;}
@@ -206,7 +206,7 @@
   .to-left{flex:1 1 auto; min-width:0;}
   .to-left .sec{margin-bottom:2mm;}
   .recv{font-size:12.5pt; font-weight:700; color:#0B0B0B; letter-spacing:.2px;}
-  .to-right{flex:0 0 auto; width:92mm;}
+  .to-right{flex:0 0 auto; width:66mm;}
   .date-line{display:flex; align-items:baseline; justify-content:space-between; gap:4mm;}
   .date-line .sec{font-size:10pt;}
   .date-val{font-size:11pt; font-weight:600; letter-spacing:.3px;}
@@ -214,36 +214,36 @@
 
   .items{width:100%; border-collapse:collapse; table-layout:fixed; margin-top:9mm;}
   .items th{
-    background:var(--red-head); color:#fff; font-size:11pt; font-weight:700;
-    text-align:center; padding:2.7mm 1mm; letter-spacing:.5px;
+    background:var(--red-head); color:#fff; font-size:10.5pt; font-weight:700;
+    text-align:center; padding:2.4mm 1mm; letter-spacing:.5px;
   }
   .items th + th{border-left:2.5px solid #fff;}
   .items th:first-child{border-top-left-radius:1mm; border-bottom-left-radius:1mm;}
   .items th:last-child{border-top-right-radius:1mm; border-bottom-right-radius:1mm;}
   .items td{
-    padding:2.3mm 3mm; font-size:9.8pt; border-bottom:1px solid #DBDBDB;
-    vertical-align:middle; color:#111;
+    padding:1.9mm 3mm; font-size:9.4pt; border-bottom:1px solid #DBDBDB;
+    vertical-align:middle; color:#111; line-height:1.3;
   }
   .items td + td{border-left:1px solid #E8E8E8;}
   .items td.c{text-align:center;}
   .items td.r{text-align:right; padding-right:4mm;}
-  .items td.name{text-align:left; padding-left:4mm; word-break:keep-all;}
-  .items tr.drow td{background:#FAFAFA; font-size:9.3pt; padding-top:2mm; padding-bottom:2mm;}
+  .items td.name{text-align:left; padding-left:3.5mm; padding-right:2mm; word-break:keep-all;}
+  .items tr.drow td{background:#FAFAFA; font-size:9pt; padding-top:1.6mm; padding-bottom:1.6mm;}
   .items tr.drow td.dname{text-align:right; padding-right:4mm; color:#333;}
   .items tr:last-child td{border-bottom:1px solid #DBDBDB;}
-  .table-note{font-size:8.6pt; color:#333; margin-top:2.2mm; line-height:1.45;}
+  .table-note{font-size:8.4pt; color:#333; margin-top:2.4mm; line-height:1.45;}
 
   .summary{width:56mm; margin-left:auto; margin-top:6mm; border:1px solid #D6D6D6; background:#fff;}
   .summary .row{display:flex; align-items:stretch; border-top:1px solid #DADADA;}
   .summary .row:first-child{border-top:0;}
-  .summary .k{flex:0 0 24mm; font-weight:700; font-size:10.4pt; padding:2.1mm 2.5mm; white-space:nowrap;}
-  .summary .v{flex:1 1 auto; border-left:1px solid #DADADA; text-align:center; font-size:10pt; padding:2.1mm 1mm; font-variant-numeric:tabular-nums;}
-  .summary .foot{background:#EFEFEF; text-align:center; font-size:8.4pt; color:#333; padding:1.7mm; border-top:1px solid #DADADA;}
+  .summary .k{flex:0 0 24mm; font-weight:700; font-size:10pt; padding:1.5mm 2.5mm; white-space:nowrap;}
+  .summary .v{flex:1 1 auto; border-left:1px solid #DADADA; text-align:center; font-size:9.6pt; padding:1.5mm 1mm; font-variant-numeric:tabular-nums;}
+  .summary .foot{background:#EFEFEF; text-align:center; font-size:8.2pt; color:#333; padding:1.3mm; border-top:1px solid #DADADA;}
 
   .remarks{margin-top:9mm;}
   .remark-box{
-    border:1px solid #CFCFCF; padding:3mm 4mm; margin-top:2.5mm;
-    font-size:8.5pt; line-height:1.62; color:#222; white-space:pre-line;
+    border:1px solid #CFCFCF; padding:2.6mm 3.5mm; margin-top:2.5mm;
+    font-size:7.6pt; line-height:1.45; color:#222; white-space:pre-line;
   }
   .footer{text-align:center; font-size:9.6pt; color:#111; margin-top:5mm; line-height:1.5;}
   .footer b{font-weight:700;}
@@ -470,7 +470,7 @@
     tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액이며, 총수량은 박스(95개입) 단위 발주 기준 견적처입니다.',
     sumNote:'※ VAT 10% 포함 금액',
     remarks:'① 박스 입수량 : 95개/박스 기준 (수량은 박스 단수 발주 기준 견적처)\n② 부가가치세(VAT 10%) 포함 금액 기준\n③ 세부 납품 일정 및 하역지는 발주 확정 시 협의\n④ 직인란 또는 계좌정보는 필요 시 기재\n⑤ 본 견적의 유효기간은 발행일로부터 30일입니다.',
-    seal:{ mode:'text', name:'박광준', size:'13', img:'' },
+    seal:{ mode:'text', name:'박광준', size:'9', img:'' },
     footer:{ phone:'1668-4878', email:'tvmaster@tv-boss.com', web:'www.walltvpro.com' }
   };
 
@@ -497,7 +497,7 @@
       tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액입니다.',
       sumNote:'※ VAT 10% 포함 금액',
       remarks:'① 부가가치세(VAT 10%) 포함 금액 기준\n② 세부 일정 및 하역지는 발주 확정 시 협의\n③ 본 견적의 유효기간은 발행일로부터 30일입니다.',
-      seal:{ mode:'text', name:'차진명', size:'13', img:'' },
+      seal:{ mode:'text', name:'차진명', size:'9', img:'' },
       footer:{ phone:'010-3093-2007', email:'untitledmic@naver.com', web:'cha890508-ship-it.github.io' }
     };
   }
@@ -577,7 +577,7 @@
 
   function sealHTML(){
     const s = S.seal || {};
-    const size = Math.max(6, Math.min(30, num(s.size) || 13));
+    const size = Math.max(6, Math.min(30, num(s.size) || 9));
     if(s.mode === 'none') return '';
     if(s.mode === 'image'){
       if(!s.img) return '';
@@ -677,7 +677,7 @@
       '</div>' +
 
       '<table class="items">' +
-        '<colgroup><col style="width:50%"><col style="width:13.5%"><col style="width:14.5%"><col style="width:22%"></colgroup>' +
+        '<colgroup><col style="width:51.5%"><col style="width:13%"><col style="width:14%"><col style="width:21.5%"></colgroup>' +
         '<thead><tr><th>품목</th><th>단가</th><th>수량</th><th>합계</th></tr></thead>' +
         '<tbody>' + itemsHTML() + '</tbody>' +
       '</table>' +
@@ -907,7 +907,7 @@
     S.from = p.from;
     S.brand = p.brand;
     S.footer = p.footer;
-    S.seal = { mode:'text', name:p.seal.name, size:S.seal && S.seal.size ? S.seal.size : '13', img:'' };
+    S.seal = { mode:'text', name:p.seal.name, size:S.seal && S.seal.size ? S.seal.size : '9', img:'' };
     if(!S.to.date) S.to.date = todayISO();
     hydrateForm();
     renderItemsEditor();
@@ -929,7 +929,7 @@
       tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액입니다.',
       sumNote:'※ VAT 10% 포함 금액',
       remarks:'',
-      seal:{ mode:'text', name:'', size:'13', img:'' },
+      seal:{ mode:'text', name:'', size:'9', img:'' },
       footer:{ phone:'', email:'', web:'' }
     };
     applyPreset(blank, '빈 견적서로');
