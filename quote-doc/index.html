@@ -188,9 +188,9 @@
   .seal{
     display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
     border:1.1pt solid #C0392B; border-radius:1.2mm; color:#C0271F; font-weight:700;
-    line-height:1; letter-spacing:0; flex:0 0 auto; padding:.3mm;
+    line-height:1; letter-spacing:0; flex:0 0 auto; padding:.3mm; overflow:hidden;
   }
-  .seal span{display:block; line-height:1.0;}
+  .seal span{display:block; line-height:.98;}
   .seal-img{object-fit:contain; display:block;}
 
   .logo-text{font-size:26pt; font-weight:900; letter-spacing:-1.4px; line-height:1; color:#1a1a1a;}
@@ -242,8 +242,8 @@
 
   .remarks{margin-top:9mm;}
   .remark-box{
-    border:1px solid #CFCFCF; padding:2.6mm 3.5mm; margin-top:2.5mm;
-    font-size:7.6pt; line-height:1.45; color:#222; white-space:pre-line;
+    border:1px solid #CFCFCF; padding:3mm 3.5mm; margin-top:2.5mm;
+    font-size:7.8pt; line-height:1.62; color:#222; white-space:pre-line;
   }
   .footer{text-align:center; font-size:9.6pt; color:#111; margin-top:5mm; line-height:1.5;}
   .footer b{font-weight:700;}
@@ -585,7 +585,8 @@
     }
     const name = String(s.name || '').replace(/\s+/g,'');
     if(!name) return '';
-    const fs = (size * 0.36).toFixed(2);
+    const n = name.length;
+    const fs = Math.max(1.8, Math.min(size * 0.36, (size - 1.4) / n)).toFixed(2);
     return '<span class="seal" style="width:' + size + 'mm;height:' + size + 'mm;font-size:' + fs + 'mm">' +
       Array.prototype.map.call(name, function(c){ return '<span>' + esc(c) + '</span>'; }).join('') +
       '</span>';
@@ -1173,6 +1174,10 @@
   ------------------------------------------------------------------ */
   if(window.innerWidth < 900){ document.body.dataset.mode = 'preview'; }
   else { document.body.dataset.mode = 'edit'; }
+  try{
+    const qp = new URLSearchParams(location.search).get('mode');
+    if(qp === 'edit' || qp === 'preview') document.body.dataset.mode = qp;
+  }catch(e){}
   $('#tabEdit').classList.toggle('on', document.body.dataset.mode === 'edit');
   $('#tabPreview').classList.toggle('on', document.body.dataset.mode === 'preview');
 
