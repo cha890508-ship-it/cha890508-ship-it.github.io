@@ -410,7 +410,7 @@
         </label>
         <label class="f"><span class="t">직인 크기(mm)</span><input type="text" data-k="seal.size" data-num="1" inputmode="numeric"></label>
       </div>
-      <label class="f" id="sealNameWrap"><span class="t">도장 이름</span><input type="text" data-k="seal.name" placeholder="대표자 이름"></label>
+      <label class="f" id="sealNameWrap"><span class="t">도장 이름 <span style="font-weight:400;color:#94A3B8">(비우면 대표자 이름)</span></span><input type="text" data-k="seal.name" placeholder="대표자 이름"></label>
       <label class="f" id="sealImgWrap" style="display:none;"><span class="t">도장 이미지</span>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <input type="file" id="sealFile" accept="image/*" style="flex:1 1 160px; padding:7px; font-size:12.5px; border:1px solid #D8DCE3; border-radius:9px; background:#fff;">
@@ -471,7 +471,7 @@
     tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액이며, 총수량은 박스(95개입) 단위 발주 기준 견적처입니다.',
     sumNote:'※ VAT 10% 포함 금액',
     remarks:'① 박스 입수량 : 95개/박스 기준 (수량은 박스 단수 발주 기준 견적처)\n② 부가가치세(VAT 10%) 포함 금액 기준\n③ 세부 납품 일정 및 하역지는 발주 확정 시 협의\n④ 직인란 또는 계좌정보는 필요 시 기재\n⑤ 본 견적의 유효기간은 발행일로부터 30일입니다.',
-    seal:{ mode:'text', name:'박광준', size:'9', img:'' },
+    seal:{ mode:'text', name:'', size:'9', img:'' },
     footer:{ phone:'1668-4878', email:'tvmaster@tv-boss.com', web:'www.walltvpro.com' }
   };
 
@@ -498,7 +498,7 @@
       tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액입니다.',
       sumNote:'※ VAT 10% 포함 금액',
       remarks:'① 부가가치세(VAT 10%) 포함 금액 기준\n② 세부 일정 및 하역지는 발주 확정 시 협의\n③ 본 견적의 유효기간은 발행일로부터 30일입니다.',
-      seal:{ mode:'text', name:'차진명', size:'9', img:'' },
+      seal:{ mode:'text', name:'', size:'9', img:'' },
       footer:{ phone:'010-3093-2007', email:'untitledmic@naver.com', web:'cha890508-ship-it.github.io' }
     };
   }
@@ -622,7 +622,7 @@
       if(!s.img) return '';
       return '<img class="seal-img" src="' + s.img + '" style="width:' + size + 'mm;height:' + size + 'mm" alt="직인">';
     }
-    const name = String(s.name || '').replace(/\s+/g,'');
+    const name = String((s.name || '') || (S.from && S.from.ceo) || '').replace(/\s+/g,'');
     if(!name) return '';
     let url = '';
     try{ url = sealDataUrl(name, size); }catch(e){ url = ''; }
@@ -946,7 +946,7 @@
     S.from = p.from;
     S.brand = p.brand;
     S.footer = p.footer;
-    S.seal = { mode:'text', name:p.seal.name, size:S.seal && S.seal.size ? S.seal.size : '9', img:'' };
+    S.seal = { mode:'text', name:'', size:S.seal && S.seal.size ? S.seal.size : '9', img:'' };
     if(!S.to.date) S.to.date = todayISO();
     hydrateForm();
     renderItemsEditor();
