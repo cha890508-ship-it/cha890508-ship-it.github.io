@@ -575,6 +575,46 @@
      3. 문서 렌더
   ------------------------------------------------------------------ */
   const paperEl = $('#paper');
+  const sealCache = {};
+
+  function sealDataUrl(name, sizeMm){
+    const key = name + '|' + sizeMm;
+    if(sealCache[key]) return sealCache[key];
+    const px = Math.max(64, Math.round(sizeMm / 25.4 * 300));
+    const cv = document.createElement('canvas');
+    cv.width = px; cv.height = px;
+    const ctx = cv.getContext('2d');
+    const pad = px * 0.07, bw = Math.max(2, px * 0.045), r = px * 0.09;
+    ctx.strokeStyle = '#C0392B';
+    ctx.lineWidth = bw;
+    const x0 = pad, y0 = pad, w = px - pad * 2, h = px - pad * 2;
+    ctx.beginPath();
+    if(ctx.roundRect){ ctx.roundRect(x0, y0, w, h, r); }
+    else {
+      ctx.moveTo(x0 + r, y0);
+      ctx.lineTo(x0 + w - r, y0); ctx.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+      ctx.lineTo(x0 + w, y0 + h - r); ctx.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+      ctx.lineTo(x0 + r, y0 + h); ctx.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+      ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+      ctx.closePath();
+    }
+    ctx.stroke();
+
+    const chars = Array.prototype.slice.call(name);
+    const inner = px - pad * 2 - bw * 2;
+    const fs = Math.min(inner * 0.46, inner / chars.length * 0.94);
+    ctx.fillStyle = '#C0271F';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 ' + fs.toFixed(1) + 'px "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif';
+    const step = fs * 1.02;
+    let y = px / 2 - (step * chars.length) / 2 + step / 2;
+    chars.forEach(function(c){ ctx.fillText(c, px / 2, y); y += step; });
+
+    const url = cv.toDataURL('image/png');
+    sealCache[key] = url;
+    return url;
+  }
 
   function sealHTML(){
     const s = S.seal || {};
@@ -586,12 +626,10 @@
     }
     const name = String(s.name || '').replace(/\s+/g,'');
     if(!name) return '';
-    const n = name.length;
-    const fs = Math.max(1.8, Math.min(size * 0.36, (size - 1.6) / n));
-    const pad = Math.max(0, (size - 0.9 - fs * n) / 2);
-    return '<span class="seal" style="width:' + size + 'mm;height:' + size + 'mm;font-size:' + fs.toFixed(2) + 'mm;padding-top:' + pad.toFixed(2) + 'mm">' +
-      Array.prototype.map.call(name, function(c){ return '<span>' + esc(c) + '</span>'; }).join('') +
-      '</span>';
+    let url = '';
+    try{ url = sealDataUrl(name, size); }catch(e){ url = ''; }
+    if(!url) return '';
+    return '<img class="seal-img" src="' + url + '" style="width:' + size + 'mm;height:' + size + 'mm" alt="직인">';
   }
 
   function logoHTML(){
@@ -1187,7 +1225,11 @@
   renderItemsEditor();
   renderPaper();
   if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(function(){ setTimeout(fitStage, 50); });
+    document.fonts.ready.then(function(){
+      Object.keys(sealCache).forEach(function(k){ delete sealCache[k]; });
+      if(S.seal && S.seal.mode === 'text'){ renderPaper(); }
+      setTimeout(fitStage, 50);
+    });
   }
   window.addEventListener('load', function(){ setTimeout(fitStage, 60); });
 
