@@ -180,6 +180,7 @@
 
     .tab-btn {
       flex: 1;
+      min-width: 0;
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -188,12 +189,42 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
     .tab-btn.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
+    }
+
+    /* 견적 문의 탭의 새 문의 배지 */
+    .tab-badge {
+      display: none;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #DC2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 19px;
+      text-align: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    .tab-badge.show { display: inline-block; }
+
+    @media (max-width: 430px) {
+      .tabs { gap: 6px; }
+      .tab-btn { padding: 9px 5px; font-size: 12px; gap: 3px; }
+      .tab-badge { min-width: 17px; height: 17px; line-height: 17px; padding: 0 5px; font-size: 10px; }
     }
 
     .tech-filter {
@@ -687,6 +718,7 @@
     }
     .inq-count.zero { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
     .inq-list { display: grid; gap: 10px; }
+    .inq-hint { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--muted); }
     .inq-empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px 4px; line-height: 1.6; }
     .inq-card {
       background: var(--card); border: 1px solid var(--border);
@@ -845,19 +877,10 @@
       <div id="noticeList"></div>
     </section>
 
-    <section class="card inq-board" id="inquiryBoard">
-      <div class="section-head">
-        <div class="section-title">📩 견적 문의 <span class="inq-count zero" id="inqCount">0</span></div>
-        <button class="icon-btn" type="button" onclick="pullInquiries(true)">↻ 새로고침</button>
-      </div>
-      <div id="inqList" class="inq-list">
-        <div class="inq-empty">홈페이지 견적 문의를 불러오는 중입니다…</div>
-      </div>
-    </section>
-
     <div class="tabs">
       <button class="tab-btn active" id="tabCal" onclick="setView('calendar')">📅 달력 보기</button>
       <button class="tab-btn" id="tabList" onclick="setView('list')">📋 전체 목록</button>
+      <button class="tab-btn" id="tabInq" onclick="setView('inquiry')" title="홈페이지에서 접수된 견적 문의">📩 견적 문의<span class="tab-badge" id="tabInqBadge">0</span></button>
     </div>
 
     <div class="tech-filter" id="techFilter"></div>
@@ -894,6 +917,19 @@
         <button class="chip" data-filter="done" onclick="setFilter('done')">완료</button>
       </div>
       <div id="allJobList"></div>
+    </div>
+
+    <div id="inquiryView" style="display:none;">
+      <section class="card inq-board" id="inquiryBoard">
+        <div class="section-head">
+          <div class="section-title">📩 견적 문의 <span class="inq-count zero" id="inqCount">0</span></div>
+          <button class="icon-btn" type="button" onclick="pullInquiries(true)">↻ 새로고침</button>
+        </div>
+        <p class="inq-hint">홈페이지 4단계 ‘견적 문의 접수하기’로 들어온 문의입니다. 전화로 확인한 뒤 일정으로 등록하세요.</p>
+        <div id="inqList" class="inq-list">
+          <div class="inq-empty">홈페이지 견적 문의를 불러오는 중입니다…</div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -1809,12 +1845,20 @@
     function renderInquiries() {
       const wrap = document.getElementById('inqList');
       const badge = document.getElementById('inqCount');
+      const tabBadge = document.getElementById('tabInqBadge');
       if (!wrap) return;
       const fresh = INQUIRIES.filter(q => q.status === 'new').length;
       if (badge) {
         badge.textContent = String(fresh);
         badge.classList.toggle('zero', fresh === 0);
         badge.title = `새 문의 ${fresh}건 · 최근 접수 ${INQUIRIES.length}건`;
+      }
+      if (tabBadge) {
+        tabBadge.textContent = String(fresh);
+        tabBadge.classList.toggle('show', fresh > 0);
+        tabBadge.parentElement.title = fresh > 0
+          ? `새 견적 문의 ${fresh}건`
+          : '홈페이지에서 접수된 견적 문의';
       }
       wrap.innerHTML = '';
       if (inqError) {
@@ -2066,10 +2110,18 @@
     }
 
     function setView(v) {
-      document.getElementById('calendarView').style.display = v === 'calendar' ? 'grid' : 'none';
-      document.getElementById('listView').style.display = v === 'list' ? 'block' : 'none';
-      document.getElementById('tabCal').classList.toggle('active', v === 'calendar');
-      document.getElementById('tabList').classList.toggle('active', v === 'list');
+      const isCal = v === 'calendar';
+      const isList = v === 'list';
+      const isInq = v === 'inquiry';
+      document.getElementById('calendarView').style.display = isCal ? 'grid' : 'none';
+      document.getElementById('listView').style.display = isList ? 'block' : 'none';
+      document.getElementById('inquiryView').style.display = isInq ? 'block' : 'none';
+      document.getElementById('tabCal').classList.toggle('active', isCal);
+      document.getElementById('tabList').classList.toggle('active', isList);
+      document.getElementById('tabInq').classList.toggle('active', isInq);
+      /* 담당 기사 필터는 일정 화면 전용이라 견적 문의 탭에서는 접습니다. */
+      document.getElementById('techFilter').style.display = isInq ? 'none' : '';
+      if (isInq && Date.now() - inqPulledAt > 12000) pullInquiries();
     }
 
     function setFilter(f) {
@@ -2224,6 +2276,7 @@
       renderAll();
       pushJob(job);
       if (inqId) setInquiryStatus(inqId, 'scheduled');
+      if (inqId) setView('calendar');
       if (!existing) {
         sendTeamPush('🔔 새 일정이 올라왔어요', `${shortWhen(job)} · ${job.item}${job.tech ? ' · ' + job.tech : ''}`, job);
       }
