@@ -677,6 +677,84 @@
     .notice-meta { font-size: 11.5px; color: var(--muted); }
     .notice-empty { font-size: 12.5px; color: var(--muted); padding: 2px 2px 4px; }
 
+    /* ---------- 📩 홈페이지 견적 문의 ---------- */
+    .inq-board { margin-bottom: 14px; }
+    .inq-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 20px; margin-left: 4px; padding: 0 8px;
+      border-radius: 999px; background: #DBEAFE; color: #1D4ED8;
+      font-size: 11.5px; font-weight: 800; vertical-align: 2px;
+    }
+    .inq-count.zero { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    .inq-list { display: grid; gap: 10px; }
+    .inq-empty { font-size: 12.5px; color: var(--muted); padding: 6px 2px 4px; line-height: 1.6; }
+    .inq-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid #2563EB;
+      border-radius: 14px; padding: 12px 13px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .inq-card.is-contacted { border-left-color: #F59E0B; }
+    .inq-card.is-scheduled { border-left-color: var(--green); }
+    .inq-card.flash { animation: jobFlash 1.8s ease; }
+    .inq-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .inq-status {
+      font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em;
+      padding: 3px 8px; border-radius: 999px;
+      background: #DBEAFE; color: #1D4ED8; white-space: nowrap;
+    }
+    .inq-status.contacted { background: var(--amber-soft); color: var(--amber); }
+    .inq-status.scheduled { background: var(--green-soft); color: var(--green); }
+    .inq-when { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .inq-item { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+    .inq-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; font-weight: 700; }
+    .inq-meta .price { color: var(--navy); }
+    @media (prefers-color-scheme: dark) { .inq-meta .price { color: #93C5FD; } }
+    .inq-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    .inq-who strong { font-weight: 800; }
+    .inq-who .want { font-size: 12px; color: var(--muted); }
+    .inq-tel {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--navy-soft); color: var(--navy);
+      font-weight: 800; font-size: 12.5px; text-decoration: none;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-color-scheme: dark) { .inq-tel { color: #93C5FD; } }
+    .inq-summary {
+      margin: 0; padding: 9px 11px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 12px; line-height: 1.6; color: var(--muted);
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 138px; overflow: auto;
+      font-family: inherit;
+    }
+    .inq-photos { display: flex; gap: 6px; flex-wrap: wrap; }
+    .inq-photos button {
+      padding: 0; border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; background: var(--bg); cursor: zoom-in; line-height: 0;
+    }
+    .inq-photos img { display: block; width: 64px; height: 64px; object-fit: cover; }
+    .inq-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 2px; align-items: center; }
+    .inq-actions .action-btn { font-size: 12.5px; padding: 7px 12px; }
+    .inq-actions .action-btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+    .inq-actions .action-btn.sched { background: var(--green-soft); color: var(--green); border-color: transparent; font-weight: 700; }
+    .inq-done { font-size: 12px; font-weight: 700; color: var(--green); }
+
+    /* ---------- 첨부 사진 크게 보기 ---------- */
+    .photo-viewer {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .photo-viewer.open { display: flex; }
+    .photo-viewer img { max-width: 100%; max-height: 86vh; border-radius: 12px; }
+    .photo-viewer .pv-close {
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 14px;
+      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
     /* ---------- 카톡 공유 버튼 ---------- */
     .btn-kakao {
       background: #FEE500;
@@ -766,6 +844,16 @@
         <button class="icon-btn" type="button" onclick="openNoticeModal()">+ 공지 쓰기</button>
       </div>
       <div id="noticeList"></div>
+    </section>
+
+    <section class="card inq-board" id="inquiryBoard">
+      <div class="section-head">
+        <div class="section-title">📩 견적 문의 <span class="inq-count zero" id="inqCount">0</span></div>
+        <button class="icon-btn" type="button" onclick="pullInquiries(true)">↻ 새로고침</button>
+      </div>
+      <div id="inqList" class="inq-list">
+        <div class="inq-empty">홈페이지 견적 문의를 불러오는 중입니다…</div>
+      </div>
     </section>
 
     <div class="tabs">
@@ -941,6 +1029,11 @@
     </div>
   </div>
 
+  <div class="photo-viewer" id="photoViewer" onclick="if(event.target===this) closeInqPhoto()">
+    <button class="pv-close" type="button" onclick="closeInqPhoto()">닫기</button>
+    <img id="photoViewerImg" alt="견적 문의 첨부 사진" />
+  </div>
+
   <div class="modal-backdrop" id="settingsBackdrop" onclick="if(event.target===this) closeSettings()">
     <div class="modal" style="max-width:420px;">
       <div class="modal-head">
@@ -975,6 +1068,7 @@
     const SUPABASE_URL = 'https://tejdxsrnlzopbrodhsbb.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlamR4c3JubHpvcGJyb2Roc2JiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzI0NzcsImV4cCI6MjExMTkwODQ3N30.DoUtveGDD-q7Ur_w8vs0FqI7UC04h4GHsFmsfRvm6NM';
     const TABLE = 'team_schedules';
+    const INQ_TABLE = 'quote_inquiries';
     const PUSH_TABLE = 'push_subscriptions';
     const VAPID_PUBLIC_KEY = 'BDZ61Up8Mbhz2XSCX7ZNm_1mV-1Eh5u1fwpgMFtwQhhALX6cx3kDiaPQq4xCccMcCNctBu-j4lb2yVK3U1PjnmU';
     const EDGE_PUSH_URL = `${SUPABASE_URL}/functions/v1/team-push`;
@@ -1031,6 +1125,13 @@
     let lastSavedJob = null;
     let savePromptTimer = null;
     const MY_CHANGES = new Map();
+
+    /* 📩 홈페이지 견적 문의 */
+    let INQUIRIES = [];
+    let inqLoading = false;
+    let inqPulledAt = 0;
+    let inqError = '';
+    let pendingInquiryId = '';
 
     /* ---------- 저장/동기화 ---------- */
     function getQueue() {
@@ -1361,15 +1462,20 @@
       syncPushSubscription();
       renderAll();
       pullCloud(true);
+      pullInquiries();
       if (refreshTimer) clearInterval(refreshTimer);
       refreshTimer = setInterval(() => {
         if (document.hidden) return;
         if (document.getElementById('modalBackdrop').classList.contains('open')) return;
         pullCloud(false);
+        if (Date.now() - inqPulledAt > 12000) pullInquiries();
       }, REFRESH_MS);
-      window.addEventListener('online', () => pullCloud(true));
+      window.addEventListener('online', () => { pullCloud(true); pullInquiries(); });
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) pullCloud(false);
+        if (!document.hidden) {
+          pullCloud(false);
+          if (Date.now() - inqPulledAt > 12000) pullInquiries();
+        }
       });
     }
 
@@ -1651,6 +1757,257 @@
       list.forEach(n => wrap.appendChild(createNoticeCard(n)));
     }
 
+    /* ============================================================
+       📩 홈페이지 견적 문의 (quote_inquiries)
+       · 홈페이지 4단계 '견적 문의 접수하기' → 이 표에 새 행이 쌓입니다.
+       · 여기서 확인 완료 → 'contacted', 일정으로 등록 → 'scheduled'
+       ============================================================ */
+    const INQ_STATUS = { new: '🆕 새 문의', contacted: '✓ 확인함', scheduled: '📅 일정 등록', archived: '보관' };
+
+    function normalizeInquiry(r) {
+      const st = r && r.status;
+      const photos = Array.isArray(r && r.photo_urls) ? r.photo_urls : [];
+      return {
+        id: String((r && r.id) || ''),
+        created_at: (r && r.created_at) || '',
+        item: (r && r.item) || '',
+        summary: (r && r.summary) || '',
+        price: (r && r.estimated_price) || '',
+        area: (r && r.area) || '',
+        name: (r && r.customer_name) || '',
+        phone: (r && r.customer_phone) || '',
+        date: (r && r.preferred_date) || '',
+        photos: photos.filter(Boolean),
+        status: st === 'contacted' || st === 'scheduled' || st === 'archived' ? st : 'new'
+      };
+    }
+
+    function fmtInquiryWhen(iso) {
+      const d = iso ? new Date(iso) : null;
+      if (!d || isNaN(d.getTime())) return '';
+      const p2 = n => String(n).padStart(2, '0');
+      const now = new Date();
+      const y = d.getFullYear() === now.getFullYear() ? '' : d.getFullYear() + '.';
+      return `${y}${d.getMonth() + 1}/${d.getDate()} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+    }
+
+    async function pullInquiries() {
+      if (inqLoading) return;
+      inqLoading = true;
+      try {
+        const rows = await api(`${INQ_TABLE}?select=*&order=created_at.desc&limit=40`);
+        INQUIRIES = (rows || []).map(normalizeInquiry).filter(q => q.id);
+        inqError = '';
+        inqPulledAt = Date.now();
+      } catch (e) {
+        inqError = String((e && e.message) || e);
+      } finally {
+        inqLoading = false;
+        renderInquiries();
+      }
+    }
+
+    function renderInquiries() {
+      const wrap = document.getElementById('inqList');
+      const badge = document.getElementById('inqCount');
+      if (!wrap) return;
+      const fresh = INQUIRIES.filter(q => q.status === 'new').length;
+      if (badge) {
+        badge.textContent = String(fresh);
+        badge.classList.toggle('zero', fresh === 0);
+        badge.title = `새 문의 ${fresh}건 · 최근 접수 ${INQUIRIES.length}건`;
+      }
+      wrap.innerHTML = '';
+      if (inqError) {
+        const box = document.createElement('div');
+        box.className = 'inq-empty';
+        box.textContent = /Could not find the table|PGRST205/i.test(inqError)
+          ? '견적 문의 표(quote_inquiries)가 아직 준비되지 않았습니다.'
+          : '견적 문의를 불러오지 못했습니다. 잠시 후 ↻ 새로고침을 눌러 주세요.';
+        wrap.appendChild(box);
+        return;
+      }
+      if (!INQUIRIES.length) {
+        const box = document.createElement('div');
+        box.className = 'inq-empty';
+        box.textContent = '아직 홈페이지에서 접수된 견적 문의가 없습니다. 손님이 4단계에서 ‘견적 문의 접수하기’를 누르면 여기에 바로 뜹니다.';
+        wrap.appendChild(box);
+        return;
+      }
+      INQUIRIES.forEach(q => wrap.appendChild(createInquiryCard(q)));
+    }
+
+    function createInquiryCard(q) {
+      const card = document.createElement('article');
+      card.className = 'inq-card'
+        + (q.status === 'contacted' ? ' is-contacted' : q.status === 'scheduled' ? ' is-scheduled' : '');
+      card.dataset.id = q.id;
+
+      const top = document.createElement('div');
+      top.className = 'inq-top';
+      const st = document.createElement('span');
+      st.className = 'inq-status ' + q.status;
+      st.textContent = INQ_STATUS[q.status] || INQ_STATUS.new;
+      const when = document.createElement('span');
+      when.className = 'inq-when';
+      when.textContent = (fmtInquiryWhen(q.created_at) ? fmtInquiryWhen(q.created_at) + ' 접수' : q.id);
+      top.append(st, when);
+      card.appendChild(top);
+
+      const item = document.createElement('div');
+      item.className = 'inq-item';
+      item.textContent = q.item || '가전 설치';
+      card.appendChild(item);
+
+      if (q.price || q.area) {
+        const meta = document.createElement('div');
+        meta.className = 'inq-meta';
+        if (q.price) {
+          const s = document.createElement('span');
+          s.className = 'price';
+          s.textContent = '💰 ' + q.price;
+          meta.appendChild(s);
+        }
+        if (q.area) {
+          const s = document.createElement('span');
+          s.textContent = '📍 ' + q.area;
+          meta.appendChild(s);
+        }
+        card.appendChild(meta);
+      }
+
+      if (q.name || q.phone || q.date) {
+        const who = document.createElement('div');
+        who.className = 'inq-who';
+        if (q.name) {
+          const s = document.createElement('strong');
+          s.textContent = q.name;
+          who.appendChild(s);
+        }
+        if (q.phone) {
+          const a = document.createElement('a');
+          a.className = 'inq-tel';
+          a.href = 'tel:' + q.phone.replace(/[^0-9+]/g, '');
+          a.textContent = '📞 ' + q.phone;
+          who.appendChild(a);
+        }
+        if (q.date) {
+          const s = document.createElement('span');
+          s.className = 'want';
+          s.textContent = '🗓 희망 ' + q.date;
+          who.appendChild(s);
+        }
+        card.appendChild(who);
+      }
+
+      if (q.summary) {
+        const pre = document.createElement('pre');
+        pre.className = 'inq-summary';
+        pre.textContent = q.summary;
+        card.appendChild(pre);
+      }
+
+      if (q.photos.length) {
+        const box = document.createElement('div');
+        box.className = 'inq-photos';
+        q.photos.slice(0, 4).forEach((url, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.title = '사진 크게 보기';
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = `견적 문의 첨부 사진 ${i + 1}`;
+          img.loading = 'lazy';
+          b.appendChild(img);
+          b.onclick = () => openInqPhoto(url);
+          box.appendChild(b);
+        });
+        card.appendChild(box);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'inq-actions';
+      if (q.status === 'new') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'action-btn';
+        b.textContent = '✓ 확인 완료';
+        b.onclick = () => setInquiryStatus(q.id, 'contacted');
+        actions.appendChild(b);
+      }
+      if (q.status !== 'scheduled') {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'action-btn primary';
+        b.textContent = '📅 일정으로 등록';
+        b.onclick = () => inquiryToSchedule(q.id);
+        actions.appendChild(b);
+      } else {
+        const s = document.createElement('span');
+        s.className = 'inq-done';
+        s.textContent = '📅 일정으로 등록됨';
+        actions.appendChild(s);
+      }
+      card.appendChild(actions);
+      return card;
+    }
+
+    async function setInquiryStatus(id, status) {
+      const q = INQUIRIES.find(x => x.id === id);
+      const before = q ? q.status : '';
+      if (q) q.status = status;
+      renderInquiries();
+      try {
+        await api(`${INQ_TABLE}?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({ status })
+        });
+        setSync('ok', '견적 문의 상태 저장됨');
+      } catch (e) {
+        if (q) q.status = before;
+        renderInquiries();
+        showNotice('견적 문의 상태를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        setSync('err', '견적 문의 상태 저장 실패');
+      }
+    }
+
+    /* 견적 문의 → 일정 등록 폼에 품목·지역·금액·성함·연락처를 채워서 엽니다. */
+    function inquiryToSchedule(id) {
+      const q = INQUIRIES.find(x => x.id === id);
+      if (!q) return;
+      openModal(toYMD(new Date()));
+      pendingInquiryId = id;
+      document.getElementById('modalTitle').textContent = '📩 견적 문의 → 시공 일정';
+      document.getElementById('fItem').value = q.item || '';
+      document.getElementById('fArea').value = q.area || '';
+      document.getElementById('fCustomer').value = q.name || '';
+      document.getElementById('fPhone').value = q.phone || '';
+      document.getElementById('fPrice').value = q.price || '';
+      document.getElementById('fMemo').value = [
+        q.summary,
+        q.date ? '희망 일정: ' + q.date : '',
+        '홈페이지 견적 문의 ' + q.id + (q.photos.length ? ` · 사진 ${q.photos.length}장(견적 문의 카드에서 확인)` : '')
+      ].filter(Boolean).join('\n');
+      syncItemChips();
+    }
+
+    function openInqPhoto(url) {
+      const v = document.getElementById('photoViewer');
+      const img = document.getElementById('photoViewerImg');
+      if (!v || !img || !url) return;
+      img.src = url;
+      v.classList.add('open');
+    }
+
+    function closeInqPhoto() {
+      const v = document.getElementById('photoViewer');
+      const img = document.getElementById('photoViewerImg');
+      if (!v) return;
+      v.classList.remove('open');
+      if (img) img.removeAttribute('src');
+    }
+
     function renderDayList(jobs) {
       document.getElementById('selectedDateTitle').textContent = formatKoreanDate(selectedDate);
       const wrap = document.getElementById('dayJobList');
@@ -1739,6 +2096,7 @@
 
     function openModal(dateStr, job) {
       pendingDeleteId = null;
+      pendingInquiryId = '';
       document.getElementById('modalTitle').textContent = job ? '시공 일정 수정' : '새 시공 일정';
       document.getElementById('editId').value = job ? job.id : '';
       document.getElementById('fDate').value = job ? job.date : (dateStr || selectedDate);
@@ -1756,7 +2114,10 @@
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      pendingInquiryId = '';
+    }
 
     /* ---------- 팀 공지 쓰기/수정 ---------- */
     function openNoticeModal(notice) {
@@ -1831,6 +2192,7 @@
 
     function saveJob(e) {
       e.preventDefault();
+      const inqId = pendingInquiryId;
       const editId = document.getElementById('editId').value;
       const existing = editId ? JOBS.find(j => j.id === editId) : null;
       const id = editId || `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
@@ -1862,6 +2224,7 @@
       closeModal();
       renderAll();
       pushJob(job);
+      if (inqId) setInquiryStatus(inqId, 'scheduled');
       if (!existing) {
         sendTeamPush('🔔 새 일정이 올라왔어요', `${shortWhen(job)} · ${job.item}${job.tech ? ' · ' + job.tech : ''}`, job);
       }

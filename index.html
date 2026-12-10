@@ -1317,6 +1317,79 @@
     @media (max-width: 479px) {
       .s1-opt-row { grid-template-columns: 1fr; }
     }
+
+    /* ── 3단계 연락처 (필수) ──────────────────── */
+    .s1-field-phone { margin-top: 16px; }
+    .s1-field-phone input {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── 4단계 접수 실패 시에만 나타나는 문자·전화 대비책 ── */
+    .s1-fallback {
+      margin-top: 10px; display: grid; gap: 8px;
+    }
+    .s1-fallback[hidden] { display: none; }
+
+    /* ── 4단계 접수 실패 안내 ─────────────────── */
+    .s1-submit-err {
+      margin-top: 12px; padding: 11px 13px;
+      border-radius: 12px;
+      background: #FEF2F2; border: 1px solid #FCA5A5;
+      color: #991B1B; font-size: 0.79rem; font-weight: 700; line-height: 1.55;
+      word-break: keep-all;
+    }
+    .s1-submit-err[hidden] { display: none; }
+    #s1Submit[disabled] {
+      background: #C9D6EA; color: #fff; box-shadow: none; cursor: progress; transform: none;
+    }
+
+    /* ── 4단계 접수 완료 화면 ─────────────────── */
+    .s1-done {
+      padding: 6px 0 2px; text-align: center;
+      animation: s1doneIn .34s cubic-bezier(.4, 0, .2, 1);
+    }
+    .s1-done[hidden] { display: none; }
+    @keyframes s1doneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .s1-done { animation: none; } }
+    .s1-done-check {
+      width: 62px; height: 62px; margin: 4px auto 12px;
+      display: grid; place-items: center;
+      border-radius: 50%; font-size: 1.7rem;
+      background: #ECFAF2; border: 1px solid #BFEBD2;
+      box-shadow: 0 8px 20px rgba(14, 159, 92, 0.16);
+    }
+    .s1-done-title {
+      margin: 0 0 6px; font-size: 1.22rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--navy); line-height: 1.35;
+    }
+    .s1-done-sub {
+      margin: 0 auto 16px; max-width: 34em;
+      font-size: 0.82rem; font-weight: 600; color: var(--muted); line-height: 1.6;
+      word-break: keep-all;
+    }
+    .s1-done-sub strong { color: var(--navy); font-weight: 800; }
+    .s1-done-list {
+      margin: 0 0 4px; display: grid; gap: 1px;
+      background: var(--border); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; text-align: left;
+    }
+    .s1-done-list > div {
+      display: grid; grid-template-columns: 76px 1fr; gap: 10px;
+      padding: 11px 14px; background: #fff; align-items: baseline;
+    }
+    .s1-done-list dt { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
+    .s1-done-list dd {
+      margin: 0; font-size: 0.87rem; font-weight: 700;
+      letter-spacing: -0.015em; word-break: break-word;
+    }
+    .s1-done-list #s1DoneNo { font-variant-numeric: tabular-nums; color: var(--navy); }
+    .s1-done-note {
+      margin: 10px 0 0; font-size: 0.73rem; font-weight: 600; color: var(--muted); line-height: 1.55;
+    }
+    .s1-done-note[hidden] { display: none; }
+    .s1-done .s1-actions { margin-top: 16px; }
+    .s1-done .s1-hint { margin-top: 10px; text-align: center; }
   </style>
 </head>
 <body>
@@ -1488,7 +1561,7 @@
                   </label>
                   <label class="s1-field" for="s1When">
                     <span>희망 날짜·시간대 <em>(선택)</em></span>
-                    <input id="s1When" type="text" placeholder="예: 12/14(일) 오전 또는 평일 오후" autocomplete="off" enterkeyhint="done" />
+                    <input id="s1When" type="text" placeholder="예: 12/14(일) 오전 또는 평일 오후" autocomplete="off" enterkeyhint="next" />
                   </label>
                 </div>
                 <div class="s1-when-chips" id="s1WhenChips" role="group" aria-label="희망 일정 빠르게 선택">
@@ -1498,6 +1571,13 @@
                   <button type="button" data-when="일정 협의">일정 협의</button>
                 </div>
                 <div class="s1-hint">성함과 희망 일정은 비워 두셔도 그대로 접수됩니다.</div>
+
+                <!-- 연락처 (필수) -->
+                <label class="s1-field s1-field-phone" for="s1Phone">
+                  <span>연락처 (휴대폰 번호) <em>(필수)</em></span>
+                  <input id="s1Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" enterkeyhint="done" />
+                </label>
+                <div class="s1-hint">접수 후 이 번호로 견적 안내를 드립니다. 다른 번호를 원하시면 그 번호를 적어 주세요.</div>
 
                 <!-- 설치환경 사진 첨부 (선택) -->
                 <div class="s1-photo" id="s1PhotoBlock">
@@ -1521,29 +1601,55 @@
 
               <!-- 4단계 -->
               <div class="s1-step" data-step="4" hidden>
-                <h3>이대로 접수하시면 됩니다</h3>
-                <p class="s1-sub">아래 내용이 문자로 그대로 채워집니다. 확인하신 뒤 문자 앱에서 <strong>전송</strong>을 눌러 주시면 접수됩니다.</p>
-                <div class="s1-summary" id="s1Summary"></div>
-                <div class="s1-est" id="s1Est">
-                  <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
-                  <div class="s1-est-badge" id="s1EstBadge" hidden></div>
-                  <div class="s1-est-amount" id="s1EstAmount">-</div>
-                  <div class="s1-est-extra" id="s1EstExtra" hidden></div>
-                  <div class="s1-est-basis" id="s1EstBasis"></div>
-                  <p class="s1-est-note">※ 현장 벽면 재질·추가 자재(선정리 등)에 따라 최종 금액이 달라질 수 있습니다.</p>
+                <!-- ① 접수 전 확인 화면 -->
+                <div id="s1Step4Body">
+                  <h3>이대로 접수하시면 됩니다</h3>
+                  <p class="s1-sub">아래 내용을 확인하신 뒤 <strong>견적 문의 접수하기</strong>를 누르면 명장프로 팀 일정표로 바로 접수됩니다.</p>
+                  <div class="s1-summary" id="s1Summary"></div>
+                  <div class="s1-est" id="s1Est">
+                    <div class="s1-est-label"><span aria-hidden="true">💰</span> 예상 견적</div>
+                    <div class="s1-est-badge" id="s1EstBadge" hidden></div>
+                    <div class="s1-est-amount" id="s1EstAmount">-</div>
+                    <div class="s1-est-extra" id="s1EstExtra" hidden></div>
+                    <div class="s1-est-basis" id="s1EstBasis"></div>
+                    <p class="s1-est-note">※ 현장 벽면 재질·추가 자재(선정리 등)에 따라 최종 금액이 달라질 수 있습니다.</p>
+                  </div>
+                  <p class="s1-hint" id="s1SendHint">접수하면 담당 기사가 내용을 확인한 뒤 입력하신 연락처로 연락드립니다.</p>
+                  <div class="s1-actions">
+                    <button class="btn btn-primary span2" type="button" id="s1Submit">📩 견적 문의 접수하기</button>
+                    <button class="btn btn-outline" type="button" id="s1Copy">📋 내용 복사</button>
+                    <a class="btn btn-outline" id="s1Call" href="tel:01030932007">📞 급한 문의 전화하기</a>
+                  </div>
+                  <p class="s1-photo-note" id="s1PhotoNote" hidden></p>
+                  <p class="s1-submit-err" id="s1SubmitErr" role="alert" hidden></p>
+                  <div class="s1-fallback" id="s1Fallback" hidden>
+                    <a class="btn btn-primary span2" id="s1FallbackSms" href="sms:01030932007">💬 문자로 보내기 (같은 내용이 채워집니다)</a>
+                  </div>
                 </div>
-                <p class="s1-hint">문자 앱이 열리지 않으면 <strong>내용 복사</strong>로 내용을 복사해 010-3093-2007로 보내 주세요.</p>
-                <div class="s1-actions">
-                  <button class="btn btn-primary span2" type="button" id="s1Share" hidden>📤 사진·내용 함께 보내기</button>
-                  <a class="btn btn-primary span2" id="s1Sms" href="sms:01030932007">💬 문자로 접수하기</a>
-                  <button class="btn btn-outline" type="button" id="s1Copy">📋 내용 복사</button>
-                  <a class="btn btn-outline" id="s1Tally" href="https://tally.so/r/PR5rVQ" target="_blank" rel="noopener">📸 사진 첨부해 탈리로 보내기</a>
+
+                <!-- ② 접수 완료 화면 -->
+                <div class="s1-done" id="s1Done" hidden aria-live="polite">
+                  <div class="s1-done-check" aria-hidden="true">✅</div>
+                  <h3 class="s1-done-title">견적 문의가 접수되었습니다!</h3>
+                  <p class="s1-done-sub">담당 기사가 내용을 확인한 뒤 <strong id="s1DonePhone">연락처</strong>로 연락드리겠습니다.</p>
+                  <dl class="s1-done-list">
+                    <div><dt>접수번호</dt><dd id="s1DoneNo">-</dd></div>
+                    <div><dt>품목</dt><dd id="s1DoneItem">-</dd></div>
+                    <div><dt>예상 견적</dt><dd id="s1DonePrice">-</dd></div>
+                    <div><dt>방문 지역</dt><dd id="s1DoneArea">-</dd></div>
+                    <div><dt>연락처</dt><dd id="s1DoneTel">-</dd></div>
+                  </dl>
+                  <p class="s1-done-note" id="s1DoneNote" hidden></p>
+                  <div class="s1-actions">
+                    <button class="btn btn-primary span2" type="button" id="s1Again">다른 품목 추가 견적 내기</button>
+                    <a class="btn btn-outline span2" id="s1DoneCall" href="tel:01030932007">📞 바로 통화하기</a>
+                  </div>
+                  <p class="s1-hint">급한 문의는 010-3093-2007로 바로 전화 주셔도 됩니다.</p>
                 </div>
-                <p class="s1-photo-note" id="s1PhotoNote" hidden>※ 문자(sms)는 웹에서 사진 자동 첨부가 막혀 있어, 문자 창에서 사진을 한 번 더 골라 주셔야 합니다.</p>
               </div>
             </div>
 
-            <div class="s1-nav">
+            <div class="s1-nav" id="s1Nav">
               <button class="s1-back" type="button" id="s1Back" hidden>‹ 이전 단계</button>
               <button class="btn btn-primary s1-next" type="button" id="s1Next" disabled>다음 단계 ›</button>
             </div>
@@ -2209,12 +2315,7 @@
 (function () {
   'use strict';
 
-  var PHONE = '01030932007';
-
   /* ── 공용 유틸 ── */
-  function encodeForSms(text) {
-    return 'sms:' + PHONE + '?&body=' + encodeURIComponent(text);
-  }
   function flash(btn, msg) {
     if (!btn) return;
     if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
@@ -2334,8 +2435,12 @@
     }
   };
 
-  var s1 = { cur: 1, item: null, picks: {}, area: '', name: '', when: '', photos: [] };
+  var s1 = { cur: 1, item: null, picks: {}, area: '', name: '', when: '', phone: '', photos: [] };
   var S1_PHOTO_MAX = 4;
+  /* 견적 문의 접수 — 팀 일정표와 같은 Supabase 프로젝트의 quote_inquiries 표 */
+  var INQ_TABLE = 'quote_inquiries';
+  var INQ_BUCKET = 'inquiry-photos';
+  var s1Sending = false;
 
   var elItems = document.getElementById('s1Items');
   var elGroups = document.getElementById('s1Groups');
@@ -2349,8 +2454,24 @@
   var elEstAmount = document.getElementById('s1EstAmount');
   var elEstBasis = document.getElementById('s1EstBasis');
   var elEstBadge = document.getElementById('s1EstBadge');
-  var elSms = document.getElementById('s1Sms');
   var elSmsCopy = document.getElementById('s1Copy');
+  var elSubmit = document.getElementById('s1Submit');
+  var elSubmitErr = document.getElementById('s1SubmitErr');
+  var elStep4Body = document.getElementById('s1Step4Body');
+  var elDone = document.getElementById('s1Done');
+  var elDoneNo = document.getElementById('s1DoneNo');
+  var elDoneItem = document.getElementById('s1DoneItem');
+  var elDonePrice = document.getElementById('s1DonePrice');
+  var elDoneArea = document.getElementById('s1DoneArea');
+  var elDoneTel = document.getElementById('s1DoneTel');
+  var elDonePhone = document.getElementById('s1DonePhone');
+  var elDoneNote = document.getElementById('s1DoneNote');
+  var elAgain = document.getElementById('s1Again');
+  var elNav = document.getElementById('s1Nav');
+  var elPhone = document.getElementById('s1Phone');
+  var elSendHint = document.getElementById('s1SendHint');
+  var elFallback = document.getElementById('s1Fallback');
+  var elFallbackSms = document.getElementById('s1FallbackSms');
   var elStep2Title = document.getElementById('s1Step2Title');
   var elRegions = document.getElementById('s1Regions');
   var elName = document.getElementById('s1Name');
@@ -2363,7 +2484,6 @@
   var elPhotoCount = document.getElementById('s1PhotoCount');
   var elPhotoClear = document.getElementById('s1PhotoClear');
   var elPhotoNote = document.getElementById('s1PhotoNote');
-  var elShare = document.getElementById('s1Share');
 
   function s1Item() { return s1.item ? S1_ITEMS[s1.item] : null; }
 
@@ -2374,6 +2494,10 @@
   function s1WhenVal() {
     return ((elWhen ? elWhen.value : s1.when) || '').replace(/\s+/g, ' ').trim();
   }
+  function s1PhoneVal() {
+    return ((elPhone ? elPhone.value : s1.phone) || '').trim();
+  }
+  function phoneDigits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
   function syncWhenChips() {
     if (!elWhenChips) return;
     var v = s1WhenVal();
@@ -2611,6 +2735,7 @@
     }
     lines.push('지역: ' + (s1.area || '-'));
     if (s1NameVal()) lines.push('성함: ' + s1NameVal());
+    lines.push('연락처: ' + (s1PhoneVal() || '-'));
     if (s1WhenVal()) lines.push('희망 일정: ' + s1WhenVal());
     lines.push(s1PhotoLine());
     lines.push('설치 가능 여부와 예상 비용 안내 부탁드립니다.');
@@ -2659,11 +2784,6 @@
   function s1PhotoFiles() {
     return s1.photos.map(function (p) { return p.file; });
   }
-  function canShareFiles(files) {
-    try {
-      return !!(files.length && navigator.canShare && navigator.share && navigator.canShare({ files: files }));
-    } catch (e) { return false; }
-  }
   function renderS1Photos() {
     var n = s1.photos.length;
     if (elPhotoCount) {
@@ -2679,6 +2799,7 @@
       }).join('');
     }
     if (elPhotoClear) elPhotoClear.hidden = n === 0;
+    if (elPhotoNote) renderS1PhotoNote();
     if (s1.cur === 4) renderS1Summary();
   }
   function addS1Photos(fileList) {
@@ -2717,17 +2838,14 @@
       ? '[설치환경 사진: ' + s1.photos.length + '장 첨부 (문자에서 함께 전송)]'
       : '[설치환경 사진: 미첨부]';
   }
-  /* 4단계 · 사진이 있을 때만 공유 버튼/문자 안내 노출 */
-  function renderS1Share() {
-    var has = s1.photos.length > 0;
-    var can = has && canShareFiles(s1PhotoFiles());
-    if (elShare) elShare.hidden = !can;
-    if (elPhotoNote) {
-      elPhotoNote.hidden = !has;
-      elPhotoNote.textContent = can
-        ? '※ 문자(sms)로 보내실 때는 웹에서 사진이 함께 전송되지 않아, 문자 창에서 사진을 한 번 더 골라 주셔야 합니다.'
-        : '※ 문자(sms)는 웹에서 사진 자동 첨부가 막혀 있어, 문자 창에서 사진을 한 번 더 골라 주셔야 합니다.';
-    }
+  /* 4단계 · 설치환경 사진은 접수와 함께 팀 일정표로 전송됩니다. */
+  function renderS1PhotoNote() {
+    if (!elPhotoNote) return;
+    var n = s1.photos.length;
+    elPhotoNote.hidden = n === 0;
+    elPhotoNote.textContent = n
+      ? '※ 설치환경 사진 ' + n + '장이 접수와 함께 담당 기사에게 전달됩니다.'
+      : '';
   }
 
   function s1AllPicked() {
@@ -2790,6 +2908,7 @@
     }
     rows.push({ k: '지역', v: s1.area || '-' });
     if (s1NameVal()) rows.push({ k: '성함', v: s1NameVal() });
+    rows.push({ k: '연락처', v: s1PhoneVal() || '미입력' });
     if (s1WhenVal()) rows.push({ k: '희망 일정', v: s1WhenVal() });
     rows.push({
       k: '설치환경 사진',
@@ -2811,8 +2930,229 @@
         return '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
       }).join('');
     }
-    if (elSms) elSms.setAttribute('href', encodeForSms(s1Message()));
-    renderS1Share();
+  }
+
+  /* ══════════════════════════════════════════
+     4단계 · 견적 문의 접수 (Supabase quote_inquiries)
+     · 문자 앱으로 넘기지 않고 접수 → "접수되었습니다" 완료 화면
+     · 사진은 Storage 버킷 inquiry-photos 에 줄여서 올립니다.
+     ══════════════════════════════════════════ */
+  function receiptNo() {
+    var d = new Date();
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var tail = '';
+    for (var i = 0; i < 4; i++) tail += chars.charAt(Math.floor(Math.random() * chars.length));
+    return 'Q' + String(d.getFullYear()).slice(2) + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + tail;
+  }
+
+  function estText() {
+    var est = s1Estimate();
+    if (!est || est.pending) return '현장 확인 후 안내';
+    return est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '');
+  }
+
+  function showSubmitErr(msg) {
+    if (elSubmitErr) {
+      elSubmitErr.hidden = !msg;
+      elSubmitErr.textContent = msg || '';
+    }
+    /* 접수 실패 시에만 문자 전송 대비책을 보여 줍니다. */
+    if (elFallback) elFallback.hidden = !msg;
+    if (msg && elFallbackSms) {
+      elFallbackSms.setAttribute('href', 'sms:01030932007?&body=' + encodeURIComponent(s1Message()));
+    }
+  }
+
+  function setSubmitBusy(text) {
+    if (!elSubmit) return;
+    elSubmit.disabled = !!text;
+    elSubmit.textContent = text || '📩 견적 문의 접수하기';
+  }
+
+  /* 사진을 긴 변 1600px 이하 JPEG로 줄입니다 (모바일 원본 수 MB → 수백 KB) */
+  function shrinkPhoto(file, maxSide, quality) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          var scale = Math.min(1, maxSide / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          canvas.toBlob(function (blob) {
+            URL.revokeObjectURL(url);
+            if (blob) resolve(blob); else reject(new Error('NO_BLOB'));
+          }, 'image/jpeg', quality);
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('IMAGE_LOAD')); };
+      img.src = url;
+    });
+  }
+
+  function uploadOne(blob, path) {
+    return fetch(SUPABASE_URL + '/storage/v1/object/' + INQ_BUCKET + '/' + path, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'image/jpeg',
+        'x-upsert': 'true'
+      },
+      body: blob
+    }).then(function (res) {
+      if (!res.ok) throw new Error('UPLOAD_' + res.status);
+      return SUPABASE_URL + '/storage/v1/object/public/' + INQ_BUCKET + '/' + path;
+    });
+  }
+
+  /* 사진 한 장이 실패해도 접수는 계속하고, 성공한 장수만 돌려줍니다. */
+  function uploadPhotos(id) {
+    var jobs = s1.photos.map(function (p, i) {
+      var path = id + '/' + (i + 1) + '.jpg';
+      return shrinkPhoto(p.file, 1600, 0.82)
+        .then(function (blob) { return uploadOne(blob, path); })
+        ['catch'](function () { return null; });
+    });
+    return Promise.all(jobs).then(function (urls) {
+      return urls.filter(function (u) { return !!u; });
+    });
+  }
+
+  function backToStep3For(which) {
+    s1.cur = 3;
+    renderS1Step();
+    var el = which === 'phone' ? elPhone : elArea;
+    if (el) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function submitInquiry() {
+    if (s1Sending) return;
+    showSubmitErr('');
+
+    /* 연락처 — 비어 있으면 3단계로 돌아가 입력 안내 */
+    var phone = s1PhoneVal();
+    var digits = phoneDigits(phone);
+    if (!phone) {
+      backToStep3For('phone');
+      toast('연락처(휴대폰 번호)를 입력해 주세요');
+      return;
+    }
+    if (digits.length < 9 || digits.length > 11) {
+      backToStep3For('phone');
+      toast('휴대폰 번호를 정확히 입력해 주세요 (예: 010-1234-5678)');
+      return;
+    }
+    if (!(s1.area || '').trim()) {
+      backToStep3For('area');
+      toast('방문 지역을 적어 주세요');
+      return;
+    }
+
+    var id = receiptNo();
+    var it = s1Item();
+    s1Sending = true;
+    setSubmitBusy(s1.photos.length ? '사진 올리는 중…' : '접수 중…');
+
+    uploadPhotos(id).then(function (urls) {
+      setSubmitBusy('접수 중…');
+      var row = {
+        id: id,
+        item: it ? it.label : '가전 설치',
+        summary: s1Message(),
+        estimated_price: estText(),
+        area: (s1.area || '').trim(),
+        customer_name: s1NameVal(),
+        customer_phone: phone,
+        preferred_date: s1WhenVal(),
+        photo_urls: urls,
+        status: 'new'
+      };
+      return fetch(SUPABASE_URL + '/rest/v1/' + INQ_TABLE, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          Prefer: 'return=representation'
+        },
+        body: JSON.stringify([row])
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.text().then(function (t) {
+            throw new Error('INSERT_' + res.status + (t ? ' ' + t.slice(0, 120) : ''));
+          });
+        }
+        return res.json().then(function () { return { row: row, urls: urls }; });
+      });
+    }).then(function (r) {
+      showDone(r.row, r.urls);
+    })['catch'](function (err) {
+      s1Sending = false;
+      setSubmitBusy('');
+      if (window.console && console.error) console.error('[quote inquiry]', err);
+      showSubmitErr('접수하지 못했습니다. 잠시 후 다시 눌러 주시거나, 아래 💬 문자로 보내기로 같은 내용을 바로 보내 주세요. 급하시면 010-3093-2007로 전화 주셔도 됩니다.');
+      toast('접수에 실패했습니다 · 다시 시도해 주세요');
+    });
+  }
+
+  function showDone(row, urls) {
+    s1Sending = false;
+    if (elDoneNo) elDoneNo.textContent = row.id;
+    if (elDoneItem) elDoneItem.textContent = row.item;
+    if (elDonePrice) elDonePrice.textContent = row.estimated_price;
+    if (elDoneArea) elDoneArea.textContent = row.area || '-';
+    if (elDoneTel) elDoneTel.textContent = row.customer_phone;
+    if (elDonePhone) elDonePhone.textContent = row.customer_phone;
+    if (elDoneNote) {
+      var missed = s1.photos.length - (urls ? urls.length : 0);
+      elDoneNote.hidden = !(missed > 0);
+      elDoneNote.textContent = missed > 0
+        ? '※ 사진 ' + missed + '장은 전송되지 않았습니다. 필요하시면 010-3093-2007로 보내 주세요.'
+        : '';
+    }
+    setSubmitBusy('');
+    if (elStep4Body) elStep4Body.hidden = true;
+    if (elDone) elDone.hidden = false;
+    if (elNav) elNav.hidden = true;
+    if (elDone && elDone.scrollIntoView) {
+      try { elDone.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+  }
+
+  function resetAfterSubmit() {
+    if (elDone) elDone.hidden = true;
+    if (elStep4Body) elStep4Body.hidden = false;
+    if (elNav) elNav.hidden = false;
+    showSubmitErr('');
+    s1.item = null;
+    s1.picks = {};
+    s1.cur = 1;
+    clearS1Photos();
+    renderS1Items();
+    renderS1Groups();
+    renderS1Step();
+    renderS1Photos();
+    var wizard = document.getElementById('s1Wizard');
+    if (wizard && wizard.scrollIntoView) {
+      try { wizard.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    }
   }
 
   if (elItems) {
@@ -2921,30 +3261,23 @@
         }
       });
     }
-    /* 사진·내용 함께 보내기 (Web Share Level 2 지원 시) */
-    if (elShare) {
-      elShare.addEventListener('click', function () {
-        var files = s1PhotoFiles();
-        if (!files.length) return;
-        if (!canShareFiles(files)) {
-          toast('이 브라우저는 사진 함께 보내기를 지원하지 않습니다');
-          renderS1Share();
-          return;
-        }
-        navigator.share({ files: files, title: '명장프로 견적 문의', text: s1Message() })
-          .then(function () { toast('✅ 문자 앱에서 전송을 눌러 주세요'); })
-          ['catch'](function (err) {
-            if (err && err.name === 'AbortError') return;
-            toast('사진을 함께 보내지 못했습니다 · 내용 복사 후 문자로 보내 주세요');
-          });
-      });
-    }
-
     elPrev.addEventListener('click', function () {
       if (s1.cur > 1) { s1.cur -= 1; renderS1Step(); }
     });
 
     elSmsCopy.addEventListener('click', function () { copyText(s1Message(), elSmsCopy); });
+
+    /* ── 연락처 — 값은 접수 버튼에서 필수로 확인합니다 ── */
+    if (elPhone) {
+      elPhone.addEventListener('input', function () {
+        s1.phone = elPhone.value;
+        if (s1.cur === 4) renderS1Summary();
+      });
+    }
+
+    /* ── 4단계 · 견적 문의 접수 / 다른 품목 추가 ── */
+    if (elSubmit) elSubmit.addEventListener('click', submitInquiry);
+    if (elAgain) elAgain.addEventListener('click', resetAfterSubmit);
   }
 
   /* ══════════════════════════════════════════
