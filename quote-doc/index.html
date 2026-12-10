@@ -602,14 +602,12 @@
 
     const chars = Array.prototype.slice.call(name);
     const inner = px - pad * 2 - bw * 2;
-    const fs = Math.min(inner * 0.46, inner / chars.length * 0.94);
+    const fs = Math.min(inner * 0.62, inner / (chars.length * 1.02));
     ctx.fillStyle = '#C0271F';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '700 ' + fs.toFixed(1) + 'px "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif';
-    const step = fs * 1.02;
-    let y = px / 2 - (step * chars.length) / 2 + step / 2;
-    chars.forEach(function(c){ ctx.fillText(c, px / 2, y); y += step; });
+    ctx.fillText(chars.join(''), px / 2, px / 2 + fs * 0.02);
 
     const url = cv.toDataURL('image/png');
     sealCache[key] = url;
