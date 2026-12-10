@@ -1370,7 +1370,7 @@
         <p class="lead">벽걸이 TV·무타공부터 세탁기·건조기·냉장고까지, 보이지 않는 배선과 수평까지 꼼꼼하게 마무리합니다. 품목만 골라도 예상 금액을 바로 확인하실 수 있어요.</p>
 
         <div class="hero-cta">
-          <a class="btn btn-white" href="https://cha890508-ship-it.github.io/quote/" target="_blank" rel="noopener">🧮 실시간 자동 견적 내기</a>
+          <a class="btn btn-white" href="#quote">🧮 실시간 자동 견적 내기</a>
           <p class="btn-sub">바로 통화가 필요하시면 <a href="tel:01030932007">전화</a> · <a href="sms:01030932007">문자</a> 주세요 <span style="white-space: nowrap;">(010-3093-2007)</span></p>
         </div>
       </div>
@@ -2090,7 +2090,7 @@
           <p>품목만 골라도 예상 금액이 나오고, 사진 한 장이면 현장에 맞는 견적을 받으실 수 있습니다. 급하신 건은 전화가 가장 빠릅니다.</p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-white" href="https://cha890508-ship-it.github.io/quote/" target="_blank" rel="noopener">🧮 실시간 자동 견적 내기</a>
+          <a class="btn btn-white" href="#quote">🧮 실시간 자동 견적 내기</a>
           <a class="btn btn-outline-white" href="tel:01030932007">📞 전화 문의</a>
           <a class="btn btn-outline-white" href="sms:01030932007">💬 문자 문의</a>
           <div class="phone-display">010-3093-2007</div>
@@ -2116,7 +2116,7 @@
         </div>
       </div>
       <nav class="footer-links" aria-label="바로가기">
-        <a href="https://cha890508-ship-it.github.io/quote/" target="_blank" rel="noopener">자동 견적</a>
+        <a href="#quote">자동 견적</a>
         <a href="tel:01030932007">전화</a>
         <a href="sms:01030932007">문자</a>
       </nav>
@@ -3243,27 +3243,37 @@
   }
 
   /* ══════════════════════════════════════════
-     하단 고정 바 · '30초 견적 바로가기'
+     견적 섹션으로 이동 (하단 바 · 히어로 · Contact · 푸터 공통)
      → 외부 /quote/ 로 나가지 않고 이 페이지의 4단계 견적 위저드로 스크롤
      ══════════════════════════════════════════ */
+  function goQuoteSection() {
+    var wizard = document.getElementById('s1Wizard');
+    var section = document.getElementById('quote');
+    var wide = window.matchMedia('(min-width: 900px)').matches;
+    /* 모바일은 위저드 바로, 넓은 화면은 견적 섹션 제목부터 */
+    var target = (wide || !wizard) ? (section || wizard) : wizard;
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (wizard) {
+      wizard.classList.remove('is-flash');
+      void wizard.offsetWidth;
+      wizard.classList.add('is-flash');
+      window.setTimeout(function () { wizard.classList.remove('is-flash'); }, 1600);
+    }
+  }
+
   var btmQuote = document.getElementById('btmQuote');
   if (btmQuote) {
-    btmQuote.addEventListener('click', function () {
-      var wizard = document.getElementById('s1Wizard');
-      var section = document.getElementById('quote');
-      var wide = window.matchMedia('(min-width: 900px)').matches;
-      /* 모바일은 위저드 바로, 넓은 화면은 견적 섹션 제목부터 */
-      var target = (wide || !wizard) ? (section || wizard) : wizard;
-      if (!target) return;
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (wizard) {
-        wizard.classList.remove('is-flash');
-        void wizard.offsetWidth;
-        wizard.classList.add('is-flash');
-        window.setTimeout(function () { wizard.classList.remove('is-flash'); }, 1600);
-      }
-    });
+    btmQuote.addEventListener('click', goQuoteSection);
   }
+
+  /* 히어로 · Contact · 푸터의 '실시간 자동 견적 내기 / 자동 견적' = #quote 이동 */
+  [].forEach.call(document.querySelectorAll('a[href="#quote"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      goQuoteSection();
+    });
+  });
 
   if (hdrMenuBtn) {
     hdrMenuBtn.addEventListener('click', function (e) {
