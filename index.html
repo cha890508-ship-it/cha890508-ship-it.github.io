@@ -467,6 +467,22 @@
     .photo-body h3 { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 3px; }
     .photo-body p { font-size: 0.82rem; color: var(--muted); }
 
+    /* 여러 장을 넘겨 보는 카드 — 오른쪽 아래 ‘📷 3장 보기’ 표시 */
+    .photo-count {
+      position: absolute; right: 9px; bottom: 9px;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94); color: var(--navy);
+      font-size: 0.7rem; font-weight: 800; letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(11, 37, 89, 0.22); z-index: 2;
+    }
+    .photo-card--multi { position: relative; }
+    .photo-card--multi .photo-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7, 26, 64, 0.28) 0%, rgba(7, 26, 64, 0) 34%);
+      pointer-events: none;
+    }
+
     /* ── Process ────────────────────────────── */
     .steps { display: grid; grid-template-columns: 1fr; gap: 12px; counter-reset: step; }
     @media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
@@ -558,14 +574,38 @@
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .lightbox.open { display: flex; }
-    .lightbox-inner { max-width: 820px; width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-    .lightbox img { max-width: 100%; max-height: 74vh; border-radius: 14px; object-fit: contain; background: #000; }
-    .lightbox-caption { color: #E8EEF9; font-size: 0.92rem; text-align: center; }
+    .lightbox-inner { max-width: 820px; width: 100%; display: flex; flex-direction: column; gap: 12px; align-items: center; position: relative; }
+    .lightbox img { max-width: 100%; max-height: 70vh; border-radius: 14px; object-fit: contain; background: #000; }
+    .lightbox-caption { color: #E8EEF9; font-size: 0.92rem; text-align: center; line-height: 1.5; }
     .lightbox-close {
       padding: 9px 20px; border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.14);
       color: #fff; font-weight: 700; font-size: 0.88rem;
     }
+    /* 라이트박스 — 여러 장 넘기기 */
+    .lb-stage { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.38);
+      color: #fff; font-size: 1.35rem; line-height: 1; padding: 0 0 3px;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+      transition: background .15s ease, transform .15s ease;
+    }
+    .lb-nav:hover { background: rgba(255,255,255,0.32); }
+    .lb-nav[hidden] { display: none; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    .lb-bar { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+    .lb-count { color: #C6D5ED; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; }
+    .lb-dots { display: flex; gap: 6px; }
+    .lb-dots[hidden] { display: none; }
+    .lb-dot {
+      width: 8px; height: 8px; border-radius: 999px; padding: 0; border: 0;
+      background: rgba(255,255,255,0.36); transition: width .18s ease, background .18s ease;
+    }
+    .lb-dot.on { width: 20px; background: #fff; }
+    @media (min-width: 720px) { .lb-prev { left: -54px; } .lb-next { right: -54px; } }
 
     /* ══════════════════════════════════════════
        본 홈페이지 확장 스타일 — 30초 견적 · 히어로 사진 슬라이드 · 상단 메뉴
@@ -1414,7 +1454,7 @@
         </a>
         <a class="hmenu-item" href="#gallery" data-sec="#gallery">
           <span class="hmenu-emo" aria-hidden="true">📷</span>
-          <span class="hmenu-txt"><b>시공완료 사진 보러가기</b><small>실제 시공 현장 28컷</small></span>
+          <span class="hmenu-txt"><b>시공완료 사진 보러가기</b><small>실제 시공 현장 30컷</small></span>
           <span class="hmenu-arr" aria-hidden="true">→</span>
         </a>
         <a class="hmenu-item" href="#faq" data-sec="#faq">
@@ -1752,8 +1792,8 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="시공 사례 분류">
-        <button class="filter-btn active" data-filter="all" type="button">전체 (28)</button>
-        <button class="filter-btn" data-filter="tv" type="button">벽걸이 TV · 무타공 (9)</button>
+        <button class="filter-btn active" data-filter="all" type="button">전체 (30)</button>
+        <button class="filter-btn" data-filter="tv" type="button">벽걸이 TV · 무타공 (11)</button>
         <button class="filter-btn" data-filter="washer" type="button">세탁기 · 건조기 (3)</button>
         <button class="filter-btn" data-filter="fridge" type="button">냉장고 · 김치냉장고 (11)</button>
         <button class="filter-btn" data-filter="sky" type="button">스카이차 · 양중 (3)</button>
@@ -1761,6 +1801,39 @@
       </div>
 
       <div class="grid-3" id="gallery">
+        <!-- 2026-12-11 파주 무타공 + 인터넷선 매립 현장 2건 · 각 3장 묶음(라이트박스에서 넘겨 보기) -->
+        <button class="photo-card photo-card--multi" type="button" data-cat="tv"
+                data-title="마블 타일 무타공 · 인터넷선 매립"
+                data-images="photos/tv-mutagong-marble-1.jpg|photos/tv-mutagong-marble-2.jpg|photos/tv-mutagong-marble-3.jpg"
+                data-steps="1단계 · 배선 인입|2단계 · 무타공 브라켓·공유기·셋톱 숨김|3단계 · TV 설치 완료"
+                data-alts="마블 타일 벽면에 인터넷선을 매립하기 전 배선 인입 작업|마블 타일 벽면 무타공 브라켓과 공유기·셋톱박스 숨김 세팅|마블 타일 벽면 무타공 벽걸이 TV 설치 완료">
+          <div class="photo-wrap">
+            <img src="photos/tv-mutagong-marble-3.jpg" alt="마블 타일 벽면 무타공 벽걸이 TV 설치 완료" loading="lazy" width="1000" height="1126" />
+            <span class="photo-badge">무타공 · 3단계</span>
+            <span class="photo-count">📷 3장 보기</span>
+          </div>
+          <div class="photo-body">
+            <h3>마블 타일 무타공 · 인터넷선 매립</h3>
+            <p>배선 인입 → 브라켓·공유기 숨김 → TV 완료</p>
+          </div>
+        </button>
+
+        <button class="photo-card photo-card--multi" type="button" data-cat="tv"
+                data-title="그레이 타일 무타공 · 인터넷선 매립"
+                data-images="photos/tv-mutagong-gray-1.jpg|photos/tv-mutagong-gray-2.jpg|photos/tv-mutagong-gray-3.jpg"
+                data-steps="1단계 · 배선 인입|2단계 · LG 무타공 브라켓·공유기·멀티탭 세팅|3단계 · TV 설치 완료"
+                data-alts="그레이 스톤 타일 벽면에 인터넷선을 매립하기 전 배선 인입 작업|그레이 스톤 타일 벽면 LG 무타공 브라켓과 공유기·멀티탭 세팅|그레이 스톤 타일 벽면 무타공 벽걸이 TV 설치 완료">
+          <div class="photo-wrap">
+            <img src="photos/tv-mutagong-gray-3.jpg" alt="그레이 스톤 타일 벽면 무타공 벽걸이 TV 설치 완료" loading="lazy" width="1000" height="1333" />
+            <span class="photo-badge">무타공 · 3단계</span>
+            <span class="photo-count">📷 3장 보기</span>
+          </div>
+          <div class="photo-body">
+            <h3>그레이 타일 무타공 · 인터넷선 매립</h3>
+            <p>LG 브라켓·공유기·멀티탭 세팅까지 3장으로</p>
+          </div>
+        </button>
+
         <!-- 2025-12-05 현장 4장 -->
         <button class="photo-card" type="button" data-cat="tv">
           <div class="photo-wrap">
@@ -2238,10 +2311,18 @@
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="시공 사진 크게 보기">
-  <div class="lightbox-inner">
-    <img id="lightbox-img" src="" alt="" />
-    <div class="lightbox-caption" id="lightbox-caption"></div>
-    <button class="lightbox-close" id="lightbox-close" type="button">닫기</button>
+  <div class="lightbox-inner" id="lbInner">
+    <div class="lb-stage" id="lbStage">
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 사진" hidden>‹</button>
+      <img id="lightbox-img" src="" alt="" />
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진" hidden>›</button>
+    </div>
+    <div class="lb-bar">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lb-count" id="lbCount" hidden>1 / 1</div>
+      <div class="lb-dots" id="lbDots" hidden></div>
+    </div>
+    <button class="lightbox-close" id="lightbox-close" type="button">닫기 ✕</button>
   </div>
 </div>
 
@@ -2263,36 +2344,140 @@
       });
     });
 
-    // Lightbox
+    // Lightbox — 한 장짜리 카드는 기존 그대로, 여러 장 묶음 카드는 넘겨 보기
     var lightbox = document.getElementById('lightbox');
+    var lbInner = document.getElementById('lbInner');
+    var lbStage = document.getElementById('lbStage');
     var lbImg = document.getElementById('lightbox-img');
     var lbCap = document.getElementById('lightbox-caption');
     var lbClose = document.getElementById('lightbox-close');
+    var lbPrev = document.getElementById('lbPrev');
+    var lbNext = document.getElementById('lbNext');
+    var lbCount = document.getElementById('lbCount');
+    var lbDots = document.getElementById('lbDots');
+    var lbSlides = [];
+    var lbIndex = 0;
 
-    cards.forEach(function (card) {
-      card.addEventListener('click', function () {
+    function splitAttr(v) {
+      return (v || '').split('|').map(function (s) { return s.trim(); });
+    }
+
+    /* 카드 하나에서 보여 줄 사진 목록을 만듭니다. */
+    function slidesOfCard(card) {
+      var multi = card.getAttribute('data-images');
+      if (!multi) {
         var img = card.querySelector('img');
         var title = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
         var desc = card.querySelector('p') ? card.querySelector('p').textContent : '';
-        lbImg.src = img.getAttribute('src');
-        lbImg.alt = img.getAttribute('alt') || '';
-        lbCap.textContent = desc ? title + ' — ' + desc : title;
-        lightbox.classList.add('open');
-        lbClose.focus();
+        return [{
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? (img.getAttribute('alt') || '') : '',
+          cap: desc ? title + ' — ' + desc : title,
+          label: title
+        }];
+      }
+      var title2 = card.getAttribute('data-title') ||
+        (card.querySelector('h3') ? card.querySelector('h3').textContent : '');
+      var srcs = splitAttr(multi).filter(Boolean);
+      var steps = splitAttr(card.getAttribute('data-steps'));
+      var alts = splitAttr(card.getAttribute('data-alts'));
+      return srcs.map(function (src, i) {
+        var step = steps[i] || ('사진 ' + (i + 1));
+        return {
+          src: src,
+          alt: alts[i] || (title2 + ' ' + step),
+          cap: title2 + ' — ' + step,
+          label: (i + 1) + '단계'
+        };
       });
+    }
+
+    function renderLb(i) {
+      if (!lbSlides.length) return;
+      lbIndex = (i + lbSlides.length) % lbSlides.length;
+      var s = lbSlides[lbIndex];
+      lbImg.setAttribute('src', s.src);
+      lbImg.setAttribute('alt', s.alt || '');
+      lbCap.textContent = s.cap || '';
+      var many = lbSlides.length > 1;
+      lbPrev.hidden = !many;
+      lbNext.hidden = !many;
+      lbCount.hidden = !many;
+      lbDots.hidden = !many;
+      if (many) {
+        lbCount.textContent = (lbIndex + 1) + ' / ' + lbSlides.length;
+        var dots = lbDots.querySelectorAll('.lb-dot');
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].classList.toggle('on', d === lbIndex);
+          dots[d].setAttribute('aria-current', d === lbIndex ? 'true' : 'false');
+        }
+      }
+    }
+
+    function buildDots(n) {
+      lbDots.innerHTML = '';
+      for (var i = 0; i < n; i++) {
+        (function (idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'lb-dot' + (idx === 0 ? ' on' : '');
+          b.setAttribute('aria-label', (idx + 1) + '번째 사진 보기');
+          b.addEventListener('click', function () { renderLb(idx); });
+          lbDots.appendChild(b);
+        })(i);
+      }
+    }
+
+    function openLb(card) {
+      lbSlides = slidesOfCard(card);
+      buildDots(lbSlides.length);
+      renderLb(0);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () { openLb(card); });
     });
+
+    lbPrev.addEventListener('click', function (e) { e.stopPropagation(); renderLb(lbIndex - 1); });
+    lbNext.addEventListener('click', function (e) { e.stopPropagation(); renderLb(lbIndex + 1); });
 
     function closeLb() {
       lightbox.classList.remove('open');
       lbImg.setAttribute('src', '');
+      lbSlides = [];
+      document.body.style.overflow = '';
     }
     lbClose.addEventListener('click', closeLb);
     lightbox.addEventListener('click', function (e) {
       if (e.target === lightbox) closeLb();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLb();
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeLb(); return; }
+      if (lbSlides.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderLb(lbIndex - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); renderLb(lbIndex + 1); }
     });
+
+    /* 모바일 스와이프 — 좌우로 밀면 이전/다음 */
+    var lbTouchX = null, lbTouchY = null;
+    lbStage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      lbTouchX = e.touches[0].clientX;
+      lbTouchY = e.touches[0].clientY;
+    }, { passive: true });
+    lbStage.addEventListener('touchend', function (e) {
+      if (lbTouchX === null || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - lbTouchX;
+      var dy = e.changedTouches[0].clientY - lbTouchY;
+      lbTouchX = null; lbTouchY = null;
+      if (lbSlides.length < 2) return;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      renderLb(dx < 0 ? lbIndex + 1 : lbIndex - 1);
+    }, { passive: true });
 
     // FAQ: keep one open at a time on mobile-ish layouts
     var faqs = document.querySelectorAll('details.faq');
@@ -3283,7 +3468,7 @@
   /* ══════════════════════════════════════════
      실시간 시공·예약 현황
      · 위 고정  : 팀 시공 일정(DB) 예약확정 건 — 항상 먼저 표시합니다.
-     · 아래 롤링 : 실제 시공 사례(갤러리 28컷) + DB 시공완료 건 — 3.8초마다 한 칸씩.
+     · 아래 롤링 : 실제 시공 사례(갤러리 30컷) + DB 시공완료 건 — 3.8초마다 한 칸씩.
      · 고객 성함·연락처·동·호수는 조회하지 않고 지역(단지명)·품목·일정만 표시합니다.
      ══════════════════════════════════════════ */
   var SUPABASE_URL = 'https://tejdxsrnlzopbrodhsbb.supabase.co';
@@ -3293,12 +3478,14 @@
   var FEED_ROLL_MS = 3800;    /* 한 칸 넘어가는 간격 (3.8초) */
   var FEED_MOVE_MS = 700;     /* 넘어가는 데 걸리는 시간 */
   /* 누적 시공 — 10년 넘게 해 온 실제 시공 건수(7,000건 이상)를 조금 낮게 잡은 라운드 숫자.
-     갤러리 28컷과 DB 시공완료 건은 이 누적 수치 안에 이미 포함되므로 더하지 않고,
+     갤러리 30컷과 DB 시공완료 건은 이 누적 수치 안에 이미 포함되므로 더하지 않고,
      '7,200+'의 '+'로 '그 이상'만 표시합니다. */
   var FEED_DONE_TOTAL = '7,200+';
 
-  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 28건 — 지역·품목·한 줄 설명만. */
+  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 30건 — 지역·품목·한 줄 설명만. */
   var FEED_CASES = [
+    { a: '', i: '마블 타일 무타공 TV·인터넷선 매립', n: '배선 인입부터 브라켓·셋톱 숨김, 3장으로 보기' },
+    { a: '', i: '그레이 타일 무타공 TV·인터넷선 매립', n: 'LG 브라켓·공유기·멀티탭까지 3단계 시공' },
     { a: '', i: '타일벽 벽걸이 TV 배선 매립', n: '브라켓·셋톱·공유기·멀티탭 정리' },
     { a: '', i: '타일벽 대형 벽걸이 TV', n: '수평 맞춤·하단 몰딩 마감' },
     { a: '', i: '키친핏 냉장고·김치냉장고', n: '가구장 맞춤 수평·간격 세팅' },
