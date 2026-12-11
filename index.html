@@ -570,7 +570,7 @@
     /* ── Lightbox ───────────────────────────── */
     .lightbox {
       position: fixed; inset: 0; z-index: 60;
-      background: rgba(6, 12, 26, 0.93);
+      background: rgba(6, 12, 26, 0.95);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .lightbox.open { display: flex; }
@@ -596,7 +596,11 @@
     .lb-nav[hidden] { display: none; }
     .lb-prev { left: 8px; }
     .lb-next { right: 8px; }
-    .lb-bar { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+    .lb-bar {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      width: fit-content; max-width: 100%; padding: 8px 16px 9px; border-radius: 14px;
+      background: rgba(7, 26, 64, 0.62); border: 1px solid rgba(255,255,255,0.10);
+    }
     .lb-count { color: #C6D5ED; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; }
     .lb-dots { display: flex; gap: 6px; }
     .lb-dots[hidden] { display: none; }
