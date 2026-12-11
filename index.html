@@ -477,6 +477,18 @@
       box-shadow: 0 2px 8px rgba(11, 37, 89, 0.22); z-index: 2;
     }
     .photo-card--multi { position: relative; }
+    /* 파주 운정 현장 — 콘센트 높이 강점을 사진 위에 표시 */
+    .photo-tag {
+      position: absolute; left: 9px; bottom: 9px; z-index: 2;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(199, 161, 90, 0.96); color: #2B1F05;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(11, 37, 89, 0.22);
+    }
+    @media (max-width: 420px) {
+      .photo-tag { left: 7px; bottom: 7px; font-size: 0.63rem; padding: 3px 7px; }
+      .photo-count { right: 7px; bottom: 7px; font-size: 0.63rem; padding: 3px 7px; }
+    }
     .photo-card--multi .photo-wrap::after {
       content: ''; position: absolute; inset: 0;
       background: linear-gradient(to top, rgba(7, 26, 64, 0.28) 0%, rgba(7, 26, 64, 0) 34%);
@@ -1807,18 +1819,19 @@
       <div class="grid-3" id="gallery">
         <!-- 2026-12-11 파주 무타공 + 인터넷선 매립 현장 2건 · 각 3장 묶음(라이트박스에서 넘겨 보기) -->
         <button class="photo-card photo-card--multi" type="button" data-cat="tv"
-                data-title="마블 타일 무타공 · 인터넷선 매립"
+                data-title="파주 운정푸르지오파크라인 마블 타일 무타공 · 인터넷선 매립"
                 data-images="photos/tv-mutagong-marble-1.jpg|photos/tv-mutagong-marble-2.jpg|photos/tv-mutagong-marble-3.jpg"
-                data-steps="1단계 · 배선 인입|2단계 · 무타공 브라켓·공유기·셋톱 숨김|3단계 · TV 설치 완료"
-                data-alts="마블 타일 벽면에 인터넷선을 매립하기 전 배선 인입 작업|마블 타일 벽면 무타공 브라켓과 공유기·셋톱박스 숨김 세팅|마블 타일 벽면 무타공 벽걸이 TV 설치 완료">
+                data-steps="1단계 · 배선 인입|2단계 · 무타공 브라켓·공유기·셋톱 숨김|3단계 · 130cm 높은 콘센트도 추가비 없이 설치 완료"
+                data-alts="파주 운정푸르지오파크라인 마블 타일 벽면에 인터넷선을 매립하기 전 배선 인입 작업|파주 운정푸르지오파크라인 마블 타일 무타공 브라켓과 공유기·셋톱박스 숨김 세팅|파주 운정푸르지오파크라인 마블 타일 무타공 벽걸이 TV 설치 완료, 콘센트 130cm 높이까지 추가비 없이 선매립">
           <div class="photo-wrap">
-            <img src="photos/tv-mutagong-marble-3.jpg" alt="마블 타일 벽면 무타공 벽걸이 TV 설치 완료" loading="lazy" width="1000" height="1126" />
+            <img src="photos/tv-mutagong-marble-3.jpg" alt="파주 운정푸르지오파크라인 오피스텔 마블 타일 무타공 벽걸이 TV 설치 완료" loading="lazy" width="1000" height="1126" />
             <span class="photo-badge">무타공 · 3단계</span>
+            <span class="photo-tag">콘센트 130cm · 추가비 0원</span>
             <span class="photo-count">📷 3장 보기</span>
           </div>
           <div class="photo-body">
-            <h3>마블 타일 무타공 · 인터넷선 매립</h3>
-            <p>배선 인입 → 브라켓·공유기 숨김 → TV 완료</p>
+            <h3>파주 운정푸르지오파크라인 무타공</h3>
+            <p>마블 타일·인터넷선 매립, 130cm 높은 콘센트도 추가비 없이</p>
           </div>
         </button>
 
@@ -3488,7 +3501,7 @@
 
   /* 시공 사례 갤러리(#gallery)에 실제로 올라간 30건 — 지역·품목·한 줄 설명만. */
   var FEED_CASES = [
-    { a: '', i: '마블 타일 무타공 TV·인터넷선 매립', n: '배선 인입부터 브라켓·셋톱 숨김, 3장으로 보기' },
+    { a: '파주 운정', i: '푸르지오파크라인 마블 무타공·선매립', n: '콘센트 130cm 높아도 추가비 없이 완료' },
     { a: '', i: '그레이 타일 무타공 TV·인터넷선 매립', n: 'LG 브라켓·공유기·멀티탭까지 3단계 시공' },
     { a: '', i: '타일벽 벽걸이 TV 배선 매립', n: '브라켓·셋톱·공유기·멀티탭 정리' },
     { a: '', i: '타일벽 대형 벽걸이 TV', n: '수평 맞춤·하단 몰딩 마감' },
