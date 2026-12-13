@@ -1514,7 +1514,7 @@
         </a>
         <a class="hmenu-item" href="#gallery" data-sec="#gallery">
           <span class="hmenu-emo" aria-hidden="true">📷</span>
-          <span class="hmenu-txt"><b>시공완료 사진 보러가기</b><small>실제 시공 현장 30컷</small></span>
+          <span class="hmenu-txt"><b>시공완료 사진 보러가기</b><small>실제 시공 현장 31컷</small></span>
           <span class="hmenu-arr" aria-hidden="true">→</span>
         </a>
         <a class="hmenu-item" href="#faq" data-sec="#faq">
@@ -1852,15 +1852,33 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="시공 사례 분류">
-        <button class="filter-btn active" data-filter="all" type="button">전체 (30)</button>
+        <button class="filter-btn active" data-filter="all" type="button">전체 (31)</button>
         <button class="filter-btn" data-filter="tv" type="button">벽걸이 TV · 무타공 (11)</button>
-        <button class="filter-btn" data-filter="washer" type="button">세탁기 · 건조기 (3)</button>
+        <button class="filter-btn" data-filter="washer" type="button">세탁기 · 건조기 (4)</button>
         <button class="filter-btn" data-filter="fridge" type="button">냉장고 · 김치냉장고 (11)</button>
         <button class="filter-btn" data-filter="sky" type="button">스카이차 · 양중 (3)</button>
         <button class="filter-btn" data-filter="prep" type="button">현장 보양 (2)</button>
       </div>
 
       <div class="grid-3" id="gallery">
+        <!-- 2026-12-13 도봉 서원아파트 비스포크 AI 세탁기 초밀착 설치 5장 묶음 -->
+        <button class="photo-card photo-card--multi" type="button" data-cat="washer"
+                data-title="도봉 서원아파트 비스포크 AI 세탁기 초밀착 설치"
+                data-images="photos/washer-dobong-seowon-1.jpg|photos/washer-dobong-seowon-2.jpg|photos/washer-dobong-seowon-3.jpg|photos/washer-dobong-seowon-4.jpg|photos/washer-dobong-seowon-5.jpg"
+                data-steps="1단계 · 좁은 다용도실 설치 전|2단계 · 비스포크 AI 세탁기 초밀착 설치 완료|3단계 · 냉·온수 급수 호스 체결|4단계 · 바닥 배수구 호스 깔끔 마감|5단계 · 미니 수평계 0점 정밀 측정"
+                data-alts="도봉 서원아파트 다용도실 세탁기 설치 전 좁은 공간|도봉 서원아파트 좁은 다용도실에 딱 맞춘 비스포크 AI 드럼세탁기 설치 완료|세탁기 냉·온수 수도꼭지 급수 호스 연결 상세|바닥 배수구 유가에 맞춘 세탁기 배수 호스 깔끔 마감|세탁기 상단 미니 수평계로 수평 0점 정밀 측정">
+          <div class="photo-wrap">
+            <img src="photos/washer-dobong-seowon-2.jpg" alt="도봉 서원아파트 비스포크 AI 세탁기 초밀착 설치 완료" loading="lazy" width="1200" height="1600" />
+            <span class="photo-badge">세탁기 · 5단계</span>
+            <span class="photo-tag">도봉 서원아파트 · 비스포크 AI</span>
+            <span class="photo-count">📷 5장 보기</span>
+          </div>
+          <div class="photo-body">
+            <h3>도봉 서원아파트 비스포크 AI 세탁기</h3>
+            <p>좁은 다용도실 폭 맞춤 초밀착 설치, 급수·배수·수평 꼼꼼 마감</p>
+          </div>
+        </button>
+
         <!-- 2026-12-11 파주 무타공 + 인터넷선 매립 현장 2건 · 각 3장 묶음(라이트박스에서 넘겨 보기) -->
         <button class="photo-card photo-card--multi" type="button" data-cat="tv"
                 data-title="파주 운정푸르지오파크라인 마블 타일 무타공 · 인터넷선 매립"
@@ -3553,8 +3571,9 @@
      '7,200+'의 '+'로 '그 이상'만 표시합니다. */
   var FEED_DONE_TOTAL = '7,200+';
 
-  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 30건 — 지역·품목·한 줄 설명만. */
+  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 31건 — 지역·품목·한 줄 설명만. */
   var FEED_CASES = [
+    { a: '도봉', i: '서원아파트 비스포크 AI 세탁기 초밀착 설치', n: '좁은 다용도실 맞춤 급수·배수·수평 꼼꼼 마감' },
     { a: '파주 운정', i: '푸르지오파크라인 마블 무타공·선매립', n: '콘센트 130cm 높아도 추가비 없이 완료' },
     { a: '파주 운정', i: '신도시센트럴푸르지오 그레이 타일 무타공·선매립', n: 'LG 브라켓·공유기·멀티탭까지 3단계 시공' },
     { a: '', i: '타일벽 벽걸이 TV 배선 매립', n: '브라켓·셋톱·공유기·멀티탭 정리' },
