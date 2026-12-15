@@ -2689,6 +2689,15 @@
             { v: '세탁기 · 드럼 (단독 1대)', sub: '방문 설치 7만 원' },
             { v: '세탁기+건조기 직렬', sub: '2대 직렬 설치' }
           ]
+        },
+        {
+          key: 'ladder', title: '양중 (사다리차·스카이차)',
+          note: '엘리베이터·계단 반입이 어려우면 창밖 양중이 필요합니다. 사다리차 70,000원 · 스카이차 130,000원이 예상 견적에 더해지며, 층수·현장 여건에 따라 달라질 수 있습니다.',
+          opts: [
+            { v: '양중 불필요 (엘리베이터·계단 반입)', label: '양중 불필요', sub: '엘리베이터·계단 반입 · 추가 없음' },
+            { v: '사다리차 (창밖 양중)', label: '사다리차', sub: '창밖 양중 · +70,000원' },
+            { v: '스카이차 (고소 양중)', label: '스카이차', sub: '고소 양중 · +130,000원' }
+          ]
         }
       ]
     },
@@ -2704,7 +2713,16 @@
             { v: '김치냉장고 300L 이상', sub: '방문 설치 7만 원' }
           ]
         },
-        { key: 'type', title: '설치 유형', opts: [{ v: '신규 설치', sub: '방문 설치' }, { v: '이전 설치', sub: '10km 이내 기준' }] }
+        { key: 'type', title: '설치 유형', opts: [{ v: '신규 설치', sub: '방문 설치' }, { v: '이전 설치', sub: '10km 이내 기준' }] },
+        {
+          key: 'ladder', title: '양중 (사다리차·스카이차)',
+          note: '엘리베이터·계단 반입이 어려우면 창밖 양중이 필요합니다. 사다리차 70,000원 · 스카이차 130,000원이 예상 견적에 더해지며, 층수·현장 여건에 따라 달라질 수 있습니다.',
+          opts: [
+            { v: '양중 불필요 (엘리베이터·계단 반입)', label: '양중 불필요', sub: '엘리베이터·계단 반입 · 추가 없음' },
+            { v: '사다리차 (창밖 양중)', label: '사다리차', sub: '창밖 양중 · +70,000원' },
+            { v: '스카이차 (고소 양중)', label: '스카이차', sub: '고소 양중 · +130,000원' }
+          ]
+        }
       ]
     }
   };
@@ -2812,6 +2830,25 @@
     if (wireNeedsCheck(v)) return ' — 현장 확인 후 추가';
     return '';
   }
+  /* 양중(사다리차·스카이차) — 세탁기·건조기 / 냉장고·김치냉장고
+     선택하면 사다리차 70,000원 · 스카이차 130,000원을 예상 견적에 그대로 합산합니다.
+     (층수·현장 여건에 따라 달라질 수 있다는 안내는 그룹 설명과 예상 견적 아래에 함께 표기) */
+  var S1_LIFT_NONE = '양중 불필요 (엘리베이터·계단 반입)';
+  var S1_LIFT_LADDER = '사다리차 (창밖 양중)';
+  var S1_LIFT_SKY = '스카이차 (고소 양중)';
+  var S1_LIFT_PRICE = {};
+  S1_LIFT_PRICE[S1_LIFT_LADDER] = 70000;
+  S1_LIFT_PRICE[S1_LIFT_SKY] = 130000;
+  function liftAmount(v) { return S1_LIFT_PRICE[v] || 0; }
+  function ladderPicked() {
+    return (s1.item === 'wash' || s1.item === 'fridge') && !!s1.picks.ladder;
+  }
+  function ladderText(v) {
+    if (v === S1_LIFT_LADDER) return '사다리차 · 70,000원';
+    if (v === S1_LIFT_SKY) return '스카이차 · 130,000원';
+    if (v === S1_LIFT_NONE) return '불필요 (엘리베이터·계단 반입)';
+    return '';
+  }
   var NOTAP_PRICE = {
     '중앙단자 기본형': { '65인치 이하': 210000, '70인치 이상': 240000, '80인치 이상': 270000 },
     '하단 무타공': { '65인치 이하': 280000, '70인치 이상': 310000, '80인치 이상': 340000 }
@@ -2845,7 +2882,7 @@
     return { pending: true, amount: amount, short: short, basis: basis };
   }
 
-  function s1Estimate() {
+  function s1EstimateBase() {
     var p = s1.picks;
     if (!s1.item) return null;
 
@@ -2924,6 +2961,28 @@
     return null;
   }
 
+  /* 양중을 고르면 사다리차 70,000원 / 스카이차 130,000원을 예상 견적에 합산합니다.
+     기본 견적이 '현장 확인 후 안내'인 품목은 합산 전 금액을 따로 표기합니다. */
+  function s1Estimate() {
+    var est = s1EstimateBase();
+    if (!est || !ladderPicked()) return est;
+    var amt = liftAmount(s1.picks.ladder);
+    if (!amt) return est;
+    est.lift = { name: s1.picks.ladder, amount: amt };
+    if (!est.pending) {
+      est.min += amt;
+      est.max += amt;
+      est.amount = (est.min === est.max)
+        ? won(est.min) + '원'
+        : '약 ' + won(est.min) + '원 ~ ' + won(est.max) + '원';
+      est.short = (est.min === est.max)
+        ? manText(est.min) + ' 원'
+        : manText(est.min) + '~' + manText(est.max) + ' 원';
+      est.basis += ' · ' + ladderText(s1.picks.ladder) + ' 합산';
+    }
+    return est;
+  }
+
   function renderS1Estimate() {
     if (!elEst) return;
     var est = s1Estimate();
@@ -2959,12 +3018,18 @@
     }
   }
 
-  /* 몰딩 처리만 단가표에 고정 금액이 없어 '별도 · 현장 확인'으로 표기 (선 매립은 5만 원 합산) */
+  /* 몰딩·사다리차처럼 단가표에 고정 금액이 없는 항목은 '별도 · 현장 확인'으로 표기 */
   function renderEstExtra(el, est) {
     if (!el) return;
-    if (est && est.wire) {
+    var out = [];
+    if (est && est.wire) out.push('＋ ' + esc(est.wire) + ' 별도 · 현장 확인 후 추가');
+    if (est && est.lift) {
+      out.push('＋ ' + esc(est.lift.name) + ' ' + won(est.lift.amount) + '원 '
+        + (est.pending ? '· 현장 확인 금액에 합산' : '포함 · 층수·현장 여건에 따라 변동'));
+    }
+    if (out.length) {
       el.hidden = false;
-      el.innerHTML = '＋ ' + esc(est.wire) + ' 별도 · 현장 확인 후 추가';
+      el.innerHTML = out.join('<br>');
     } else {
       el.hidden = true;
       el.textContent = '';
@@ -2976,7 +3041,7 @@
     if (!it) return [];
     var out = [];
     it.groups.forEach(function (g) {
-      if (g.key === 'bracket' || g.key === 'wire') return; /* 4단계·문자에서는 따로 한 줄씩 */
+      if (g.key === 'bracket' || g.key === 'wire' || g.key === 'ladder') return; /* 4단계·문자에서는 따로 한 줄씩 */
       var val = s1.picks[g.key];
       if (!val) return;
       var opt = g.opts.filter(function (o) { return o.v === val; })[0];
@@ -3003,8 +3068,13 @@
     if (s1.item === 'tv' && s1.picks.wire) {
       lines.push('선 숨김: ' + s1.picks.wire + wireNote(s1.picks.wire));
     }
+    if (ladderPicked()) {
+      lines.push('양중: ' + ladderText(s1.picks.ladder)
+        + (liftAmount(s1.picks.ladder) ? ' (층수·현장 여건에 따라 변동 가능)' : ''));
+    }
     if (est) {
-      lines.push('[예상 견적: ' + (est.pending ? '현장 확인 후 안내'
+      lines.push('[예상 견적: ' + (est.pending
+        ? '현장 확인 후 안내' + (est.lift ? ' + ' + est.lift.name + ' ' + won(est.lift.amount) + '원' : '')
         : est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '')) + ']');
     }
     lines.push('지역: ' + (s1.area || '-'));
@@ -3036,7 +3106,7 @@
       var opts = g.opts.map(function (o) {
         var on = s1.picks[g.key] === o.v;
         return '<button class="pick' + (on ? ' is-on' : '') + '" type="button"'
-          + ' data-group="' + g.key + '" data-value="' + esc(o.v) + '">' + esc(o.v)
+          + ' data-group="' + g.key + '" data-value="' + esc(o.v) + '">' + esc(o.label || o.v)
           + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
       }).join('');
       return '<div class="s1-group"><div class="s1-group-title"><i></i>' + esc(g.title) + '</div>'
@@ -3180,6 +3250,9 @@
         rows.push({ k: '선 숨김', v: s1.picks.wire + wireNote(s1.picks.wire) });
       }
     }
+    if (ladderPicked()) {
+      rows.push({ k: '양중', v: ladderText(s1.picks.ladder) });
+    }
     rows.push({ k: '지역', v: s1.area || '-' });
     if (s1NameVal()) rows.push({ k: '성함', v: s1NameVal() });
     rows.push({ k: '연락처', v: s1PhoneVal() || '미입력' });
@@ -3222,7 +3295,9 @@
 
   function estText() {
     var est = s1Estimate();
-    if (!est || est.pending) return '현장 확인 후 안내';
+    if (!est || est.pending) {
+      return '현장 확인 후 안내' + (est && est.lift ? ' + ' + est.lift.name + ' ' + won(est.lift.amount) + '원' : '');
+    }
     return est.amount + (est.wire ? ' + ' + est.wire + ' 별도' : '');
   }
 
@@ -3443,6 +3518,8 @@
       if (s1.item !== key) { s1.item = key; s1.picks = {}; }
       /* 선 숨김은 '안 함'이 기본값 — 브라켓은 손님이 직접 골라야 합산됩니다 */
       if (key === 'tv' && !s1.picks.wire) s1.picks.wire = '선 숨김 안 함 (기본)';
+      /* 양중은 '불필요'가 기본값 — 필요한 현장만 직접 바꿔 고르게 합니다 */
+      if ((key === 'wash' || key === 'fridge') && !s1.picks.ladder) s1.picks.ladder = S1_LIFT_NONE;
       renderS1Items();
       renderS1Groups();
       s1SyncNav();

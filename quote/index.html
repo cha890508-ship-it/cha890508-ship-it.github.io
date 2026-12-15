@@ -169,6 +169,8 @@
     border-color: var(--navy);
     color: #fff;
   }
+  .seg-btn small { display: block; font-size: 11px; font-weight: 700; opacity: 0.7; margin-top: 1px; letter-spacing: 0; }
+  .seg-btn.active small { opacity: 0.8; }
 
   .opt-list { display: flex; flex-direction: column; gap: 8px; }
   .opt-btn {
@@ -407,7 +409,7 @@
 
     <div id="tab-app" class="card" style="display:none;">
       <h2 class="sec-title">냉장고 · 세탁기/건조기</h2>
-      <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요.<br>이전 설치 거리비는 목록 맨 아래에서 10km 단위로 조절할 수 있어요.</p>
+      <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요.<br>이전 설치 거리비와 양중(사다리차·스카이차)은 목록 맨 아래에서 고를 수 있어요.</p>
       <div class="opt-list" id="appList"></div>
       <div class="add-action-bar">
         <button type="button" class="btn-add" id="addMainBtnApp" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
@@ -423,6 +425,19 @@
           <span id="distVal" style="font-weight:800;min-width:44px;text-align:center;">0km</span>
           <button type="button" class="step-btn" onclick="chgDist(1)">+</button>
         </div>
+      </div>
+
+      <div class="ladder-box" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="font-size:14px;font-weight:700;">양중 (사다리차·스카이차)</div>
+        <div style="font-size:12px;color:var(--muted);margin:2px 0 10px;">
+          엘리베이터·계단 반입이 어려우면 창밖 양중이 필요합니다.<br>선택한 양중비가 담긴 품목과 예상 합계에 바로 더해집니다.
+        </div>
+        <div class="seg-row" id="liftSeg" style="margin-bottom:6px;">
+          <button type="button" class="seg-btn active" data-lift="none">불필요</button>
+          <button type="button" class="seg-btn" data-lift="ladder">사다리차<small>70,000원</small></button>
+          <button type="button" class="seg-btn" data-lift="sky">스카이차<small>130,000원</small></button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);">층수·현장 여건에 따라 양중비가 달라질 수 있어요.</div>
       </div>
     </div>
 
@@ -447,7 +462,7 @@
         <button type="button" class="btn-add" id="addAddonBtn" onclick="commitAddonPick()" disabled>추가 항목을 먼저 선택해 주세요</button>
       </div>
 
-      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">💡 거리비는 1단계 '냉장고·세탁기' 탭 맨 아래에서 조절할 수 있어요.</p>
+      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">💡 거리비와 양중(사다리차·스카이차)은 1단계 '냉장고·세탁기' 탭에서 고를 수 있어요.</p>
     </div>
 
     <div class="card" id="cartCardStep3" style="display:none;">
@@ -547,15 +562,19 @@
     { id: 'sb', name: '사운드바 무타공 설치', sub: 'TV 하단 깔끔 시공', price: 50000 },
     { id: 'ai', name: 'AI 스피커 설치', sub: '서비스 개념 시공', price: 25000 },
     { id: 'fakewall', name: '가벽 추가 (빈벽)', sub: '콘크리트가 아닌 벽일 때', price: 70000 },
-    { id: 'plywood', name: '합판 보강', sub: '벽면 보강 필요 시', price: 60000 },
-    { id: 'ladder', name: '사다리차', sub: '고층 운반 필요 시', price: 70000 },
-    { id: 'sky', name: '스카이차', sub: '고소 작업 필요 시', price: 130000 }
+    { id: 'plywood', name: '합판 보강', sub: '벽면 보강 필요 시', price: 60000 }
   ];
 
   let currentStep = 1;
   let tvType = 'wall';
   let notapKind = 'center';
   let distUnits = 0;
+  let liftMode = 'none';    /* 양중 — none / ladder(70,000원) / sky(130,000원) */
+  const LIFT = {
+    none:   { name: '', price: 0 },
+    ladder: { name: '사다리차 양중 (창밖 운반)', price: 70000 },
+    sky:    { name: '스카이차 양중 (고소 운반)', price: 130000 }
+  };
 
   let pendingMain = null;
   let pendingAddon = null;
@@ -660,7 +679,9 @@
         <span><b>${it.name}</b> · ${formatWon(it.price)}</span>
         <button type="button" class="cart-del" onclick="removeCartItem('main', ${i})">삭제</button>
       </div>
-    `).join('');
+    `).join('') + (cartMain.length && LIFT[liftMode].price
+      ? `<div class="cart-row"><span><b>${LIFT[liftMode].name}</b> · ${formatWon(LIFT[liftMode].price)}</span><span style="font-size:11.5px;color:var(--muted);">1단계에서 변경</span></div>`
+      : '');
 
     const c3 = document.getElementById('cartCardStep3');
     const l3 = document.getElementById('cartListStep3');
@@ -751,6 +772,15 @@
     };
   });
 
+  document.querySelectorAll('#liftSeg .seg-btn').forEach(b => {
+    b.onclick = () => {
+      liftMode = b.dataset.lift;
+      document.querySelectorAll('#liftSeg .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+      renderCarts();
+      updateTotal();
+    };
+  });
+
   document.querySelectorAll('#notapSeg .seg-btn').forEach(b => {
     b.onclick = () => {
       notapKind = b.dataset.kind;
@@ -768,7 +798,9 @@
   }
 
   function getAllItems() {
-    const items = [...cartMain, ...cartAddon];
+    const items = [...cartMain];
+    if (cartMain.length && LIFT[liftMode].price) items.push({ name: LIFT[liftMode].name, price: LIFT[liftMode].price });
+    items.push(...cartAddon);
     if (distUnits > 0) items.push({ name: `거리비 (${distUnits * 10}km)`, price: distUnits * 20000 });
     return items;
   }
@@ -804,7 +836,9 @@
     pendingMain = null;
     pendingAddon = null;
     distUnits = 0;
+    liftMode = 'none';
     document.getElementById('distVal').textContent = '0km';
+    document.querySelectorAll('#liftSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.lift === 'none'));
     updateAddMainBtns();
     updateAddAddonBtn();
     renderTvSizes();
