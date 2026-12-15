@@ -3,7 +3,7 @@
    - 앱을 완전히 닫아 둔 상태에서도 폰 알림이 오게 하는 Web Push 수신부
    - 알림을 누르면 앱 창을 열거나 앞으로 가져옵니다. */
 
-const APP_URL = 'https://cha890508-ship-it.github.io/team/';
+const APP_URL = 'https://mjpro.kr/team/';
 const SUPABASE_URL = 'https://tejdxsrnlzopbrodhsbb.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlamR4c3JubHpvcGJyb2Roc2JiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzI0NzcsImV4cCI6MjExMTkwODQ3N30.DoUtveGDD-q7Ur_w8vs0FqI7UC04h4GHsFmsfRvm6NM';
 const VAPID_PUBLIC_KEY = 'BDZ61Up8Mbhz2XSCX7ZNm_1mV-1Eh5u1fwpgMFtwQhhALX6cx3kDiaPQq4xCccMcCNctBu-j4lb2yVK3U1PjnmU';
