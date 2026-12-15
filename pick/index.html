@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>생활꿀템연구소 · 검증된 가성비 꿀템 모음</title>
+<meta name="description" content="일상·차량·공구까지 직접 써 보고 쓸만한 가성비 꿀템만 골라 모았습니다. 영상에서 소개한 제품 링크를 여기서 한 번에 확인하세요.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="canonical" href="https://mjpro.kr/pick/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생활꿀템연구소">
+<meta property="og:title" content="생활꿀템연구소 · 검증된 가성비 꿀템 모음">
+<meta property="og:description" content="직접 써 보고 쓸만한 가성비 꿀템만 골라 소개합니다.">
+<meta property="og:url" content="https://mjpro.kr/pick/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FAF7F2'/%3E%3Ccircle cx='46' cy='46' r='24' fill='none' stroke='%2314532D' stroke-width='8'/%3E%3Cpath d='M64 64L82 82' stroke='%2314532D' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='46' r='9' fill='%23F2A93B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+  :root{
+    --cream:#FAF7F2;
+    --card:#FFFFFF;
+    --ink:#151A1E;
+    --ink-soft:#3E4750;
+    --muted:#7A828B;
+    --line:#EDE6DB;
+    --green:#14532D;
+    --green-soft:#E8F1EA;
+    --honey:#F2A93B;
+    --honey-soft:#FDF3E1;
+    --cta:#F0511E;
+    --cta-deep:#D8410F;
+    --radius:20px;
+    --shadow:0 2px 4px rgba(24,20,12,.04), 0 12px 28px -12px rgba(24,20,12,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 44px}
+  a{color:inherit;text-decoration:none}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,242,.92);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid rgba(237,230,219,.9);
+  }
+  .head{max-width:520px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .mark{
+    width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+    background:var(--green);display:grid;place-items:center;
+    box-shadow:0 4px 10px -4px rgba(20,83,45,.5);
+  }
+  .mark svg{width:22px;height:22px;display:block}
+  .brand{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .brand b{font-size:15.5px;font-weight:800;letter-spacing:-0.03em}
+  .brand span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+
+  /* hero */
+  .hero{padding:26px 2px 18px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--green);
+    background:var(--green-soft);border-radius:999px;padding:5px 11px;margin-bottom:12px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--honey);display:block}
+  h1{margin:0 0 8px;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-0.035em}
+  h1 em{font-style:normal;color:var(--green);box-shadow:inset 0 -8px 0 var(--honey-soft)}
+  .sub{margin:0;font-size:13.5px;color:var(--ink-soft)}
+  .count{
+    display:flex;align-items:center;justify-content:space-between;
+    margin:22px 0 10px;font-size:12.5px;font-weight:700;color:var(--muted);
+  }
+  .count b{color:var(--ink);font-weight:800}
+
+  /* card */
+  .list{display:flex;flex-direction:column;gap:14px;list-style:none;padding:0;margin:0}
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--honey),#F7C978 40%,var(--green));
+    opacity:.9;
+  }
+  .card-top{display:flex;gap:12px;align-items:flex-start}
+  .thumb{
+    position:relative;flex:0 0 84px;width:84px;height:84px;border-radius:16px;
+    background:radial-gradient(120% 120% at 20% 15%,#FFFDF8 0%,#F6EEDF 60%,#EFE4D0 100%);
+    display:grid;place-items:center;overflow:hidden;
+    border:1px solid #F0E7D8;
+  }
+  .thumb svg{width:52px;height:52px}
+  .thumb .no{
+    position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;color:#8A6A2A;
+    background:rgba(255,255,255,.85);border-radius:6px;padding:1px 5px;letter-spacing:.02em;
+  }
+  .meta{min-width:0;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+  .tag{
+    font-size:10.5px;font-weight:800;letter-spacing:-0.01em;padding:3px 7px;border-radius:6px;
+    background:#F4F6F8;color:#5B6672;
+  }
+  .tag.hot{background:var(--honey-soft);color:#9A6512}
+  .tag.win{background:#EAF1FB;color:#2A5A94}
+  .p-title{margin:0;font-size:15.5px;line-height:1.38;font-weight:800;letter-spacing:-0.03em}
+  .p-sub{margin:5px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+
+  .points{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .points li{
+    position:relative;padding-left:22px;font-size:13px;line-height:1.45;color:var(--ink-soft);font-weight:600;
+  }
+  .points li::before{
+    content:"";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;
+    background:var(--green-soft);
+  }
+  .points li::after{
+    content:"";position:absolute;left:4.5px;top:5px;width:6px;height:3px;
+    border-left:1.7px solid var(--green);border-bottom:1.7px solid var(--green);
+    transform:rotate(-45deg);
+  }
+  .points b{color:var(--ink);font-weight:800}
+
+  .cta{
+    margin-top:15px;display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:52px;border-radius:14px;
+    background:linear-gradient(180deg,var(--cta) 0%,var(--cta-deep) 100%);
+    color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-0.02em;
+    box-shadow:0 10px 20px -10px rgba(240,81,30,.75), inset 0 1px 0 rgba(255,255,255,.22);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta:active{transform:translateY(1px) scale(.995);box-shadow:0 6px 14px -8px rgba(240,81,30,.8)}
+  .cta svg{width:16px;height:16px}
+  .note{margin:9px 2px 0;font-size:11.5px;color:var(--muted);text-align:center;font-weight:600}
+
+  /* soon */
+  .soon{
+    margin-top:14px;border:1.5px dashed #E4D9C6;border-radius:var(--radius);
+    padding:18px 16px;text-align:center;background:#FCFAF5;
+  }
+  .soon b{display:block;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .soon span{display:block;margin-top:4px;font-size:12px;color:var(--muted);font-weight:600}
+
+  /* footer */
+  footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+  .yt{
+    display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:14px;
+    background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink-soft);
+  }
+  .yt svg{width:20px;height:20px;flex:0 0 20px;color:#E02020}
+  .yt em{margin-left:auto;font-style:normal;color:var(--muted);font-weight:700;font-size:12px}
+  .disc{
+    margin-top:16px;font-size:11.5px;line-height:1.7;color:#8A9098;text-align:left;
+    background:#F5F1E9;border-radius:12px;padding:12px 13px;
+  }
+  .disc p{margin:0}
+  .disc p + p{margin-top:6px}
+  .copy{margin-top:14px;text-align:center;font-size:11px;color:#A6ACB3;font-weight:600;letter-spacing:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="#F2A93B" stroke-width="2.1"/><path d="M15.3 15.3L20 20" stroke="#F2A93B" stroke-width="2.4" stroke-linecap="round"/><path d="M10.5 8.3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="brand">
+      <b>생활꿀템연구소</b>
+      <span>검증된 가성비 꿀템 모음</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i>LIFE ITEM LAB</span>
+    <h1>직접 써 보고 <em>쓸만한 것만</em><br>골라 올립니다</h1>
+    <p class="sub">일상·차량·공구까지, 영상에서 소개한 제품 링크를<br>여기 한 곳에 모아 두었습니다.</p>
+  </section>
+
+  <div class="count"><span>이번 주 꿀템</span><span><b>1</b>개</span></div>
+
+  <ul class="list">
+
+    <!-- 01 -->
+    <li class="card">
+      <div class="card-top">
+        <div class="thumb" aria-hidden="true">
+          <span class="no">01</span>
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="21" stroke="#14532D" stroke-width="4"/>
+            <circle cx="32" cy="32" r="8.5" stroke="#14532D" stroke-width="3"/>
+            <circle cx="32" cy="32" r="2.6" fill="#F2A93B"/>
+            <path d="M32 11v6M32 47v6M11 32h6M47 32h6" stroke="#F2A93B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17.2 17.2l4.1 4.1M42.7 42.7l4.1 4.1M46.8 17.2l-4.1 4.1M21.3 42.7l-4.1 4.1" stroke="#C9CFC9" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="tags">
+            <span class="tag win">겨울철 필수</span>
+            <span class="tag">차량</span>
+            <span class="tag hot">2만 원대</span>
+          </div>
+          <h2 class="p-title">아우리넥스 휴대용 셀프 타이어 공기압 주입기</h2>
+          <p class="p-sub">주유소 안 가고 차에서 2분 만에</p>
+        </div>
+      </div>
+
+      <ul class="points">
+        <li>겨울철 <b>타이어 공기압 경고등</b>, 시동 걸고 2분이면 해결</li>
+        <li><b>자동 정지</b> 디지털 게이지 — 원하는 압력에서 알아서 멈춤</li>
+        <li><b>2만 원대</b> 가성비 · 트렁크에 두고 아무 때나 사용</li>
+      </ul>
+
+      <a class="cta" href="https://link.coupang.com/a/ju13fp2AF2" target="_blank" rel="noopener noreferrer" aria-label="아우리넥스 휴대용 셀프 타이어 공기압 주입기 쿠팡에서 최저가 보기">
+        쿠팡에서 최저가 보기
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 6.2L18.6 12l-6.1 5.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="note">구매 시점에 따라 가격·재고가 달라질 수 있어요.</p>
+    </li>
+
+  </ul>
+
+  <div class="soon">
+    <b>새 꿀템은 계속 추가됩니다 🔎</b>
+    <span>영상 올라오면 이 페이지 제일 위에 쌓여요</span>
+  </div>
+
+  <footer>
+    <a class="yt" href="https://www.youtube.com/@ggultem_yeonguso" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>
+      생활꿀템연구소 유튜브 채널
+      <em>구독하기</em>
+    </a>
+
+    <div class="disc">
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p>표시된 가격은 판매처 기준이며, 구매 시점·옵션에 따라 달라질 수 있습니다. 제품 정보는 영상을 참고해 주세요.</p>
+    </div>
+    <p class="copy">© 2026 생활꿀템연구소</p>
+  </footer>
+</main>
+
+</body>
+</html>
