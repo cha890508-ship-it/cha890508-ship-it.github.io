@@ -2642,36 +2642,21 @@
           ]
         },
         {
-          key: 'wire', title: '선 숨김 옵션',
-          note: '콘센트·셋톱 숨김(선 매립)은 5만 원이 예상 견적에 함께 계산됩니다. 몰딩 처리는 벽 상태에 따라 현장에서 확인합니다.',
+          key: 'wire', title: '선 숨김 · 기기 숨김',
+          note: '선 매립·기기 숨김은 기본 2개 5만 원, 3개는 7만 원이 예상 견적에 더해집니다. 몰딩 처리는 벽 상태에 따라 현장에서 확인합니다.',
           opts: [
             { v: '선 숨김 안 함 (기본)' },
-            { v: '콘센트·셋톱 숨김 (선 매립)', sub: '+5만 원' },
+            { v: '콘센트·셋톱 외 기기 (2개 · 기본)', sub: '+5만 원' },
+            { v: '콘센트·셋톱 외 기기 (3개)', sub: '+7만 원' },
             { v: '깔끔 몰딩 처리', sub: '현장 확인' }
           ]
         },
         {
-          key: 'settop', title: '셋톱박스 외 기기 추가',
-          note: '공유기·셋톱박스 등 추가 기기 숨김·정리는 2개 5만 원, 3개는 7만 원이 예상 견적에 더해집니다.',
+          key: 'extra', title: '추가 거치 (중복 선택 가능)', multi: true,
+          note: 'AI 스피커 거치(+3만 원), 닌텐도 거치(+4만 원)는 필요한 항목을 여러 개 같이 고르실 수 있습니다.',
           opts: [
             { v: '추가 안 함 (기본)' },
-            { v: '셋톱박스 외 기기 (2개 · 기본)', sub: '+5만 원' },
-            { v: '셋톱박스 외 기기 (3개)', sub: '+7만 원' }
-          ]
-        },
-        {
-          key: 'ai', title: 'AI 거치',
-          note: 'AI 스피커 등 별도 거치 시공 시 3만 원이 예상 견적에 더해집니다.',
-          opts: [
-            { v: '필요 없음 (기본)' },
-            { v: 'AI 거치', sub: '+3만 원' }
-          ]
-        },
-        {
-          key: 'nintendo', title: '닌텐도 거치',
-          note: '닌텐도 스위치 등 게임기 TV 뒤 거치 시 4만 원이 예상 견적에 더해집니다.',
-          opts: [
-            { v: '필요 없음 (기본)' },
+            { v: 'AI 거치', sub: '+3만 원' },
             { v: '닌텐도 추가', sub: '+4만 원' }
           ]
         }
@@ -2700,10 +2685,10 @@
           ]
         },
         {
-          key: 'nintendo', title: '닌텐도 거치',
+          key: 'extra', title: '추가 거치', multi: true,
           note: '닌텐도 스위치 등 게임기 TV 뒤 거치 시 4만 원이 예상 견적에 더해집니다.',
           opts: [
-            { v: '필요 없음 (기본)' },
+            { v: '추가 안 함 (기본)' },
             { v: '닌텐도 추가', sub: '+4만 원' }
           ]
         }
@@ -2842,15 +2827,24 @@
     '브라켓 없음 · 고정형 필요': 50000,
     '브라켓 없음 · 회전형 필요': 80000
   };
-  /* 콘센트·셋톱 숨김(선 매립) — 2026-12-09 기준 50,000원 합산 */
-  var WIRE_PRICE = { '콘센트·셋톱 숨김 (선 매립)': 50000 };
-  /* 셋톱박스 외 기기 추가(2개 5만/3개 7만) · AI 거치(3만) */
-  var SETTOP_PRICE = {
-    '셋톱박스 외 기기 (2개 · 기본)': 50000,
-    '셋톱박스 외 기기 (3개)': 70000
+  /* 선 숨김·기기 숨김(2개·기본 5만 / 3개 7만) 및 추가 거치(AI 3만 / 닌텐도 4만) */
+  var WIRE_PRICE = {
+    '콘센트·셋톱 외 기기 (2개 · 기본)': 50000,
+    '콘센트·셋톱 외 기기 (3개)': 70000
   };
-  var AI_MOUNT_PRICE = { 'AI 거치': 30000 };
-  var NINTENDO_PRICE = { '닌텐도 추가': 40000 };
+  var EXTRA_PRICE = {
+    'AI 거치': 30000,
+    '닌텐도 추가': 40000
+  };
+  function extraPickedList() {
+    var arr = Array.isArray(s1.picks.extra) ? s1.picks.extra : [];
+    return arr.filter(function (v) { return !!EXTRA_PRICE[v]; });
+  }
+  function extraSummaryText() {
+    var list = extraPickedList();
+    if (!list.length) return '추가 안 함 (기본)';
+    return list.map(function (v) { return v + ' +' + won(EXTRA_PRICE[v]) + '원'; }).join(' · ');
+  }
   function bracketShort(v) {
     if (v === '브라켓 없음 · 고정형 필요') return '브라켓 없음(고정형)';
     if (v === '브라켓 없음 · 회전형 필요') return '브라켓 없음(회전형)';
@@ -2859,7 +2853,8 @@
   function wireNeedsCheck(v) { return !!v && v.indexOf('선 숨김 안 함') !== 0; }
   function wireShort(v) {
     if (!v) return '';
-    if (v.indexOf('매립') > -1) return '선 숨김(선 매립)';
+    if (v.indexOf('2개') > -1) return '선·기기 숨김(2개·기본)';
+    if (v.indexOf('3개') > -1) return '선·기기 숨김(3개)';
     if (v.indexOf('몰딩') > -1) return '선 숨김(몰딩)';
     return '선 숨김';
   }
@@ -2942,21 +2937,10 @@
         min += wp; max += wp;
         basis += ' · ' + wireShort(p.wire) + ' +' + won(wp) + '원';
       }
-      var sp = SETTOP_PRICE[p.settop] || 0;
-      if (sp) {
-        min += sp; max += sp;
-        basis += ' · ' + p.settop + ' +' + won(sp) + '원';
-      }
-      var ap = AI_MOUNT_PRICE[p.ai] || 0;
-      if (ap) {
-        min += ap; max += ap;
-        basis += ' · AI 거치 +' + won(ap) + '원';
-      }
-      var np = NINTENDO_PRICE[p.nintendo] || 0;
-      if (np) {
-        min += np; max += np;
-        basis += ' · 닌텐도 추가 +' + won(np) + '원';
-      }
+      extraPickedList().forEach(function (ev) {
+        var ep = EXTRA_PRICE[ev] || 0;
+        if (ep) { min += ep; max += ep; basis += ' · ' + ev + ' +' + won(ep) + '원'; }
+      });
       var bp = TV_BRACKET_PRICE[p.bracket] || 0;
       if (p.bracket) {
         if (bp) { min += bp; max += bp; }
@@ -2978,11 +2962,10 @@
         if (nBp) { nMin += nBp; nMax += nBp; }
         nBasis += ' · ' + bracketShort(p.bracket) + (nBp ? ' +' + won(nBp) + '원' : ' (추가 없음)');
       }
-      var nNp = NINTENDO_PRICE[p.nintendo] || 0;
-      if (nNp) {
-        nMin += nNp; nMax += nNp;
-        nBasis += ' · 닌텐도 추가 +' + won(nNp) + '원';
-      }
+      extraPickedList().forEach(function (ev) {
+        var ep = EXTRA_PRICE[ev] || 0;
+        if (ep) { nMin += ep; nMax += ep; nBasis += ' · ' + ev + ' +' + won(ep) + '원'; }
+      });
       var estNt = mkEst(nMin, nMax, nBasis);
       estNt.badge = '✓ 선 숨김 포함가';
       return estNt;
@@ -3101,7 +3084,7 @@
     if (!it) return [];
     var out = [];
     it.groups.forEach(function (g) {
-      if (g.key === 'bracket' || g.key === 'wire' || g.key === 'settop' || g.key === 'ai' || g.key === 'nintendo' || g.key === 'ladder') return; /* 4단계·문자에서는 따로 한 줄씩 */
+      if (g.key === 'bracket' || g.key === 'wire' || g.key === 'extra' || g.key === 'ladder') return; /* 4단계·문자에서는 따로 한 줄씩 */
       var val = s1.picks[g.key];
       if (!val) return;
       var opt = g.opts.filter(function (o) { return o.v === val; })[0];
@@ -3126,19 +3109,10 @@
       lines.push('브라켓: ' + bracketShort(s1.picks.bracket) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)'));
     }
     if (s1.item === 'tv' && s1.picks.wire) {
-      lines.push('선 숨김: ' + s1.picks.wire + wireNote(s1.picks.wire));
+      lines.push('선·기기 숨김: ' + s1.picks.wire + wireNote(s1.picks.wire));
     }
-    if (s1.item === 'tv' && s1.picks.settop) {
-      var spMsg = SETTOP_PRICE[s1.picks.settop] || 0;
-      lines.push('셋톱박스 외 기기: ' + s1.picks.settop + (spMsg ? ' +' + won(spMsg) + '원' : ' (추가 없음)'));
-    }
-    if (s1.item === 'tv' && s1.picks.ai) {
-      var apMsg = AI_MOUNT_PRICE[s1.picks.ai] || 0;
-      lines.push('AI 거치: ' + s1.picks.ai + (apMsg ? ' +' + won(apMsg) + '원' : ' (추가 없음)'));
-    }
-    if ((s1.item === 'tv' || s1.item === 'notap') && s1.picks.nintendo) {
-      var npMsg = NINTENDO_PRICE[s1.picks.nintendo] || 0;
-      lines.push('닌텐도 거치: ' + s1.picks.nintendo + (npMsg ? ' +' + won(npMsg) + '원' : ' (추가 없음)'));
+    if ((s1.item === 'tv' || s1.item === 'notap') && s1.picks.extra) {
+      lines.push('추가 거치: ' + extraSummaryText());
     }
     if (ladderPicked()) {
       lines.push('양중: ' + ladderText(s1.picks.ladder)
@@ -3176,7 +3150,9 @@
       ? '<div class="s1-incl"><span aria-hidden="true">✓</span>' + esc(it.incl) + '</div>'
       : '') + it.groups.map(function (g) {
       var opts = g.opts.map(function (o) {
-        var on = s1.picks[g.key] === o.v;
+        var on = g.multi
+          ? (Array.isArray(s1.picks[g.key]) && s1.picks[g.key].indexOf(o.v) > -1)
+          : (s1.picks[g.key] === o.v);
         return '<button class="pick' + (on ? ' is-on' : '') + '" type="button"'
           + ' data-group="' + g.key + '" data-value="' + esc(o.v) + '">' + esc(o.label || o.v)
           + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</button>';
@@ -3267,7 +3243,11 @@
   function s1AllPicked() {
     var it = s1Item();
     if (!it) return false;
-    return it.groups.every(function (g) { return !!s1.picks[g.key]; });
+    return it.groups.every(function (g) {
+      return g.multi
+        ? (Array.isArray(s1.picks[g.key]) && s1.picks[g.key].length > 0)
+        : !!s1.picks[g.key];
+    });
   }
 
   function s1SyncNav() {
@@ -3319,19 +3299,10 @@
         rows.push({ k: '브라켓', v: bracketShort(s1.picks.bracket) + (bp ? ' +' + won(bp) + '원' : ' (추가 없음)') });
       }
       if (s1.item === 'tv' && s1.picks.wire) {
-        rows.push({ k: '선 숨김', v: s1.picks.wire + wireNote(s1.picks.wire) });
+        rows.push({ k: '선·기기 숨김', v: s1.picks.wire + wireNote(s1.picks.wire) });
       }
-      if (s1.item === 'tv' && s1.picks.settop) {
-        var spRow = SETTOP_PRICE[s1.picks.settop] || 0;
-        rows.push({ k: '셋톱박스 외 기기', v: s1.picks.settop + (spRow ? ' +' + won(spRow) + '원' : ' (추가 없음)') });
-      }
-      if (s1.item === 'tv' && s1.picks.ai) {
-        var apRow = AI_MOUNT_PRICE[s1.picks.ai] || 0;
-        rows.push({ k: 'AI 거치', v: s1.picks.ai + (apRow ? ' +' + won(apRow) + '원' : ' (추가 없음)') });
-      }
-      if (s1.picks.nintendo) {
-        var npRow = NINTENDO_PRICE[s1.picks.nintendo] || 0;
-        rows.push({ k: '닌텐도 거치', v: s1.picks.nintendo + (npRow ? ' +' + won(npRow) + '원' : ' (추가 없음)') });
+      if (s1.picks.extra) {
+        rows.push({ k: '추가 거치', v: extraSummaryText() });
       }
     }
     if (ladderPicked()) {
@@ -3600,11 +3571,9 @@
       if (!b) return;
       var key = b.getAttribute('data-item');
       if (s1.item !== key) { s1.item = key; s1.picks = {}; }
-      /* 선 숨김·셋톱박스 외 기기·AI 거치·닌텐도는 기본값('안 함/필요 없음')으로 두고 필요한 경우만 바꿉니다 */
+      /* 선·기기 숨김 및 추가 거치는 기본값으로 두고 필요한 경우만 바꿉니다 */
       if (key === 'tv' && !s1.picks.wire) s1.picks.wire = '선 숨김 안 함 (기본)';
-      if (key === 'tv' && !s1.picks.settop) s1.picks.settop = '추가 안 함 (기본)';
-      if (key === 'tv' && !s1.picks.ai) s1.picks.ai = '필요 없음 (기본)';
-      if ((key === 'tv' || key === 'notap') && !s1.picks.nintendo) s1.picks.nintendo = '필요 없음 (기본)';
+      if ((key === 'tv' || key === 'notap') && !s1.picks.extra) s1.picks.extra = ['추가 안 함 (기본)'];
       /* 양중은 '불필요'가 기본값 — 필요한 현장만 직접 바꿔 고르게 합니다 */
       if ((key === 'wash' || key === 'fridge') && !s1.picks.ladder) s1.picks.ladder = S1_LIFT_NONE;
       renderS1Items();
@@ -3617,7 +3586,23 @@
       if (!b) return;
       var g = b.getAttribute('data-group');
       var v = b.getAttribute('data-value');
-      s1.picks[g] = (s1.picks[g] === v) ? '' : v;
+      var it = s1Item();
+      var gObj = it && it.groups.filter(function (x) { return x.key === g; })[0];
+      if (gObj && gObj.multi) {
+        var cur = Array.isArray(s1.picks[g]) ? s1.picks[g].slice() : [];
+        if (v === '추가 안 함 (기본)') {
+          cur = ['추가 안 함 (기본)'];
+        } else {
+          cur = cur.filter(function (x) { return x !== '추가 안 함 (기본)'; });
+          var idx = cur.indexOf(v);
+          if (idx > -1) cur.splice(idx, 1);
+          else cur.push(v);
+          if (!cur.length) cur = ['추가 안 함 (기본)'];
+        }
+        s1.picks[g] = cur;
+      } else {
+        s1.picks[g] = (s1.picks[g] === v) ? '' : v;
+      }
       renderS1Groups();
       s1SyncNav();
     });

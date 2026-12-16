@@ -211,6 +211,20 @@
     .opt-btn.active-pick { border-color: var(--accent); }
   }
 
+  /* TV 옵션 그룹 (선 숨김 · 기기 숨김 / 추가 거치) */
+  .opt-group { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+  .opt-group-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+  .opt-group-note { font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+  .opt-btn .opt-name { display: block; }
+  .opt-btn.multi .chk {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 1.5px solid var(--border);
+    font-size: 11px; font-weight: 800; color: transparent;
+    flex: 0 0 auto; margin-right: 8px; vertical-align: -4px;
+  }
+  .opt-btn.multi.active-pick .chk { background: var(--navy); border-color: var(--navy); color: #fff; }
+
   .add-action-bar {
     margin-top: 12px;
     display: flex;
@@ -389,6 +403,7 @@
       <h2 class="sec-title">TV 방문(벽걸이) 설치 크기</h2>
       <p class="sec-desc">항목을 클릭한 뒤 아래 '추가하기'를 눌러 주세요</p>
       <div class="opt-list" id="tvSizeList"></div>
+      <div id="tvOptsWall" style="display:none;"></div>
       <div class="add-action-bar">
         <button type="button" class="btn-add" id="addMainBtnTv" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
       </div>
@@ -402,6 +417,7 @@
         <button type="button" class="seg-btn" data-kind="bottom">하단무타공</button>
       </div>
       <div class="opt-list" id="notapSizeList"></div>
+      <div id="tvOptsNotap" style="display:none;"></div>
       <div class="add-action-bar">
         <button type="button" class="btn-add" id="addMainBtnNotap" onclick="commitMainPick()" disabled>항목을 먼저 선택해 주세요</button>
       </div>
@@ -462,7 +478,7 @@
         <button type="button" class="btn-add" id="addAddonBtn" onclick="commitAddonPick()" disabled>추가 항목을 먼저 선택해 주세요</button>
       </div>
 
-      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">💡 거리비와 양중(사다리차·스카이차)은 1단계 '냉장고·세탁기' 탭에서 고를 수 있어요.</p>
+      <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;">💡 선 숨김 · 기기 숨김과 AI·닌텐도 거치는 1단계 'TV 벽걸이 · 무타공' 탭에서 TV를 고르실 때 함께 선택합니다. 거리비·양중(사다리차·스카이차)은 1단계 '냉장고·세탁기' 탭에서 고를 수 있어요.</p>
     </div>
 
     <div class="card" id="cartCardStep3" style="display:none;">
@@ -560,13 +576,52 @@
     { id: 'mat-fix', name: '벽걸이 자재 (고정형)', sub: '자재 추가 주문 시', price: 50000 },
     { id: 'mat-rot', name: '벽걸이 자재 (회전형)', sub: '자재 추가 주문 시', price: 80000 },
     { id: 'sb', name: '사운드바 무타공 설치', sub: 'TV 하단 깔끔 시공', price: 50000 },
-    { id: 'settop-2', name: '셋톱박스 외 기기 (2개 · 기본)', sub: '2대 기준 숨김·배선 정리', price: 50000 },
-    { id: 'settop-3', name: '셋톱박스 외 기기 (3개)', sub: '3대 기준 숨김·배선 정리', price: 70000 },
-    { id: 'ai', name: 'AI 거치', sub: 'AI 스피커 등 거치 시공', price: 30000 },
-    { id: 'nintendo', name: '닌텐도 거치', sub: '닌텐도 스위치 등 게임기 거치', price: 40000 },
     { id: 'fakewall', name: '가벽 추가 (빈벽)', sub: '콘크리트가 아닌 벽일 때', price: 70000 },
     { id: 'plywood', name: '합판 보강', sub: '벽면 보강 필요 시', price: 60000 }
   ];
+
+  /* ── TV 옵션 그룹 ──
+     본 홈페이지(#quote)와 같은 구조·명칭·단가로 맞춥니다.
+     · 벽걸이 TV: '선 숨김 · 기기 숨김'(하나만 선택) + '추가 거치(중복 선택 가능)'
+     · 무타공 TV: '추가 거치'(중복 선택 가능) */
+  const TV_OPT_GROUPS = {
+    wall: [
+      {
+        key: 'wire', title: '선 숨김 · 기기 숨김',
+        note: '선 매립·기기 숨김은 기본 2개 5만 원, 3개는 7만 원이 예상 견적에 더해집니다. 몰딩 처리는 벽 상태에 따라 현장에서 확인합니다.',
+        opts: [
+          { v: '선 숨김 안 함 (기본)', price: 0 },
+          { v: '콘센트·셋톱 외 기기 (2개 · 기본)', sub: '+5만 원', price: 50000 },
+          { v: '콘센트·셋톱 외 기기 (3개)', sub: '+7만 원', price: 70000 },
+          { v: '깔끔 몰딩 처리', sub: '현장 확인', price: 0 }
+        ]
+      },
+      {
+        key: 'extra', title: '추가 거치 (중복 선택 가능)', multi: true,
+        note: 'AI 스피커 거치(+3만 원), 닌텐도 거치(+4만 원)는 필요한 항목을 여러 개 같이 고르실 수 있습니다.',
+        opts: [
+          { v: '추가 안 함 (기본)', price: 0 },
+          { v: 'AI 거치', sub: '+3만 원', price: 30000 },
+          { v: '닌텐도 추가', sub: '+4만 원', price: 40000 }
+        ]
+      }
+    ],
+    notap: [
+      {
+        key: 'extra', title: '추가 거치', multi: true,
+        note: '닌텐도 스위치 등 게임기 TV 뒤 거치 시 4만 원이 예상 견적에 더해집니다.',
+        opts: [
+          { v: '추가 안 함 (기본)', price: 0 },
+          { v: '닌텐도 추가', sub: '+4만 원', price: 40000 }
+        ]
+      }
+    ]
+  };
+
+  function defaultTvOpts() {
+    return { wire: '선 숨김 안 함 (기본)', extra: ['추가 안 함 (기본)'] };
+  }
+  let tvOpts = defaultTvOpts();
 
   let currentStep = 1;
   let tvType = 'wall';
@@ -611,6 +666,7 @@
   function switchTab(tab) {
     pendingMain = null;
     updateAddMainBtns();
+    renderTvOpts();
     document.querySelectorAll('.cat-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
     document.getElementById('tab-tv').style.display = tab === 'tv' ? 'block' : 'none';
     document.getElementById('tab-notap').style.display = tab === 'notap' ? 'block' : 'none';
@@ -618,6 +674,7 @@
     renderTvSizes();
     renderNotapSizes();
     renderApps();
+    renderTvOpts();
   }
 
   function updateAddMainBtns() {
@@ -646,12 +703,18 @@
 
   function commitMainPick() {
     if (!pendingMain) return;
+    const cat = pendingCat();
     cartMain.push({ ...pendingMain, uid: Date.now() + Math.random() });
+    tvOptRows(cat).forEach((row, i) => {
+      cartMain.push({ ...row, uid: Date.now() + Math.random() + i });
+    });
     pendingMain = null;
+    tvOpts = defaultTvOpts();
     updateAddMainBtns();
     renderTvSizes();
     renderNotapSizes();
     renderApps();
+    renderTvOpts();
     renderCarts();
     updateTotal();
   }
@@ -679,7 +742,7 @@
     c2.style.display = cartMain.length ? 'block' : 'none';
     l2.innerHTML = cartMain.map((it, i) => `
       <div class="cart-row">
-        <span><b>${it.name}</b> · ${formatWon(it.price)}</span>
+        <span><b>${it.name}</b> · ${it.priceLabel || formatWon(it.price)}</span>
         <button type="button" class="cart-del" onclick="removeCartItem('main', ${i})">삭제</button>
       </div>
     `).join('') + (cartMain.length && LIFT[liftMode].price
@@ -697,6 +760,96 @@
     `).join('');
   }
 
+  function pendingCat() {
+    if (!pendingMain) return '';
+    if (pendingMain.id.indexOf('tv-w') === 0) return 'wall';
+    if (pendingMain.id.indexOf('nt-') === 0) return 'notap';
+    return 'app';
+  }
+
+  /* 선택한 TV 옵션을 견적 품목 줄로 변환 (기본값은 줄을 만들지 않습니다) */
+  function tvOptRows(cat) {
+    const rows = [];
+    (TV_OPT_GROUPS[cat] || []).forEach(g => {
+      if (g.multi) {
+        (Array.isArray(tvOpts[g.key]) ? tvOpts[g.key] : []).forEach(v => {
+          if (v === '추가 안 함 (기본)') return;
+          const o = g.opts.filter(x => x.v === v)[0];
+          if (!o) return;
+          rows.push({ name: v, price: o.price || 0, opt: true });
+        });
+      } else {
+        const v = tvOpts[g.key];
+        if (!v || v === '선 숨김 안 함 (기본)') return;
+        const o = g.opts.filter(x => x.v === v)[0];
+        if (!o) return;
+        if (o.price > 0) rows.push({ name: '선·기기 숨김 · ' + v, price: o.price, opt: true });
+        else rows.push({ name: '선 숨김 · ' + v, price: 0, priceLabel: '현장 확인', opt: true });
+      }
+    });
+    return rows;
+  }
+
+  function renderTvOpts() {
+    const cat = pendingCat();
+    renderOptGroupBox('tvOptsWall', 'wall', cat === 'wall');
+    renderOptGroupBox('tvOptsNotap', 'notap', cat === 'notap');
+  }
+
+  function renderOptGroupBox(boxId, cat, show) {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (!show) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    box.style.display = 'block';
+    box.innerHTML = (TV_OPT_GROUPS[cat] || []).map(g => {
+      const btns = g.opts.map(o => {
+        const on = g.multi
+          ? (Array.isArray(tvOpts[g.key]) ? tvOpts[g.key] : []).indexOf(o.v) > -1
+          : tvOpts[g.key] === o.v;
+        return `<button type="button" class="opt-btn${g.multi ? ' multi' : ''}${on ? ' active-pick' : ''}"`
+          + ` data-opt-group="${g.key}" data-opt-value="${o.v}">`
+          + `<span class="opt-name">${g.multi ? '<span class="chk">✓</span>' : ''}${o.v}`
+          + (o.sub ? `<span class="sub">${o.sub}</span>` : '')
+          + `</span>`
+          + `</button>`;
+      }).join('');
+      return `<div class="opt-group">`
+        + `<div class="opt-group-title">${g.title}</div>`
+        + `<div class="opt-group-note">${g.note}</div>`
+        + `<div class="opt-list">${btns}</div>`
+        + `</div>`;
+    }).join('');
+    box.querySelectorAll('button[data-opt-group]').forEach(b => {
+      b.onclick = () => toggleTvOpt(b.dataset.optGroup, b.dataset.optValue);
+    });
+  }
+
+  function toggleTvOpt(key, v) {
+    const cat = pendingCat();
+    const g = (TV_OPT_GROUPS[cat] || []).filter(x => x.key === key)[0];
+    if (!g) return;
+    if (g.multi) {
+      let cur = Array.isArray(tvOpts[key]) ? tvOpts[key].slice() : [];
+      if (v === '추가 안 함 (기본)') {
+        cur = ['추가 안 함 (기본)'];
+      } else {
+        cur = cur.filter(x => x !== '추가 안 함 (기본)');
+        const i = cur.indexOf(v);
+        if (i > -1) cur.splice(i, 1);
+        else cur.push(v);
+        if (!cur.length) cur = ['추가 안 함 (기본)'];
+      }
+      tvOpts[key] = cur;
+    } else {
+      tvOpts[key] = v;
+    }
+    renderTvOpts();
+  }
+
   function renderTvSizes() {
     const box = document.getElementById('tvSizeList');
     box.innerHTML = '';
@@ -709,6 +862,7 @@
         pendingMain = (pendingMain && pendingMain.id === item.id) ? null : item;
         updateAddMainBtns();
         renderTvSizes();
+        renderTvOpts();
       };
       box.appendChild(btn);
     });
@@ -726,6 +880,7 @@
         pendingMain = (pendingMain && pendingMain.id === item.id) ? null : item;
         updateAddMainBtns();
         renderNotapSizes();
+        renderTvOpts();
       };
       box.appendChild(btn);
     });
@@ -825,7 +980,7 @@
       html = '<div class="sum-row"><span>담긴 항목이 없습니다</span><span>0원</span></div>';
     } else {
       items.forEach(it => {
-        html += `<div class="sum-row"><span>${it.name}</span><span>${formatWon(it.price)}</span></div>`;
+        html += `<div class="sum-row"><span>${it.name}</span><span>${it.priceLabel || formatWon(it.price)}</span></div>`;
       });
     }
     html += `<div class="sum-total"><span>예상 합계</span><span class="num">${formatWon(total)} ~</span></div>`;
@@ -840,6 +995,7 @@
     pendingAddon = null;
     distUnits = 0;
     liftMode = 'none';
+    tvOpts = defaultTvOpts();
     document.getElementById('distVal').textContent = '0km';
     document.querySelectorAll('#liftSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.lift === 'none'));
     updateAddMainBtns();
@@ -848,6 +1004,7 @@
     renderNotapSizes();
     renderApps();
     renderAddons();
+    renderTvOpts();
     renderCarts();
     updateTotal();
     goStep(1);
@@ -861,7 +1018,7 @@
     const date = document.getElementById('inDate').value.trim();
     return [
       '[명장프로 간편 자동 견적]',
-      ...items.map(i => `- ${i.name}: ${formatWon(i.price)}`),
+      ...items.map(i => `- ${i.name}: ${i.priceLabel || formatWon(i.price)}`),
       `예상 합계: ${formatWon(total)} ~`,
       area ? `방문 지역: ${area}` : '',
       phone ? `연락처: ${phone}` : '',
@@ -880,6 +1037,7 @@
   renderNotapSizes();
   renderApps();
   renderAddons();
+  renderTvOpts();
   updateTotal();
 </script>
 </body>
