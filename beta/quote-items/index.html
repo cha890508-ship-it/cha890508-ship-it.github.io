@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>명장프로 · 자동 견적 품목 선택 화면 베타 미리보기</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0B2559" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: #111827; line-height: 1.5;
+      background:
+        radial-gradient(120% 60% at 50% 0%, #0B2559 0%, rgba(11,37,89,0) 46%),
+        #F3F2EE;
+      padding-bottom: 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* 베타 상단 띠 */
+    .beta-bar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px; min-height: 40px;
+      background: rgba(7, 26, 64, 0.92);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.88); font-size: 0.72rem; font-weight: 700; letter-spacing: -0.01em;
+      border-bottom: 1px solid rgba(199,161,90,0.35);
+    }
+    .beta-tag {
+      flex: none; padding: 2px 7px; border-radius: 999px;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
+    }
+    .beta-bar .beta-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .beta-bar a {
+      flex: none; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3); font-size: 0.68rem; font-weight: 800; color: #fff;
+    }
+
+    .stage { width: 100%; max-width: 820px; margin: 0 auto; padding: 16px 14px 0; }
+
+    /* ══ 자동 견적 품목 선택 (딥네이비 #0B2559 + 골드 #C7A15A) ══ */
+    .qi-wrap {
+      --qi-navy: #0B2559;
+      --qi-navy-deep: #071A40;
+      --qi-gold: #C7A15A;
+      --qi-gold-light: #E9D2A2;
+      --qi-gold-deep: #9C7734;
+      --qi-warm: #F3F2EE;
+      --qi-ink: #111827;
+      --qi-muted: #5B6475;
+      --qi-line: #E8E4DB;
+      display: grid; gap: 12px; text-align: left;
+      animation: qiIn .34s cubic-bezier(.4, 0, .2, 1);
+    }
+    @keyframes qiIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .qi-wrap { animation: none; } }
+
+    /* 히어로 */
+    .qi-hero {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 26px 16px 24px; border-radius: 22px;
+      background:
+        radial-gradient(120% 90% at 88% 0%, rgba(199,161,90,0.32) 0%, rgba(199,161,90,0) 54%),
+        radial-gradient(110% 90% at 0% 100%, rgba(56,108,208,0.32) 0%, rgba(56,108,208,0) 58%),
+        linear-gradient(160deg, #10306F 0%, #0B2559 48%, #071A40 100%);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(7, 26, 64, 0.26);
+    }
+    .qi-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+    }
+    .qi-hero > * { position: relative; }
+    .qi-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px 5px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(233,210,162,0.5);
+      color: #F4E3BE; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.01em;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qi-badge-step {
+      width: 20px; height: 20px; border-radius: 50%; flex: none;
+      display: inline-grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.68rem; font-weight: 900; line-height: 1;
+    }
+    .qi-badge-sep { opacity: 0.5; }
+    .qi-badge b { color: #fff; letter-spacing: 0.03em; font-weight: 800; }
+    .qi-title {
+      margin: 14px 0 8px;
+      font-size: 1.42rem; font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.38; color: #fff; word-break: keep-all;
+    }
+    .qi-title span { color: var(--qi-gold-light); }
+    .qi-sub {
+      margin: 0 auto; max-width: 32em;
+      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.84);
+      line-height: 1.68; word-break: keep-all;
+    }
+    .qi-sub strong {
+      display: inline-block; padding: 1px 7px; margin: 0 1px; border-radius: 6px;
+      background: rgba(199,161,90,0.26); color: #F8E6C0; font-weight: 800;
+    }
+
+    /* 4품목 비주얼 카드 그리드 */
+    .qi-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .qi-card {
+      position: relative; display: flex; flex-direction: column;
+      width: 100%; padding: 0; margin: 0; text-align: left; cursor: pointer;
+      background: #fff; border: 1.5px solid var(--qi-line); border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(11,37,89,0.05);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qi-card:hover { border-color: #D8C9A8; box-shadow: 0 10px 24px rgba(11,37,89,0.09); }
+    .qi-card:active { transform: scale(0.985); }
+    .qi-card:focus-visible { outline: 3px solid rgba(199,161,90,0.65); outline-offset: 2px; }
+    .qi-card.is-on {
+      border-color: var(--qi-gold);
+      box-shadow: 0 0 0 2px rgba(199,161,90,0.55), 0 14px 28px rgba(11,37,89,0.16);
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) { .qi-card { transition: none; } }
+
+    .qi-thumb {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+      background: linear-gradient(100deg, #E7E0D8 0%, #F1ECE4 100%);
+    }
+    .qi-thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .qi-temp {
+      position: absolute; left: 8px; top: 8px; z-index: 2;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(7,26,64,0.84); color: #F8E6C0;
+      border: 1px solid rgba(233,210,162,0.5);
+      font-size: 0.57rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qi-check {
+      position: absolute; right: 8px; top: 8px; z-index: 3;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.82rem; font-weight: 900; line-height: 1;
+      box-shadow: 0 4px 10px rgba(7,26,64,0.28), 0 0 0 2.5px #fff;
+      opacity: 0; transform: scale(0.5);
+      transition: opacity .16s ease, transform .18s cubic-bezier(.34,1.56,.64,1);
+    }
+    .qi-card.is-on .qi-check { opacity: 1; transform: scale(1); }
+    @media (prefers-reduced-motion: reduce) { .qi-check { transition: none; } }
+
+    .qi-body { display: flex; flex-direction: column; flex: 1; padding: 11px 11px 13px; }
+    .qi-name {
+      font-size: 0.92rem; font-weight: 800; letter-spacing: -0.03em;
+      color: var(--qi-navy); line-height: 1.35; word-break: keep-all;
+    }
+    .qi-desc {
+      margin: 4px 0 0;
+      font-size: 0.7rem; font-weight: 500; color: var(--qi-muted);
+      line-height: 1.5; word-break: keep-all;
+    }
+    .qi-price {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 4px;
+      margin-top: auto; padding-top: 9px;
+    }
+    .qi-price-label { font-size: 0.64rem; font-weight: 800; color: var(--qi-muted); letter-spacing: -0.01em; }
+    .qi-price-amount {
+      font-size: 0.95rem; font-weight: 800; color: var(--qi-navy);
+      letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    }
+    .qi-price-tilde { font-size: 0.78rem; font-weight: 800; color: var(--qi-gold-deep); }
+    .qi-price-note {
+      flex-basis: 100%; margin-top: 3px;
+      font-size: 0.6rem; font-weight: 500; color: #7A8394;
+      line-height: 1.45; word-break: keep-all;
+    }
+
+    /* 미리보기 바 */
+    .qi-preview {
+      position: relative; overflow: hidden;
+      padding: 12px; border-radius: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px dashed #D8C08E;
+      box-shadow: 0 4px 14px rgba(11,37,89,0.05);
+      transition: background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .qi-preview.is-on {
+      border: 1px solid rgba(199,161,90,0.75);
+      background:
+        radial-gradient(120% 120% at 100% 0%, rgba(199,161,90,0.28) 0%, rgba(199,161,90,0) 52%),
+        linear-gradient(155deg, #10306F 0%, #0B2559 52%, #071A40 100%);
+      box-shadow: 0 14px 30px rgba(7,26,64,0.26);
+    }
+    .qi-preview-inner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+    }
+    .qi-preview-info { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 0; }
+    .qi-preview-ico {
+      width: 30px; height: 30px; border-radius: 50%; flex: none;
+      display: grid; place-items: center;
+      background: var(--qi-warm); color: #B7A27A;
+      border: 1.5px dashed #D8C08E;
+      font-size: 0.72rem; font-weight: 900; line-height: 1;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .qi-preview.is-on .qi-preview-ico {
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; border: 0;
+      box-shadow: 0 0 0 4px rgba(199,161,90,0.22);
+    }
+    .qi-preview-txt { min-width: 0; }
+    .qi-preview-label {
+      display: block; font-size: 0.8rem; font-weight: 800;
+      letter-spacing: -0.02em; color: #6B7A93; line-height: 1.4;
+      word-break: keep-all;
+    }
+    .qi-preview.is-on .qi-preview-label { color: rgba(255,255,255,0.92); }
+    .qi-preview.is-on .qi-preview-label strong { color: #F8E6C0; font-weight: 800; }
+    .qi-preview-sub {
+      display: block; margin-top: 2px;
+      font-size: 0.68rem; font-weight: 500; color: #7A8394;
+      line-height: 1.5; word-break: keep-all;
+    }
+    .qi-preview.is-on .qi-preview-sub { color: rgba(255,255,255,0.72); }
+    .qi-preview-btn {
+      flex: 1 1 100%;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 14px; border-radius: 13px; white-space: nowrap;
+      font-size: 0.84rem; font-weight: 800; letter-spacing: -0.01em;
+      background: #EDECE8; color: #A3A9B4; border: 0;
+      pointer-events: none; transition: transform .12s ease, filter .12s ease;
+    }
+    .qi-preview.is-on .qi-preview-btn {
+      background: linear-gradient(180deg, #E3C586 0%, #C7A15A 100%);
+      color: #241a06; pointer-events: auto;
+      box-shadow: 0 10px 22px rgba(199,161,90,0.32);
+    }
+    .qi-preview.is-on .qi-preview-btn:hover { filter: brightness(1.03); }
+    .qi-preview.is-on .qi-preview-btn:active { transform: scale(0.985); }
+    .qi-preview-btn:focus-visible { outline: 3px solid rgba(199,161,90,0.7); outline-offset: 2px; }
+
+    .beta-foot {
+      margin: 16px 4px 0; text-align: center;
+      font-size: 0.69rem; font-weight: 500; color: #7A8394; line-height: 1.6; word-break: keep-all;
+    }
+    .beta-foot a { color: var(--qi-navy); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* 데스크톱 */
+    @media (min-width: 720px) {
+      .stage { padding: 22px 20px 0; }
+      .qi-hero { padding: 34px 24px 30px; border-radius: 26px; }
+      .qi-title { font-size: 1.86rem; }
+      .qi-sub { font-size: 0.92rem; }
+      .qi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .qi-body { padding: 13px 13px 15px; }
+      .qi-name { font-size: 0.98rem; }
+      .qi-desc { font-size: 0.73rem; }
+      .qi-price-amount { font-size: 1.04rem; }
+      .qi-preview { padding: 14px 16px; }
+      .qi-preview-inner { flex-wrap: nowrap; }
+      .qi-preview-btn { flex: 0 0 auto; padding: 13px 20px; font-size: 0.88rem; }
+    }
+    @media (max-width: 359px) {
+      .qi-title { font-size: 1.2rem; }
+      .qi-body { padding: 9px 9px 11px; }
+      .qi-name { font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="beta-bar">
+  <span class="beta-tag">BETA</span>
+  <span class="beta-txt">자동 견적 4품목 이미지 시안 미리보기</span>
+  <a href="https://mjpro.kr">mjpro.kr ↗</a>
+</div>
+
+<main class="stage">
+  <div class="qi-wrap" id="qiWrap">
+
+    <!-- 히어로 -->
+    <div class="qi-hero">
+      <div class="qi-badge"><span class="qi-badge-step" aria-hidden="true">1</span><span>자동 견적 첫 단계</span><span class="qi-badge-sep" aria-hidden="true">·</span><b>품목 선택</b></div>
+      <h1 class="qi-title">어떤 가전을 <span>설치하시나요?</span></h1>
+      <p class="qi-sub">원하는 품목을 누르면 <strong>예상 금액</strong>과 <strong>진행 절차</strong>를 바로 확인할 수 있어요.</p>
+    </div>
+
+    <!-- 4품목 비주얼 카드 그리드 -->
+    <section class="qi-grid" id="qiGrid" role="group" aria-label="설치 품목 선택">
+
+      <button type="button" class="qi-card" data-item="tv" aria-pressed="false">
+        <span class="qi-thumb">
+          <img src="../../photos/quote-item-tv-temp.webp" alt="덕이중앙하이츠빌2차 벽걸이 TV 타공 설치 완성 사진 (임시)" width="960" height="960" decoding="async" />
+          <span class="qi-temp">임시 실사 · 3D 제작 중</span>
+          <span class="qi-check" aria-hidden="true">✓</span>
+        </span>
+        <span class="qi-body">
+          <strong class="qi-name">벽걸이 TV (타공)</strong>
+          <span class="qi-desc">콘크리트·타일·가벽 타공 설치</span>
+          <span class="qi-price">
+            <span class="qi-price-label">기본</span>
+            <span class="qi-price-amount">70,000원</span>
+            <span class="qi-price-tilde">~</span>
+            <span class="qi-price-note">65인치 이하 설치비 기준 · 브라켓·선 숨김 별도</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="qi-card" data-item="notap" aria-pressed="false">
+        <span class="qi-thumb">
+          <img src="../../photos/quote-done-tv-after.webp" alt="무타공 TV 아트월 시공 3D 일러스트" width="960" height="960" decoding="async" />
+          <span class="qi-check" aria-hidden="true">✓</span>
+        </span>
+        <span class="qi-body">
+          <strong class="qi-name">무타공 TV</strong>
+          <span class="qi-desc">벽 손상 없이 시공 · 선 숨김 포함</span>
+          <span class="qi-price">
+            <span class="qi-price-label">기본</span>
+            <span class="qi-price-amount">210,000원</span>
+            <span class="qi-price-tilde">~</span>
+            <span class="qi-price-note">중앙단자 기본형 · 65인치 이하 · 선 숨김 포함</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="qi-card" data-item="wash" aria-pressed="false">
+        <span class="qi-thumb">
+          <img src="../../photos/quote-done-washer.webp" alt="세탁기·건조기 직렬 설치 3D 일러스트" width="960" height="960" decoding="async" />
+          <span class="qi-check" aria-hidden="true">✓</span>
+        </span>
+        <span class="qi-body">
+          <strong class="qi-name">세탁기·건조기</strong>
+          <span class="qi-desc">단독 · 직렬 설치</span>
+          <span class="qi-price">
+            <span class="qi-price-label">기본</span>
+            <span class="qi-price-amount">50,000원</span>
+            <span class="qi-price-tilde">~</span>
+            <span class="qi-price-note">통돌이 1대 기준 · 드럼 70,000원 · 직렬 110,000원</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="qi-card" data-item="fridge" aria-pressed="false">
+        <span class="qi-thumb">
+          <img src="../../photos/quote-done-fridge.webp" alt="빌트인 냉장고 설치 3D 일러스트" width="960" height="960" decoding="async" />
+          <span class="qi-check" aria-hidden="true">✓</span>
+        </span>
+        <span class="qi-body">
+          <strong class="qi-name">냉장고·기타 가전</strong>
+          <span class="qi-desc">냉장고 · 김치냉장고</span>
+          <span class="qi-price">
+            <span class="qi-price-label">기본</span>
+            <span class="qi-price-amount">50,000원</span>
+            <span class="qi-price-tilde">~</span>
+            <span class="qi-price-note">냉장고 650L 이하 · 김치냉장고 300L 이하</span>
+          </span>
+        </span>
+      </button>
+
+    </section>
+
+    <!-- 미리보기 바 -->
+    <section class="qi-preview" id="qiPreview" aria-live="polite">
+      <div class="qi-preview-inner">
+        <div class="qi-preview-info">
+          <span class="qi-preview-ico" aria-hidden="true">✓</span>
+          <div class="qi-preview-txt">
+            <span class="qi-preview-label" id="qiPreviewLabel">품목을 하나 선택해 주세요</span>
+            <span class="qi-preview-sub" id="qiPreviewSub">카드를 누르면 선택한 품목으로 견적 완료 화면을 이어서 볼 수 있어요.</span>
+          </div>
+        </div>
+        <a class="qi-preview-btn" id="qiPreviewBtn" href="../quote-done/" aria-disabled="true" tabindex="-1">견적 완료 화면 베타 보기 →</a>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="beta-foot">※ 베타 미리보기 페이지입니다. 실제 <a href="https://mjpro.kr/#quote">mjpro.kr 견적 화면</a>에 적용하기 전 시안이며, 여기서 누른 내용은 저장되지 않습니다.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 품목 데이터 — 실제 홈페이지·/quote/ 단가표 기준
+     (TV 65인치 이하 설치 70,000원 / 무타공 중앙단자 65인치 이하 210,000원 /
+      통돌이 단독 50,000원 / 냉장고 650L 이하·김치냉장고 300L 이하 50,000원) */
+  var ITEMS = {
+    tv: { name: '벽걸이 TV (타공)' },
+    notap: { name: '무타공 TV' },
+    wash: { name: '세탁기·건조기' },
+    fridge: { name: '냉장고·기타 가전' }
+  };
+
+  var cards = [].slice.call(document.querySelectorAll('.qi-card'));
+  var elPreview = document.getElementById('qiPreview');
+  var elLabel = document.getElementById('qiPreviewLabel');
+  var elSub = document.getElementById('qiPreviewSub');
+  var elBtn = document.getElementById('qiPreviewBtn');
+  var current = null;
+
+  var DEFAULT_LABEL = '품목을 하나 선택해 주세요';
+  var DEFAULT_SUB = '카드를 누르면 선택한 품목으로 견적 완료 화면을 이어서 볼 수 있어요.';
+  var ON_SUB = '견적 완료 화면에서 예상 금액과 진행 절차를 이어서 확인해 보세요.';
+
+  function select(key) {
+    var item = ITEMS[key];
+    if (!item) return;
+    current = key;
+
+    cards.forEach(function (c) {
+      var on = c.getAttribute('data-item') === key;
+      c.classList.toggle('is-on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    elLabel.textContent = '';
+    elLabel.appendChild(document.createTextNode('선택한 품목: '));
+    var strong = document.createElement('strong');
+    strong.textContent = item.name;
+    elLabel.appendChild(strong);
+
+    elSub.textContent = ON_SUB;
+    elPreview.classList.add('is-on');
+    elBtn.removeAttribute('aria-disabled');
+    elBtn.removeAttribute('tabindex');
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () {
+      select(c.getAttribute('data-item'));
+    });
+  });
+
+  /* 초기 상태 */
+  elLabel.textContent = DEFAULT_LABEL;
+  elSub.textContent = DEFAULT_SUB;
+  if (!current) {
+    elPreview.classList.remove('is-on');
+    elBtn.setAttribute('aria-disabled', 'true');
+    elBtn.setAttribute('tabindex', '-1');
+  }
+})();
+</script>
+</body>
+</html>
