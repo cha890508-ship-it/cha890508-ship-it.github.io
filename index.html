@@ -819,28 +819,153 @@
     .s1-step h3 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
     .s1-sub { font-size: 0.82rem; color: var(--muted); margin: 4px 0 14px; line-height: 1.55; }
 
-    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    @media (max-width: 399px) { .opt-grid { grid-template-columns: 1fr; } }
-    .opt {
-      position: relative; text-align: left;
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 13px 34px 13px 14px; border-radius: 14px;
-      border: 1px solid var(--border); background: #fff;
-      box-shadow: 0 1px 2px rgba(11,37,89,0.04);
-      transition: border-color .15s ease, background .15s ease, transform .12s ease, box-shadow .15s ease;
+    /* ── 1단계 품목 선택 카드 — 딥네이비(#0B2559) + 골드(#C7A15A) · 3D 디오라마 ── */
+    .qi-wrap {
+      --qi-navy: #0B2559;
+      --qi-navy-deep: #071A40;
+      --qi-gold: #C7A15A;
+      --qi-gold-light: #E9D2A2;
+      --qi-gold-deep: #9C7734;
+      --qi-warm: #F3F2EE;
+      --qi-ink: #111827;
+      --qi-muted: #5B6475;
+      --qi-line: #E8E4DB;
+      display: grid; gap: 12px; text-align: left;
     }
-    .opt strong { font-size: 0.91rem; font-weight: 800; letter-spacing: -0.025em; color: var(--text); }
-    .opt small { font-size: 0.71rem; font-weight: 600; color: var(--muted); }
-    .opt:hover { border-color: #C4D4EE; transform: translateY(-1px); }
-    .opt.is-on {
-      background: var(--navy-soft); border-color: var(--navy);
-      box-shadow: inset 0 0 0 1px var(--navy);
+    .qi-hero {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 22px 16px 20px; border-radius: 18px;
+      background:
+        radial-gradient(120% 90% at 88% 0%, rgba(199,161,90,0.32) 0%, rgba(199,161,90,0) 54%),
+        radial-gradient(110% 90% at 0% 100%, rgba(56,108,208,0.32) 0%, rgba(56,108,208,0) 58%),
+        linear-gradient(160deg, #10306F 0%, #0B2559 48%, #071A40 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(7, 26, 64, 0.24);
     }
-    .opt.is-on::after {
-      content: '✓'; position: absolute; right: 10px; top: 50%; margin-top: -9px;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--navy); color: #fff; font-size: 0.63rem;
+    .qi-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+    }
+    .qi-hero > * { position: relative; }
+    .qi-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px 5px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(233,210,162,0.5);
+      color: #F4E3BE; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.01em;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qi-badge-step {
+      width: 20px; height: 20px; border-radius: 50%; flex: none;
+      display: inline-grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.68rem; font-weight: 900; line-height: 1;
+    }
+    .qi-badge-sep { opacity: 0.5; }
+    .qi-badge b { color: #fff; letter-spacing: 0.03em; font-weight: 800; }
+    .qi-hero .qi-title {
+      margin: 12px 0 6px;
+      font-size: 1.34rem; font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.38; color: #fff; word-break: keep-all;
+    }
+    .qi-title span { color: var(--qi-gold-light); }
+    .qi-sub {
+      margin: 0 auto; max-width: 32em;
+      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.84);
+      line-height: 1.68; word-break: keep-all;
+    }
+    .qi-sub strong {
+      display: inline-block; padding: 1px 7px; margin: 0 1px; border-radius: 6px;
+      background: rgba(199,161,90,0.26); color: #F8E6C0; font-weight: 800;
+    }
+
+    /* 4품목 비주얼 카드 그리드 — 모바일 2열 · 태블릿 4열 · 데스크톱 위저드 2열 */
+    .qi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .qi-card {
+      position: relative; display: flex; flex-direction: column;
+      width: 100%; padding: 0; margin: 0; text-align: left; cursor: pointer;
+      background: #fff; border: 1.5px solid var(--qi-line); border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(11,37,89,0.05);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qi-card:hover { border-color: #D8C9A8; box-shadow: 0 10px 24px rgba(11,37,89,0.09); }
+    .qi-card:active { transform: scale(0.985); }
+    .qi-card:focus-visible { outline: 3px solid rgba(199,161,90,0.65); outline-offset: 2px; }
+    .qi-card.is-on {
+      border-color: var(--qi-gold);
+      box-shadow: 0 0 0 2px rgba(199,161,90,0.55), 0 14px 28px rgba(11,37,89,0.16);
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) { .qi-card { transition: none; } }
+
+    .qi-thumb {
+      position: relative; display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+      background: linear-gradient(100deg, #E7E0D8 0%, #F1ECE4 100%);
+    }
+    .qi-thumb img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .qi-check {
+      position: absolute; right: 8px; top: 8px; z-index: 3;
+      width: 28px; height: 28px; border-radius: 50%;
       display: grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.82rem; font-weight: 900; line-height: 1;
+      box-shadow: 0 4px 10px rgba(7,26,64,0.28), 0 0 0 2.5px #fff;
+      opacity: 0; transform: scale(0.5);
+      transition: opacity .16s ease, transform .18s cubic-bezier(.34,1.56,.64,1);
+    }
+    .qi-card.is-on .qi-check { opacity: 1; transform: scale(1); }
+    @media (prefers-reduced-motion: reduce) { .qi-check { transition: none; } }
+
+    .qi-body { display: flex; flex-direction: column; flex: 1; padding: 11px 11px 13px; }
+    .qi-name {
+      font-size: 0.92rem; font-weight: 800; letter-spacing: -0.03em;
+      color: var(--qi-navy); line-height: 1.35; word-break: keep-all;
+    }
+    .qi-desc {
+      margin: 4px 0 0;
+      font-size: 0.7rem; font-weight: 500; color: var(--qi-muted);
+      line-height: 1.5; word-break: keep-all;
+    }
+    .qi-price {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 4px;
+      margin-top: auto; padding-top: 9px;
+    }
+    .qi-price-label { font-size: 0.64rem; font-weight: 800; color: var(--qi-muted); letter-spacing: -0.01em; }
+    .qi-price-amount {
+      font-size: 0.95rem; font-weight: 800; color: var(--qi-navy);
+      letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    }
+    .qi-price-tilde { font-size: 0.78rem; font-weight: 800; color: var(--qi-gold-deep); }
+    .qi-price-note {
+      flex-basis: 100%; margin-top: 3px;
+      font-size: 0.6rem; font-weight: 500; color: #7A8394;
+      line-height: 1.45; word-break: keep-all;
+    }
+    @media (min-width: 720px) and (max-width: 899px) {
+      .qi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .qi-name { font-size: 0.92rem; }
+      .qi-price-amount { font-size: 1rem; }
+    }
+    @media (min-width: 900px) {
+      .qi-hero { padding: 24px 20px 22px; }
+      .qi-hero .qi-title { font-size: 1.46rem; }
+      .qi-sub { font-size: 0.86rem; }
+      .qi-name { font-size: 0.98rem; }
+      .qi-desc { font-size: 0.73rem; }
+      .qi-price-amount { font-size: 1.04rem; }
+    }
+    @media (max-width: 359px) {
+      .qi-hero .qi-title { font-size: 1.12rem; }
+      .qi-body { padding: 9px 9px 11px; }
+      .qi-name { font-size: 0.84rem; }
     }
 
     .s1-group + .s1-group { margin-top: 16px; }
@@ -1444,52 +1569,326 @@
       background: #C9D6EA; color: #fff; box-shadow: none; cursor: progress; transform: none;
     }
 
-    /* ── 4단계 접수 완료 화면 ─────────────────── */
+    /* ── 4단계 접수 완료 화면 (딥네이비 #0B2559 + 골드 #C7A15A 고급형) ── */
     .s1-done {
-      padding: 6px 0 2px; text-align: center;
+      --qd-navy: #0B2559;
+      --qd-navy-deep: #071A40;
+      --qd-gold: #C7A15A;
+      --qd-gold-light: #E9D2A2;
+      --qd-gold-deep: #9C7734;
+      --qd-warm: #F3F2EE;
+      --qd-ink: #111827;
+      --qd-muted: #5B6475;
+      --qd-line: #E8E4DB;
+      display: grid; gap: 12px; text-align: left;
+      padding: 4px 0 14px;
       animation: s1doneIn .34s cubic-bezier(.4, 0, .2, 1);
     }
     .s1-done[hidden] { display: none; }
     @keyframes s1doneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .s1-done { animation: none; } }
-    .s1-done-check {
-      width: 62px; height: 62px; margin: 4px auto 12px;
-      display: grid; place-items: center;
-      border-radius: 50%; font-size: 1.7rem;
-      background: #ECFAF2; border: 1px solid #BFEBD2;
-      box-shadow: 0 8px 20px rgba(14, 159, 92, 0.16);
+
+    /* 히어로 */
+    .qd-hero {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 26px 16px 22px; border-radius: 22px;
+      background:
+        radial-gradient(120% 90% at 88% 0%, rgba(199,161,90,0.32) 0%, rgba(199,161,90,0) 54%),
+        radial-gradient(110% 90% at 0% 100%, rgba(56,108,208,0.32) 0%, rgba(56,108,208,0) 58%),
+        linear-gradient(160deg, #10306F 0%, #0B2559 48%, #071A40 100%);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(7, 26, 64, 0.26);
     }
-    .s1-done-title {
-      margin: 0 0 6px; font-size: 1.22rem; font-weight: 800;
-      letter-spacing: -0.03em; color: var(--navy); line-height: 1.35;
+    .qd-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
     }
-    .s1-done-sub {
-      margin: 0 auto 16px; max-width: 34em;
-      font-size: 0.82rem; font-weight: 600; color: var(--muted); line-height: 1.6;
-      word-break: keep-all;
+    .qd-hero > * { position: relative; }
+    .qd-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+    .qd-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px 5px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(233,210,162,0.5);
+      color: #F4E3BE; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     }
-    .s1-done-sub strong { color: var(--navy); font-weight: 800; }
-    .s1-done-list {
-      margin: 0 0 4px; display: grid; gap: 1px;
-      background: var(--border); border: 1px solid var(--border);
-      border-radius: 14px; overflow: hidden; text-align: left;
+    .qd-badge-no { padding-left: 12px; }
+    .qd-badge-check {
+      width: 20px; height: 20px; border-radius: 50%; flex: none;
+      display: inline-grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.68rem; font-weight: 900; line-height: 1;
+      animation: qdCheckPop .55s cubic-bezier(.34,1.56,.64,1) both;
     }
-    .s1-done-list > div {
-      display: grid; grid-template-columns: 76px 1fr; gap: 10px;
-      padding: 11px 14px; background: #fff; align-items: baseline;
+    @keyframes qdCheckPop {
+      0% { transform: scale(0.2); opacity: 0; box-shadow: 0 0 0 0 rgba(199,161,90,0.55); }
+      60% { transform: scale(1.14); opacity: 1; box-shadow: 0 0 0 8px rgba(199,161,90,0); }
+      100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(199,161,90,0); }
     }
-    .s1-done-list dt { font-size: 0.75rem; font-weight: 800; color: var(--muted); }
-    .s1-done-list dd {
+    @media (prefers-reduced-motion: reduce) { .qd-badge-check { animation: none; } }
+    .qd-badge-sep { opacity: 0.5; }
+    .qd-badge b { color: #fff; letter-spacing: 0.03em; font-weight: 800; }
+    .s1-done .qd-title {
+      margin: 14px 0 8px;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.42; color: #fff; word-break: keep-all;
+    }
+    .qd-title span { color: var(--qd-gold-light); }
+    .qd-sub {
+      margin: 0 auto; max-width: 30em;
+      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.84);
+      line-height: 1.68; word-break: keep-all;
+    }
+    .qd-sub strong {
+      display: inline-block; padding: 1px 7px; margin: 0 1px; border-radius: 6px;
+      background: rgba(199,161,90,0.26); color: #F8E6C0; font-weight: 800;
+    }
+    .qd-hero-tel {
+      margin: 9px 0 0; font-size: 0.74rem; font-weight: 600;
+      color: rgba(255,255,255,0.68); font-variant-numeric: tabular-nums;
+    }
+    .qd-hero-tel b { color: #F8E6C0; font-weight: 800; margin-left: 3px; }
+
+    /* 공통 카드 */
+    .qd-card {
+      background: #fff; border: 1px solid var(--qd-line); border-radius: 20px;
+      padding: 16px 15px; box-shadow: 0 10px 26px rgba(11,37,89,0.06);
+    }
+    .qd-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .qd-card-ico {
+      width: 28px; height: 28px; border-radius: 9px; flex: none;
+      display: inline-grid; place-items: center;
+      background: var(--qd-warm); font-size: 0.88rem;
+    }
+    .qd-card-head h4 {
+      margin: 0; font-size: 0.97rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--qd-navy);
+    }
+    .qd-chip {
+      margin-left: auto; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.01em;
+      background: var(--qd-warm); color: var(--qd-muted); border: 1px solid var(--qd-line);
+      font-variant-numeric: tabular-nums;
+    }
+    .qd-chip-gold { background: #FBF4E4; color: var(--qd-gold-deep); border-color: #EADFC4; }
+
+    /* 내 신청 요약 */
+    .qd-art {
+      position: relative; overflow: hidden; margin: 0 0 12px;
+      aspect-ratio: 5 / 4; border-radius: 16px;
+      background: linear-gradient(100deg, #CFC8C5 0%, #E5DEDA 100%);
+      border: 1px solid #E4DDD8;
+    }
+    .qd-art img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block;
+    }
+    .qd-art img.is-swap { animation: qdSwap .32s ease; }
+    @keyframes qdSwap { from { opacity: 0.35; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .qd-art img.is-swap { animation: none; } }
+    .qd-rows {
+      margin: 0; display: grid; border: 1px solid var(--qd-line);
+      border-radius: 14px; overflow: hidden; background: #fff;
+    }
+    .qd-rows > div {
+      display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: baseline;
+      padding: 11px 14px; border-top: 1px solid var(--qd-line);
+    }
+    .qd-rows > div:first-child { border-top: 0; }
+    .qd-rows dt { font-size: 0.73rem; font-weight: 800; color: var(--qd-muted); }
+    .qd-rows dd {
       margin: 0; font-size: 0.87rem; font-weight: 700;
-      letter-spacing: -0.015em; word-break: break-word;
+      color: var(--qd-ink); letter-spacing: -0.015em; word-break: break-word;
     }
-    .s1-done-list #s1DoneNo { font-variant-numeric: tabular-nums; color: var(--navy); }
-    .s1-done-note {
-      margin: 10px 0 0; font-size: 0.73rem; font-weight: 600; color: var(--muted); line-height: 1.55;
+    .qd-rows .qd-row-price { background: linear-gradient(180deg, #FCFAF5 0%, #FAF5EA 100%); }
+    .qd-rows .qd-row-price dt { color: var(--qd-gold-deep); }
+    .qd-rows .qd-row-price dd { font-size: 1.06rem; font-weight: 800; color: var(--qd-navy); }
+    .qd-rows #s1DoneTel, .qd-rows #s1DoneNo { font-variant-numeric: tabular-nums; }
+    .qd-rows .qd-row-basis dd { font-size: 0.78rem; font-weight: 600; color: #4A5A74; line-height: 1.5; }
+    .qd-note {
+      margin: 10px 0 0; padding: 9px 11px; border-radius: 10px;
+      background: #FEF7EC; border: 1px solid #F0DFC0;
+      font-size: 0.72rem; font-weight: 600; color: #8A6420; line-height: 1.55;
     }
-    .s1-done-note[hidden] { display: none; }
-    .s1-done .s1-actions { margin-top: 16px; }
-    .s1-done .s1-hint { margin-top: 10px; text-align: center; }
+
+    /* 타임라인 */
+    .qd-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+    .qd-step {
+      position: relative; display: grid; grid-template-columns: 30px 1fr;
+      gap: 12px; padding-bottom: 16px;
+    }
+    .qd-step:last-child { padding-bottom: 0; }
+    .qd-step:not(:last-child)::before {
+      content: ''; position: absolute; left: 14px; top: 30px; bottom: 0;
+      width: 2px; margin-left: -1px; border-radius: 2px;
+      background: repeating-linear-gradient(180deg, #D9E1EE 0 5px, transparent 5px 10px);
+    }
+    .qd-step-num {
+      position: relative; z-index: 1;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      background: #F2F5FA; color: #6B7A93; border: 1.5px solid #DCE3EF;
+    }
+    .qd-step.is-active .qd-step-num {
+      background: linear-gradient(180deg, #16408F 0%, #0B2559 100%);
+      color: #fff; border-color: #0B2559;
+      box-shadow: 0 0 0 4px rgba(199,161,90,0.20), 0 6px 14px rgba(11,37,89,0.26);
+    }
+    .qd-step-body { min-width: 0; padding-top: 3px; }
+    .qd-step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .qd-step-top strong {
+      font-size: 0.86rem; font-weight: 800; letter-spacing: -0.02em; color: #55657E;
+    }
+    .qd-step.is-active .qd-step-top strong { font-size: 0.93rem; color: var(--qd-navy); }
+    .qd-step p {
+      margin: 4px 0 0; font-size: 0.75rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.6; word-break: keep-all;
+    }
+    .qd-step.is-active p { color: #36476A; }
+    .qd-pill {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.63rem; font-weight: 800; letter-spacing: 0.01em;
+    }
+    .qd-pill-gold {
+      background: linear-gradient(180deg, #FCF3DF 0%, #F7E8C7 100%);
+      color: var(--qd-gold-deep); border: 1px solid #EBD8AF;
+    }
+    .qd-step-manager {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 8px; padding: 8px 10px 8px 8px; border-radius: 14px;
+      background: var(--qd-warm); border: 1px solid #E9E4DA;
+    }
+    .qd-step-manager img {
+      width: 58px; height: 58px; flex: none; border-radius: 11px;
+      object-fit: cover; background: #E7E0DA; border: 1px solid #E2D6BE;
+    }
+    .qd-mgr-txt { min-width: 0; }
+    .qd-mgr-txt b {
+      display: block; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: -0.015em; color: var(--qd-navy);
+    }
+    .qd-mgr-txt span {
+      display: block; margin-top: 2px; font-size: 0.71rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55; word-break: keep-all;
+    }
+
+    /* 시공 전·후 슬라이더 */
+    .qd-ba {
+      --p: 0.5;
+      position: relative; overflow: hidden; aspect-ratio: 5 / 4;
+      border-radius: 16px; border: 1px solid #E4DDD8;
+      background: linear-gradient(100deg, #CFC8C5 0%, #E5DEDA 100%);
+      touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    }
+    .qd-ba:focus-within { outline: 3px solid rgba(199,161,90,0.75); outline-offset: 2px; }
+    .qd-ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block; pointer-events: none;
+    }
+    .qd-ba-before { clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+    .qd-ba-tag {
+      position: absolute; top: 10px; z-index: 2; pointer-events: none;
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qd-ba-tag-before { left: 10px; background: rgba(17,24,39,0.64); color: #fff; }
+    .qd-ba-tag-after { right: 10px; background: rgba(199,161,90,0.94); color: #241a06; }
+    .qd-ba-handle {
+      position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
+      left: calc(22px + var(--p) * (100% - 44px));
+      width: 2px; margin-left: -1px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 0 0 1px rgba(11,37,89,0.16), 0 0 14px rgba(0,0,0,0.28);
+    }
+    .qd-ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.9rem; font-weight: 900; line-height: 1;
+      box-shadow: 0 6px 16px rgba(7,26,64,0.35), 0 0 0 3px rgba(255,255,255,0.92);
+    }
+    .qd-ba-range {
+      position: absolute; inset: 0; z-index: 4;
+      width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+      opacity: 0; cursor: ew-resize; background: transparent;
+      -webkit-appearance: none; appearance: none;
+    }
+    .qd-ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 44px; height: 100%;
+    }
+    .qd-ba-range::-moz-range-thumb { width: 44px; height: 100%; border: 0; }
+    .qd-ba-cap {
+      margin: 9px 2px 0; font-size: 0.72rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55; word-break: keep-all;
+    }
+
+    /* 방문 전 체크리스트 */
+    .qd-checks { display: grid; gap: 8px; }
+    .qd-check {
+      width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 13px;
+      border: 1px solid var(--qd-line); background: #FAFAF7;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: -0.015em; color: var(--qd-ink); cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+    .qd-check:hover { border-color: #D8C9A8; }
+    .qd-check:active { transform: scale(0.99); }
+    .qd-check:focus-visible { outline: 3px solid rgba(199,161,90,0.6); outline-offset: 2px; }
+    .qd-check-box {
+      width: 22px; height: 22px; flex: none; border-radius: 7px;
+      display: grid; place-items: center;
+      border: 1.5px solid #C9D2DF; background: #fff; color: transparent;
+      font-size: 0.7rem; font-weight: 900; line-height: 1;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .qd-check-txt { flex: 1; min-width: 0; line-height: 1.45; word-break: keep-all; }
+    .qd-check.is-on { background: #FBF6EA; border-color: #E2CC9C; color: var(--qd-navy); }
+    .qd-check.is-on .qd-check-box {
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      border-color: #C7A15A; color: #0B2559;
+    }
+    .qd-check-sub {
+      margin: 9px 2px 0; font-size: 0.71rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55;
+    }
+
+    /* 하단 버튼 */
+    .qd-actions { display: grid; gap: 9px; margin-top: 2px; }
+    .qd-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 12px; border-radius: 14px;
+      font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em;
+      cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .qd-btn:active { transform: scale(0.985); }
+    .qd-btn:focus-visible { outline: 3px solid rgba(199,161,90,0.6); outline-offset: 2px; }
+    .qd-btn-again {
+      background: #fff; color: var(--qd-navy); border: 1.5px solid #D3DCEA;
+      box-shadow: 0 6px 16px rgba(11,37,89,0.06);
+    }
+    .qd-btn-again:hover { background: #F7F9FD; }
+    .qd-btn-call {
+      background: linear-gradient(180deg, #E3C586 0%, #C7A15A 100%);
+      color: #241a06; border: 0;
+      box-shadow: 0 10px 22px rgba(199,161,90,0.34);
+    }
+    .qd-btn-call:hover { filter: brightness(1.02); }
+    .qd-hint { margin: 2px 0 0; text-align: center; font-size: 0.75rem; color: var(--qd-muted); line-height: 1.55; }
+    .qd-hint a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; color: var(--qd-navy); }
+
+    @media (max-width: 359px) {
+      .s1-done .qd-title { font-size: 1.14rem; }
+      .qd-rows > div { grid-template-columns: 66px 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1630,9 +2029,14 @@
             <div class="s1-body">
               <!-- 1단계 -->
               <div class="s1-step" data-step="1">
-                <h3>어떤 설치를 도와드릴까요?</h3>
-                <p class="s1-sub">품목을 하나만 골라 주세요. 30초면 끝, 마지막 단계에서 예상 견적까지 한 번에 나옵니다.</p>
-                <div class="opt-grid" id="s1Items" role="group" aria-label="설치 품목"></div>
+                <div class="qi-wrap">
+                  <div class="qi-hero">
+                    <div class="qi-badge"><span class="qi-badge-step" aria-hidden="true">1</span><span>자동 견적 첫 단계</span><span class="qi-badge-sep" aria-hidden="true">·</span><b>품목 선택</b></div>
+                    <h3 class="qi-title">어떤 가전을 <span>설치하시나요?</span></h3>
+                    <p class="qi-sub">원하는 품목을 누르면 <strong>예상 금액</strong>과 <strong>진행 절차</strong>를 바로 확인할 수 있어요.</p>
+                  </div>
+                  <div class="qi-grid" id="s1Items" role="group" aria-label="설치 품목"></div>
+                </div>
               </div>
 
               <!-- 2단계 -->
@@ -1729,22 +2133,124 @@
 
                 <!-- ② 접수 완료 화면 -->
                 <div class="s1-done" id="s1Done" hidden aria-live="polite">
-                  <div class="s1-done-check" aria-hidden="true">✅</div>
-                  <h3 class="s1-done-title">견적 문의가 접수되었습니다!</h3>
-                  <p class="s1-done-sub">담당 기사가 내용을 확인한 뒤 <strong id="s1DonePhone">연락처</strong>로 연락드리겠습니다.</p>
-                  <dl class="s1-done-list">
-                    <div><dt>접수번호</dt><dd id="s1DoneNo">-</dd></div>
-                    <div><dt>품목</dt><dd id="s1DoneItem">-</dd></div>
-                    <div><dt>예상 견적</dt><dd id="s1DonePrice">-</dd></div>
-                    <div><dt>방문 지역</dt><dd id="s1DoneArea">-</dd></div>
-                    <div><dt>연락처</dt><dd id="s1DoneTel">-</dd></div>
-                  </dl>
-                  <p class="s1-done-note" id="s1DoneNote" hidden></p>
-                  <div class="s1-actions">
-                    <button class="btn btn-primary span2" type="button" id="s1Again">다른 품목 추가 견적 내기</button>
-                    <a class="btn btn-outline span2" id="s1DoneCall" href="tel:01030932007">📞 바로 통화하기</a>
+
+                  <!-- 히어로 -->
+                  <div class="qd-hero">
+                    <div class="qd-badges">
+                      <div class="qd-badge"><span class="qd-badge-check" aria-hidden="true">✓</span><span>접수 완료</span><span class="qd-badge-sep" aria-hidden="true">·</span><b>당일 순차 연락</b></div>
+                      <div class="qd-badge qd-badge-no"><span>접수번호</span><span class="qd-badge-sep" aria-hidden="true">·</span><b id="s1DoneNo">-</b></div>
+                    </div>
+                    <h3 class="qd-title">견적 신청을 잘 받았어요.<br /><span>명장프로가 바로 확인합니다.</span></h3>
+                    <p class="qd-sub">담당 기사가 현장 조건을 검토한 뒤 <strong>당일 순차 연락</strong>으로 정확히 안내드릴게요.</p>
+                    <p class="qd-hero-tel">안내 번호 <b id="s1DonePhone">-</b></p>
                   </div>
-                  <p class="s1-hint">급한 문의는 010-3093-2007로 바로 전화 주셔도 됩니다.</p>
+
+                  <!-- 내 신청 요약 -->
+                  <section class="qd-card qd-summary" aria-labelledby="qdSummaryTitle">
+                    <div class="qd-card-head">
+                      <span class="qd-card-ico" aria-hidden="true">🧾</span>
+                      <h4 id="qdSummaryTitle">내 신청 요약</h4>
+                      <span class="qd-chip qd-chip-gold">접수 완료</span>
+                    </div>
+                    <div class="qd-art" id="s1DoneArt" data-art="tv">
+                      <img id="s1DoneArtImg" src="photos/quote-done-tv-after.webp" alt="무타공 TV 아트월 시공 3D 일러스트" width="960" height="960" decoding="async" />
+                    </div>
+                    <dl class="qd-rows">
+                      <div><dt>품목</dt><dd id="s1DoneItem">-</dd></div>
+                      <div id="s1DoneRowName" hidden><dt>고객명</dt><dd id="s1DoneName">-</dd></div>
+                      <div id="s1DoneRowCond" hidden><dt>세부 조건</dt><dd id="s1DoneCond">-</dd></div>
+                      <div class="qd-row-price"><dt>예상 견적</dt><dd id="s1DonePrice">-</dd></div>
+                      <div class="qd-row-basis" id="s1DoneRowBasis" hidden><dt>견적 기준</dt><dd id="s1DoneBasis">-</dd></div>
+                      <div><dt>방문 지역</dt><dd id="s1DoneArea">-</dd></div>
+                      <div id="s1DoneRowWhen" hidden><dt>희망 일정</dt><dd id="s1DoneWhen">-</dd></div>
+                      <div><dt>연락처</dt><dd id="s1DoneTel">-</dd></div>
+                      <div id="s1DoneRowPhotos" hidden><dt>설치환경 사진</dt><dd id="s1DonePhotos">-</dd></div>
+                    </dl>
+                    <p class="qd-note" id="s1DoneNote" hidden></p>
+                  </section>
+
+                  <!-- 앞으로 이렇게 진행돼요 -->
+                  <section class="qd-card qd-flow" aria-labelledby="qdFlowTitle">
+                    <div class="qd-card-head">
+                      <span class="qd-card-ico" aria-hidden="true">🛠️</span>
+                      <h4 id="qdFlowTitle">앞으로 이렇게 진행돼요</h4>
+                    </div>
+                    <ol class="qd-steps">
+                      <li class="qd-step is-active">
+                        <span class="qd-step-num" aria-hidden="true">1</span>
+                        <div class="qd-step-body">
+                          <div class="qd-step-top"><strong>견적 접수 완료</strong><span class="qd-pill qd-pill-gold">고객님 할 일 없음</span></div>
+                          <p>접수 내용을 명장프로가 바로 확인하고 담당 기사에게 전달했어요.</p>
+                        </div>
+                      </li>
+                      <li class="qd-step">
+                        <span class="qd-step-num" aria-hidden="true">2</span>
+                        <div class="qd-step-body">
+                          <div class="qd-step-top"><strong>벽면·설치 환경 체크</strong></div>
+                          <p id="s1DoneStep2">벽면 재질(콘크리트·타일·가벽)과 콘센트 위치를 사진으로 미리 확인해요.</p>
+                        </div>
+                      </li>
+                      <li class="qd-step">
+                        <span class="qd-step-num" aria-hidden="true">3</span>
+                        <div class="qd-step-body">
+                          <div class="qd-step-top"><strong>현직 전문 팀장 배정</strong></div>
+                          <div class="qd-step-manager">
+                            <img src="photos/quote-done-manager.webp" alt="현직 전문 팀장 배정 배지" width="58" height="58" loading="lazy" decoding="async" />
+                            <div class="qd-mgr-txt">
+                              <b>삼성 · LG · 하이마트 현직 기사</b>
+                              <span>삼성·LG·하이마트 현직 전문 기사가 직접 방문 일정을 확정해요.</span>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="qd-step">
+                        <span class="qd-step-num" aria-hidden="true">4</span>
+                        <div class="qd-step-body">
+                          <div class="qd-step-top"><strong>수평계 칼각 시공 완료</strong></div>
+                          <p>수평계로 수평을 맞추고, 배선 정리까지 깔끔하게 마무리해요.</p>
+                        </div>
+                      </li>
+                    </ol>
+                  </section>
+
+                  <!-- 시공 전·후 비교 -->
+                  <section class="qd-card qd-ba-card" aria-labelledby="qdBaTitle">
+                    <div class="qd-card-head">
+                      <span class="qd-card-ico" aria-hidden="true">🪄</span>
+                      <h4 id="qdBaTitle">시공 전 · 후 비교</h4>
+                      <span class="qd-chip">← 밀어서 비교 →</span>
+                    </div>
+                    <div class="qd-ba" id="s1DoneBa" style="--p: 0.5">
+                      <img class="qd-ba-img qd-ba-after" src="photos/quote-done-tv-after.webp" alt="무타공 TV 아트월 시공 후" width="960" height="960" loading="lazy" decoding="async" />
+                      <img class="qd-ba-img qd-ba-before" src="photos/quote-done-tv-before.webp" alt="무타공 TV 시공 전 (전선·셋톱·멀티탭 노출)" width="960" height="960" loading="lazy" decoding="async" />
+                      <span class="qd-ba-tag qd-ba-tag-before">BEFORE</span>
+                      <span class="qd-ba-tag qd-ba-tag-after">AFTER</span>
+                      <span class="qd-ba-handle" aria-hidden="true"><span class="qd-ba-knob">⇄</span></span>
+                      <input class="qd-ba-range" id="s1DoneBaRange" type="range" min="0" max="100" step="1" value="50" aria-label="TV 시공 전·후 비교 슬라이더" />
+                    </div>
+                    <p class="qd-ba-cap">왼쪽은 시공 전(전선·셋톱·멀티탭 노출), 오른쪽은 무타공 시공 후 모습이에요. 슬라이더를 좌우로 밀어 비교해 보세요.</p>
+                  </section>
+
+                  <!-- 방문 전 10초 체크리스트 -->
+                  <section class="qd-card qd-check-card" aria-labelledby="qdCheckTitle">
+                    <div class="qd-card-head">
+                      <span class="qd-card-ico" aria-hidden="true">✅</span>
+                      <h4 id="qdCheckTitle">방문 전 10초 체크리스트</h4>
+                      <span class="qd-chip" id="s1DoneCheckCount">0 / 2</span>
+                    </div>
+                    <div class="qd-checks" id="s1DoneChecks">
+                      <button type="button" class="qd-check" aria-pressed="false"><span class="qd-check-box" aria-hidden="true">✓</span><span class="qd-check-txt">설치할 벽면·콘센트 사진 미리 찍어두기</span></button>
+                      <button type="button" class="qd-check" aria-pressed="false"><span class="qd-check-box" aria-hidden="true">✓</span><span class="qd-check-txt">아파트 단지 주차·엘리베이터 위치 확인</span></button>
+                    </div>
+                    <p class="qd-check-sub">눌러서 체크해 두시면 시공 당일 진행이 더 빨라져요.</p>
+                  </section>
+
+                  <!-- 하단 버튼 -->
+                  <div class="qd-actions">
+                    <button type="button" class="qd-btn qd-btn-again" id="s1Again">다른 품목 추가 견적 내기</button>
+                    <a class="qd-btn qd-btn-call" id="s1DoneCall" href="tel:01030932007">📞 바로 통화하기</a>
+                  </div>
+                  <p class="qd-hint">급한 문의는 <a href="tel:01030932007">010-3093-2007</a>로 바로 전화 주셔도 됩니다.</p>
                 </div>
               </div>
             </div>
@@ -2776,6 +3282,23 @@
   var elDoneTel = document.getElementById('s1DoneTel');
   var elDonePhone = document.getElementById('s1DonePhone');
   var elDoneNote = document.getElementById('s1DoneNote');
+  var elDoneName = document.getElementById('s1DoneName');
+  var elDoneCond = document.getElementById('s1DoneCond');
+  var elDoneBasis = document.getElementById('s1DoneBasis');
+  var elDoneWhen = document.getElementById('s1DoneWhen');
+  var elDonePhotos = document.getElementById('s1DonePhotos');
+  var elDoneRowName = document.getElementById('s1DoneRowName');
+  var elDoneRowCond = document.getElementById('s1DoneRowCond');
+  var elDoneRowBasis = document.getElementById('s1DoneRowBasis');
+  var elDoneRowWhen = document.getElementById('s1DoneRowWhen');
+  var elDoneRowPhotos = document.getElementById('s1DoneRowPhotos');
+  var elDoneArt = document.getElementById('s1DoneArt');
+  var elDoneArtImg = document.getElementById('s1DoneArtImg');
+  var elDoneStep2 = document.getElementById('s1DoneStep2');
+  var elDoneBa = document.getElementById('s1DoneBa');
+  var elDoneBaRange = document.getElementById('s1DoneBaRange');
+  var elDoneChecks = document.getElementById('s1DoneChecks');
+  var elDoneCheckCount = document.getElementById('s1DoneCheckCount');
   var elAgain = document.getElementById('s1Again');
   var elNav = document.getElementById('s1Nav');
   var elPhone = document.getElementById('s1Phone');
@@ -3132,12 +3655,54 @@
     return lines.join('\n');
   }
 
+  /* 1단계 품목 카드 — 3D 디오라마 이미지 · 딥네이비(#0B2559) + 골드(#C7A15A)
+     금액은 위 단가표(TV 65" 이하 70,000원 / 무타공 중앙단자 65" 이하 210,000원 /
+     통돌이 50,000·드럼 70,000·직렬 110,000 / 냉장고 650L 이하·김치냉장고 300L 이하 50,000원) 기준 */
+  var S1_CARD = {
+    tv: {
+      img: 'photos/quote-item-tv-drill.webp', alt: '벽걸이 TV 타공 설치 3D 일러스트',
+      desc: '콘크리트·타일·가벽 타공 설치', price: '70,000원',
+      note: '65인치 이하 설치비 기준 · 브라켓·선 숨김 별도'
+    },
+    notap: {
+      img: 'photos/quote-done-tv-after.webp', alt: '무타공 TV 아트월 시공 3D 일러스트',
+      desc: '벽 손상 없이 시공 · 선 숨김 포함', price: '210,000원',
+      note: '중앙단자 기본형 · 65인치 이하 · 선 숨김 포함'
+    },
+    wash: {
+      img: 'photos/quote-done-washer.webp', alt: '세탁기·건조기 직렬 설치 3D 일러스트',
+      desc: '단독 · 직렬 설치', price: '50,000원',
+      note: '통돌이 1대 기준 · 드럼 70,000원 · 직렬 110,000원'
+    },
+    fridge: {
+      img: 'photos/quote-done-fridge.webp', alt: '빌트인 냉장고 설치 3D 일러스트',
+      desc: '냉장고 · 김치냉장고', price: '50,000원',
+      note: '냉장고 650L 이하 · 김치냉장고 300L 이하'
+    }
+  };
+
   function renderS1Items() {
     if (!elItems) return;
     elItems.innerHTML = Object.keys(S1_ITEMS).map(function (k) {
       var it = S1_ITEMS[k];
-      return '<button class="opt' + (s1.item === k ? ' is-on' : '') + '" type="button" data-item="' + k + '">'
-        + '<strong>' + esc(it.label) + '</strong><small>' + esc(it.desc) + '</small></button>';
+      var cd = S1_CARD[k];
+      var on = s1.item === k;
+      return '<button class="qi-card' + (on ? ' is-on' : '') + '" type="button" data-item="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span class="qi-thumb">'
+        + '<img src="' + cd.img + '" alt="' + esc(cd.alt) + '" width="960" height="960" decoding="async" />'
+        + '<span class="qi-check" aria-hidden="true">✓</span>'
+        + '</span>'
+        + '<span class="qi-body">'
+        + '<strong class="qi-name">' + esc(it.label) + '</strong>'
+        + '<span class="qi-desc">' + esc(cd.desc) + '</span>'
+        + '<span class="qi-price">'
+        + '<span class="qi-price-label">기본</span>'
+        + '<span class="qi-price-amount">' + esc(cd.price) + '</span>'
+        + '<span class="qi-price-tilde">~</span>'
+        + '<span class="qi-price-note">' + esc(cd.note) + '</span>'
+        + '</span>'
+        + '</span>'
+        + '</button>';
     }).join('');
   }
 
@@ -3516,6 +4081,82 @@
     });
   }
 
+  /* ══════════════════════════════════════════
+     접수 완료 화면 — 품목별 3D 히어로 · 현장 체크 안내 · 전후 슬라이더 · 체크리스트
+     ══════════════════════════════════════════ */
+  var S1_DONE_ART = {
+    tv: {
+      src: 'photos/quote-item-tv-drill.webp', alt: '벽걸이 TV 타공 설치 3D 일러스트',
+      step2: '벽면 재질(콘크리트·타일·가벽)과 콘센트 위치를 사진으로 미리 확인해요.'
+    },
+    notap: {
+      src: 'photos/quote-done-tv-after.webp', alt: '무타공 TV 아트월 시공 3D 일러스트',
+      step2: '벽면 재질(타일·대리석·석고보드)과 중앙 콘센트 위치를 사진으로 미리 확인해요.'
+    },
+    wash: {
+      src: 'photos/quote-done-washer.webp', alt: '세탁기·건조기 직렬 설치 3D 일러스트',
+      step2: '급수·배수 호스 위치와 문 폭, 엘리베이터 반입 동선을 미리 확인해요.'
+    },
+    fridge: {
+      src: 'photos/quote-done-fridge.webp', alt: '빌트인 냉장고 설치 3D 일러스트',
+      step2: '문 통과 폭과 설치 자리 콘센트를 확인하고 양중 필요 여부를 판단해요.'
+    }
+  };
+
+  function renderS1DoneArt() {
+    var art = S1_DONE_ART[s1.item] || S1_DONE_ART.notap;
+    if (elDoneArtImg) {
+      if (elDoneArtImg.getAttribute('src') !== art.src) {
+        elDoneArtImg.setAttribute('src', art.src);
+        elDoneArtImg.classList.remove('is-swap');
+        void elDoneArtImg.offsetWidth;
+        elDoneArtImg.classList.add('is-swap');
+      }
+      elDoneArtImg.setAttribute('alt', art.alt);
+    }
+    if (elDoneArt) elDoneArt.setAttribute('data-art', s1.item || 'notap');
+    if (elDoneStep2) elDoneStep2.textContent = art.step2;
+  }
+
+  /* 완료 화면 요약 카드 — 고객이 고른 세부 조건 한 줄 */
+  function s1DoneCondText() {
+    var out = s1CondList();
+    if (s1.item === 'notap') out.push('선 숨김 포함');
+    if ((s1.item === 'tv' || s1.item === 'notap') && s1.picks.bracket) out.push(bracketShort(s1.picks.bracket));
+    if (s1.item === 'tv' && wireNeedsCheck(s1.picks.wire)) out.push('선·기기 숨김: ' + s1.picks.wire);
+    if ((s1.item === 'tv' || s1.item === 'notap') && extraPickedList().length) out.push('추가 거치: ' + extraSummaryText());
+    if (ladderPicked()) out.push('양중: ' + ladderText(s1.picks.ladder));
+    return out.join(' · ');
+  }
+
+  /* 완료 화면 · 시공 전/후 비교 슬라이더 */
+  function setDoneBa(pct) {
+    pct = Math.max(0, Math.min(100, isFinite(Number(pct)) ? Number(pct) : 50));
+    if (elDoneBa) elDoneBa.style.setProperty('--p', (pct / 100).toFixed(3));
+    if (elDoneBaRange) elDoneBaRange.setAttribute('aria-valuetext', '시공 전 ' + Math.round(pct) + '% · 시공 후 ' + Math.round(100 - pct) + '%');
+  }
+
+  /* 완료 화면 · 방문 전 10초 체크리스트 */
+  function syncDoneChecks() {
+    if (!elDoneChecks || !elDoneCheckCount) return;
+    var all = [].slice.call(elDoneChecks.querySelectorAll('.qd-check'));
+    var on = 0;
+    all.forEach(function (b) {
+      var isOn = b.classList.contains('is-on');
+      if (isOn) on += 1;
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+    elDoneCheckCount.textContent = on + ' / ' + all.length;
+  }
+
+  function resetDoneWidgets() {
+    if (elDoneChecks) {
+      [].slice.call(elDoneChecks.querySelectorAll('.qd-check')).forEach(function (b) { b.classList.remove('is-on'); });
+    }
+    syncDoneChecks();
+    if (elDoneBaRange) { elDoneBaRange.value = 50; setDoneBa(50); }
+  }
+
   function showDone(row, urls) {
     s1Sending = false;
     if (elDoneNo) elDoneNo.textContent = row.id;
@@ -3524,6 +4165,32 @@
     if (elDoneArea) elDoneArea.textContent = row.area || '-';
     if (elDoneTel) elDoneTel.textContent = row.customer_phone;
     if (elDonePhone) elDonePhone.textContent = row.customer_phone;
+
+    /* 신청 요약 — 고객명 · 세부 조건 · 견적 기준 · 희망 일정 · 설치환경 사진 */
+    var doneName = row.customer_name || '';
+    if (elDoneName) elDoneName.textContent = doneName || '-';
+    if (elDoneRowName) elDoneRowName.hidden = !doneName;
+
+    var doneCond = s1DoneCondText();
+    if (elDoneCond) elDoneCond.textContent = doneCond || '-';
+    if (elDoneRowCond) elDoneRowCond.hidden = !doneCond;
+
+    var est = s1Estimate();
+    var doneBasis = est && est.basis ? est.basis : '';
+    if (elDoneBasis) elDoneBasis.textContent = doneBasis || '-';
+    if (elDoneRowBasis) elDoneRowBasis.hidden = !doneBasis;
+
+    var doneWhen = row.preferred_date || '';
+    if (elDoneWhen) elDoneWhen.textContent = doneWhen || '-';
+    if (elDoneRowWhen) elDoneRowWhen.hidden = !doneWhen;
+
+    var donePhotoN = urls ? urls.length : 0;
+    if (elDonePhotos) elDonePhotos.textContent = donePhotoN + '장 첨부됨 · 담당 기사에게 전달';
+    if (elDoneRowPhotos) elDoneRowPhotos.hidden = !donePhotoN;
+
+    /* 품목별 3D 히어로 이미지 · 타임라인 현장 체크 안내 */
+    renderS1DoneArt();
+
     if (elDoneNote) {
       var missed = s1.photos.length - (urls ? urls.length : 0);
       elDoneNote.hidden = !(missed > 0);
@@ -3549,6 +4216,7 @@
     s1.picks = {};
     s1.cur = 1;
     clearS1Photos();
+    resetDoneWidgets();
     renderS1Items();
     renderS1Groups();
     renderS1Step();
@@ -3701,6 +4369,22 @@
     /* ── 4단계 · 견적 문의 접수 / 다른 품목 추가 ── */
     if (elSubmit) elSubmit.addEventListener('click', submitInquiry);
     if (elAgain) elAgain.addEventListener('click', resetAfterSubmit);
+  }
+
+  /* ── 완료 화면 · 시공 전·후 슬라이더 / 방문 전 체크리스트 ── */
+  if (elDoneBaRange) {
+    elDoneBaRange.addEventListener('input', function () { setDoneBa(elDoneBaRange.value); });
+    elDoneBaRange.addEventListener('change', function () { setDoneBa(elDoneBaRange.value); });
+    setDoneBa(elDoneBaRange.value);
+  }
+  if (elDoneChecks) {
+    elDoneChecks.addEventListener('click', function (e) {
+      var b = e.target.closest('.qd-check');
+      if (!b) return;
+      b.classList.toggle('is-on');
+      syncDoneChecks();
+    });
+    syncDoneChecks();
   }
 
   /* ══════════════════════════════════════════
