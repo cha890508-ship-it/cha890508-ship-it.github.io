@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>명장프로 · 견적 접수 완료 화면 베타 미리보기</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#0B2559" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../../favicon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: #111827; line-height: 1.5;
+      background:
+        radial-gradient(120% 60% at 50% 0%, #0B2559 0%, rgba(11,37,89,0) 46%),
+        #F3F2EE;
+      padding-bottom: 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* 베타 상단 띠 */
+    .beta-bar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px; min-height: 40px;
+      background: rgba(7, 26, 64, 0.92);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: rgba(255,255,255,0.88); font-size: 0.72rem; font-weight: 700; letter-spacing: -0.01em;
+      border-bottom: 1px solid rgba(199,161,90,0.35);
+    }
+    .beta-tag {
+      flex: none; padding: 2px 7px; border-radius: 999px;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
+    }
+    .beta-bar .beta-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .beta-bar a {
+      flex: none; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3); font-size: 0.68rem; font-weight: 800; color: #fff;
+    }
+
+    .stage { width: 100%; max-width: 560px; margin: 0 auto; padding: 16px 14px 0; }
+
+    /* ══ 견적 완료 화면 (딥네이비 #0B2559 + 골드 #C7A15A) ══ */
+    .s1-done {
+      --qd-navy: #0B2559;
+      --qd-navy-deep: #071A40;
+      --qd-gold: #C7A15A;
+      --qd-gold-light: #E9D2A2;
+      --qd-gold-deep: #9C7734;
+      --qd-warm: #F3F2EE;
+      --qd-ink: #111827;
+      --qd-muted: #5B6475;
+      --qd-line: #E8E4DB;
+      display: grid; gap: 12px; text-align: left;
+      animation: s1doneIn .34s cubic-bezier(.4, 0, .2, 1);
+    }
+    @keyframes s1doneIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .s1-done { animation: none; } }
+
+    /* 히어로 */
+    .qd-hero {
+      position: relative; overflow: hidden; text-align: center;
+      padding: 26px 16px 24px; border-radius: 22px;
+      background:
+        radial-gradient(120% 90% at 88% 0%, rgba(199,161,90,0.32) 0%, rgba(199,161,90,0) 54%),
+        radial-gradient(110% 90% at 0% 100%, rgba(56,108,208,0.32) 0%, rgba(56,108,208,0) 58%),
+        linear-gradient(160deg, #10306F 0%, #0B2559 48%, #071A40 100%);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(7, 26, 64, 0.26);
+    }
+    .qd-hero::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 14px 14px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 72%);
+    }
+    .qd-hero > * { position: relative; }
+    .qd-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px 5px 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(233,210,162,0.5);
+      color: #F4E3BE; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qd-badge-check {
+      width: 20px; height: 20px; border-radius: 50%; flex: none;
+      display: inline-grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.68rem; font-weight: 900; line-height: 1;
+    }
+    .qd-badge-sep { opacity: 0.5; }
+    .qd-badge b { color: #fff; letter-spacing: 0.03em; font-weight: 800; }
+    .qd-title {
+      margin: 14px 0 8px;
+      font-size: 1.3rem; font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.42; color: #fff; word-break: keep-all;
+    }
+    .qd-title span { color: var(--qd-gold-light); }
+    .qd-sub {
+      margin: 0 auto; max-width: 30em;
+      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.84);
+      line-height: 1.68; word-break: keep-all;
+    }
+    .qd-sub strong {
+      display: inline-block; padding: 1px 7px; margin: 0 1px; border-radius: 6px;
+      background: rgba(199,161,90,0.26); color: #F8E6C0; font-weight: 800;
+    }
+
+    /* 품목 전환 (베타 테스트용) */
+    .qd-switch {
+      padding: 11px 12px 12px; border-radius: 16px;
+      background: rgba(255,255,255,0.82);
+      border: 1px dashed #D8C08E;
+      box-shadow: 0 4px 14px rgba(11,37,89,0.05);
+    }
+    .qd-switch-label {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+      font-size: 0.72rem; font-weight: 800; color: #8A6420; letter-spacing: -0.01em;
+    }
+    .qd-switch-label em {
+      font-style: normal; padding: 1px 6px; border-radius: 999px;
+      background: #F7E8C7; border: 1px solid #EBD8AF; color: var(--qd-gold-deep); font-size: 0.6rem;
+    }
+    .qd-switch-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .qd-switch-btn {
+      flex: 1 1 auto; min-width: 0; white-space: nowrap;
+      padding: 9px 10px; border-radius: 11px; cursor: pointer;
+      border: 1px solid #E1DCD1; background: #fff; color: #4A5A74;
+      font-size: 0.76rem; font-weight: 800; letter-spacing: -0.02em;
+      transition: background .15s ease, color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+    }
+    .qd-switch-btn:active { transform: scale(0.98); }
+    .qd-switch-btn.is-on {
+      background: linear-gradient(180deg, #16408F 0%, #0B2559 100%);
+      border-color: #0B2559; color: #fff;
+      box-shadow: 0 6px 14px rgba(11,37,89,0.24);
+    }
+    .qd-switch-btn:focus-visible { outline: 3px solid rgba(199,161,90,0.6); outline-offset: 2px; }
+
+    /* 공통 카드 */
+    .qd-card {
+      background: #fff; border: 1px solid var(--qd-line); border-radius: 20px;
+      padding: 16px 15px; box-shadow: 0 10px 26px rgba(11,37,89,0.06);
+    }
+    .qd-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .qd-card-ico {
+      width: 28px; height: 28px; border-radius: 9px; flex: none;
+      display: inline-grid; place-items: center;
+      background: var(--qd-warm); font-size: 0.88rem;
+    }
+    .qd-card-head h4 {
+      margin: 0; font-size: 0.97rem; font-weight: 800;
+      letter-spacing: -0.03em; color: var(--qd-navy);
+    }
+    .qd-chip {
+      margin-left: auto; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.01em;
+      background: var(--qd-warm); color: var(--qd-muted); border: 1px solid var(--qd-line);
+      font-variant-numeric: tabular-nums;
+    }
+    .qd-chip-gold { background: #FBF4E4; color: var(--qd-gold-deep); border-color: #EADFC4; }
+
+    /* 내 신청 요약 */
+    .qd-art {
+      position: relative; overflow: hidden; margin: 0 0 12px;
+      aspect-ratio: 5 / 4; border-radius: 16px;
+      background: linear-gradient(100deg, #CFC8C5 0%, #E5DEDA 100%);
+      border: 1px solid #E4DDD8;
+    }
+    .qd-art img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block;
+    }
+    .qd-art img.is-swap { animation: qdSwap .32s ease; }
+    @keyframes qdSwap { from { opacity: 0.35; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .qd-art img.is-swap { animation: none; } }
+    .qd-rows {
+      margin: 0; display: grid; border: 1px solid var(--qd-line);
+      border-radius: 14px; overflow: hidden; background: #fff;
+    }
+    .qd-rows > div {
+      display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: baseline;
+      padding: 11px 14px; border-top: 1px solid var(--qd-line);
+    }
+    .qd-rows > div:first-child { border-top: 0; }
+    .qd-rows dt { font-size: 0.73rem; font-weight: 800; color: var(--qd-muted); }
+    .qd-rows dd {
+      margin: 0; font-size: 0.87rem; font-weight: 700;
+      color: var(--qd-ink); letter-spacing: -0.015em; word-break: break-word;
+    }
+    .qd-rows .qd-row-price { background: linear-gradient(180deg, #FCFAF5 0%, #FAF5EA 100%); }
+    .qd-rows .qd-row-price dt { color: var(--qd-gold-deep); }
+    .qd-rows .qd-row-price dd { font-size: 1.06rem; font-weight: 800; color: var(--qd-navy); }
+    .qd-rows #sumTel, .qd-rows #sumNo { font-variant-numeric: tabular-nums; }
+    .qd-rows .qd-row-basis dd { font-size: 0.78rem; font-weight: 600; color: #4A5A74; line-height: 1.5; }
+    .qd-note {
+      margin: 10px 0 0; padding: 9px 11px; border-radius: 10px;
+      background: #FEF7EC; border: 1px solid #F0DFC0;
+      font-size: 0.72rem; font-weight: 600; color: #8A6420; line-height: 1.55;
+    }
+
+    /* 타임라인 */
+    .qd-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+    .qd-step {
+      position: relative; display: grid; grid-template-columns: 30px 1fr;
+      gap: 12px; padding-bottom: 16px;
+    }
+    .qd-step:last-child { padding-bottom: 0; }
+    .qd-step:not(:last-child)::before {
+      content: ''; position: absolute; left: 14px; top: 30px; bottom: 0;
+      width: 2px; margin-left: -1px; border-radius: 2px;
+      background: repeating-linear-gradient(180deg, #D9E1EE 0 5px, transparent 5px 10px);
+    }
+    .qd-step-num {
+      position: relative; z-index: 1;
+      width: 30px; height: 30px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums;
+      background: #F2F5FA; color: #6B7A93; border: 1.5px solid #DCE3EF;
+    }
+    .qd-step.is-active .qd-step-num {
+      background: linear-gradient(180deg, #16408F 0%, #0B2559 100%);
+      color: #fff; border-color: #0B2559;
+      box-shadow: 0 0 0 4px rgba(199,161,90,0.20), 0 6px 14px rgba(11,37,89,0.26);
+    }
+    .qd-step-body { min-width: 0; padding-top: 3px; }
+    .qd-step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .qd-step-top strong {
+      font-size: 0.86rem; font-weight: 800; letter-spacing: -0.02em; color: #55657E;
+    }
+    .qd-step.is-active .qd-step-top strong { font-size: 0.93rem; color: var(--qd-navy); }
+    .qd-step p {
+      margin: 4px 0 0; font-size: 0.75rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.6; word-break: keep-all;
+    }
+    .qd-step.is-active p { color: #36476A; }
+    .qd-pill {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.63rem; font-weight: 800; letter-spacing: 0.01em;
+    }
+    .qd-pill-gold {
+      background: linear-gradient(180deg, #FCF3DF 0%, #F7E8C7 100%);
+      color: var(--qd-gold-deep); border: 1px solid #EBD8AF;
+    }
+    .qd-step-manager {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 8px; padding: 8px 10px 8px 8px; border-radius: 14px;
+      background: var(--qd-warm); border: 1px solid #E9E4DA;
+    }
+    .qd-step-manager img {
+      width: 58px; height: 58px; flex: none; border-radius: 11px;
+      object-fit: cover; background: #E7E0DA; border: 1px solid #E2D6BE;
+    }
+    .qd-mgr-txt { min-width: 0; }
+    .qd-mgr-txt b {
+      display: block; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: -0.015em; color: var(--qd-navy);
+    }
+    .qd-mgr-txt span {
+      display: block; margin-top: 2px; font-size: 0.71rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55; word-break: keep-all;
+    }
+
+    /* 시공 전·후 슬라이더 */
+    .qd-ba {
+      --p: 0.5;
+      position: relative; overflow: hidden; aspect-ratio: 5 / 4;
+      border-radius: 16px; border: 1px solid #E4DDD8;
+      background: linear-gradient(100deg, #CFC8C5 0%, #E5DEDA 100%);
+      touch-action: pan-y; user-select: none; -webkit-user-select: none;
+    }
+    .qd-ba:focus-within { outline: 3px solid rgba(199,161,90,0.75); outline-offset: 2px; }
+    .qd-ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; display: block; pointer-events: none;
+    }
+    .qd-ba-before { clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+    .qd-ba-tag {
+      position: absolute; top: 10px; z-index: 2; pointer-events: none;
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em;
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .qd-ba-tag-before { left: 10px; background: rgba(17,24,39,0.64); color: #fff; }
+    .qd-ba-tag-after { right: 10px; background: rgba(199,161,90,0.94); color: #241a06; }
+    .qd-ba-handle {
+      position: absolute; top: 0; bottom: 0; z-index: 3; pointer-events: none;
+      left: calc(22px + var(--p) * (100% - 44px));
+      width: 2px; margin-left: -1px;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 0 0 1px rgba(11,37,89,0.16), 0 0 14px rgba(0,0,0,0.28);
+    }
+    .qd-ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      color: #0B2559; font-size: 0.9rem; font-weight: 900; line-height: 1;
+      box-shadow: 0 6px 16px rgba(7,26,64,0.35), 0 0 0 3px rgba(255,255,255,0.92);
+    }
+    .qd-ba-range {
+      position: absolute; inset: 0; z-index: 4;
+      width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+      opacity: 0; cursor: ew-resize; background: transparent;
+      -webkit-appearance: none; appearance: none;
+    }
+    .qd-ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 44px; height: 100%;
+    }
+    .qd-ba-range::-moz-range-thumb { width: 44px; height: 100%; border: 0; }
+    .qd-ba-cap {
+      margin: 9px 2px 0; font-size: 0.72rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55; word-break: keep-all;
+    }
+
+    /* 방문 전 체크리스트 */
+    .qd-checks { display: grid; gap: 8px; }
+    .qd-check {
+      width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+      padding: 11px 12px; border-radius: 13px;
+      border: 1px solid var(--qd-line); background: #FAFAF7;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: -0.015em; color: var(--qd-ink); cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+    .qd-check:hover { border-color: #D8C9A8; }
+    .qd-check:active { transform: scale(0.99); }
+    .qd-check:focus-visible { outline: 3px solid rgba(199,161,90,0.6); outline-offset: 2px; }
+    .qd-check-box {
+      width: 22px; height: 22px; flex: none; border-radius: 7px;
+      display: grid; place-items: center;
+      border: 1.5px solid #C9D2DF; background: #fff; color: transparent;
+      font-size: 0.7rem; font-weight: 900; line-height: 1;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .qd-check-txt { flex: 1; min-width: 0; line-height: 1.45; word-break: keep-all; }
+    .qd-check.is-on { background: #FBF6EA; border-color: #E2CC9C; color: var(--qd-navy); }
+    .qd-check.is-on .qd-check-box {
+      background: linear-gradient(180deg, #EDD6A6 0%, #C7A15A 100%);
+      border-color: #C7A15A; color: #0B2559;
+    }
+    .qd-check-sub {
+      margin: 9px 2px 0; font-size: 0.71rem; font-weight: 500;
+      color: var(--qd-muted); line-height: 1.55;
+    }
+
+    /* 하단 버튼 */
+    .qd-actions { display: grid; gap: 9px; margin-top: 2px; }
+    .qd-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 12px; border-radius: 14px;
+      font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em;
+      cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .qd-btn:active { transform: scale(0.985); }
+    .qd-btn:focus-visible { outline: 3px solid rgba(199,161,90,0.6); outline-offset: 2px; }
+    .qd-btn-again {
+      background: #fff; color: var(--qd-navy); border: 1.5px solid #D3DCEA;
+      box-shadow: 0 6px 16px rgba(11,37,89,0.06);
+    }
+    .qd-btn-again:hover { background: #F7F9FD; }
+    .qd-btn-call {
+      background: linear-gradient(180deg, #E3C586 0%, #C7A15A 100%);
+      color: #241a06; border: 0;
+      box-shadow: 0 10px 22px rgba(199,161,90,0.34);
+    }
+    .qd-btn-call:hover { filter: brightness(1.02); }
+    .qd-hint { margin: 2px 0 0; text-align: center; font-size: 0.75rem; color: var(--qd-muted); line-height: 1.55; }
+    .qd-hint a { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; color: var(--qd-navy); }
+
+    .beta-foot {
+      margin: 16px 4px 0; text-align: center;
+      font-size: 0.69rem; font-weight: 500; color: #7A8394; line-height: 1.6; word-break: keep-all;
+    }
+    .beta-foot a { color: var(--qd-navy); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* 토스트 */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+      z-index: 90; max-width: calc(100vw - 32px);
+      padding: 11px 16px; border-radius: 999px;
+      background: linear-gradient(180deg, #D9B371 0%, #C7A15A 100%);
+      color: #241a06; font-size: 0.8rem; font-weight: 800; letter-spacing: -0.01em;
+      box-shadow: 0 14px 30px rgba(6,22,52,0.34);
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      text-align: center;
+    }
+    .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+    @media (max-width: 359px) {
+      .qd-title { font-size: 1.14rem; }
+      .qd-switch-btn { flex: 1 1 100%; }
+      .qd-rows > div { grid-template-columns: 66px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="beta-bar">
+  <span class="beta-tag">BETA</span>
+  <span class="beta-txt">견적 접수 완료 화면 · 1안 (딥네이비 + 골드) 미리보기</span>
+  <a href="https://mjpro.kr">mjpro.kr ↗</a>
+</div>
+
+<main class="stage">
+  <div class="s1-done" id="s1Done">
+
+    <!-- 히어로 -->
+    <div class="qd-hero">
+      <div class="qd-badge"><span class="qd-badge-check" aria-hidden="true">✓</span><span>접수 완료</span><span class="qd-badge-sep" aria-hidden="true">·</span><b id="sumNo">Q261219-8A2F</b></div>
+      <h3 class="qd-title">견적 신청을 잘 받았어요.<br /><span>명장프로가 바로 확인합니다.</span></h3>
+      <p class="qd-sub">담당 기사가 현장 조건을 검토한 뒤 <strong>당일 순차 연락</strong>으로 정확히 안내드릴게요.</p>
+    </div>
+
+    <!-- 품목 전환 테스트 (베타 전용) -->
+    <div class="qd-switch">
+      <div class="qd-switch-label"><span aria-hidden="true">👀</span> 품목 바꿔보기 <em>베타 테스트</em></div>
+      <div class="qd-switch-btns" role="tablist" aria-label="품목별 화면 전환 테스트">
+        <button type="button" role="tab" class="qd-switch-btn is-on" data-art="tv" aria-selected="true">TV 무타공</button>
+        <button type="button" role="tab" class="qd-switch-btn" data-art="washer" aria-selected="false">세탁·건조 직렬</button>
+        <button type="button" role="tab" class="qd-switch-btn" data-art="fridge" aria-selected="false">냉장고 빌트인</button>
+      </div>
+    </div>
+
+    <!-- 내 신청 요약 -->
+    <section class="qd-card qd-summary" aria-labelledby="qdSummaryTitle">
+      <div class="qd-card-head">
+        <span class="qd-card-ico" aria-hidden="true">🧾</span>
+        <h4 id="qdSummaryTitle">내 신청 요약</h4>
+        <span class="qd-chip qd-chip-gold">접수 완료</span>
+      </div>
+      <div class="qd-art" id="qdArt" data-art="tv">
+        <img id="qdArtImg" src="../../photos/quote-done-tv-after.webp" alt="무타공 TV 아트월 시공 일러스트" width="960" height="960" decoding="async" />
+      </div>
+      <dl class="qd-rows">
+        <div><dt>품목</dt><dd id="sumItem">무타공 TV</dd></div>
+        <div class="qd-row-price"><dt>예상 견적</dt><dd id="sumPrice">210,000원</dd></div>
+        <div class="qd-row-basis"><dt>견적 기준</dt><dd id="sumBasis">중앙단자 기본형 · 65인치 이하 · 선 숨김 포함</dd></div>
+        <div><dt>방문 지역</dt><dd id="sumArea">서울 노원구</dd></div>
+        <div><dt>연락처</dt><dd id="sumTel">010-2345-6789</dd></div>
+      </dl>
+    </section>
+
+    <!-- 앞으로 이렇게 진행돼요 -->
+    <section class="qd-card qd-flow" aria-labelledby="qdFlowTitle">
+      <div class="qd-card-head">
+        <span class="qd-card-ico" aria-hidden="true">🛠️</span>
+        <h4 id="qdFlowTitle">앞으로 이렇게 진행돼요</h4>
+      </div>
+      <ol class="qd-steps">
+        <li class="qd-step is-active">
+          <span class="qd-step-num" aria-hidden="true">1</span>
+          <div class="qd-step-body">
+            <div class="qd-step-top"><strong>견적 접수 완료</strong><span class="qd-pill qd-pill-gold">고객님 할 일 없음</span></div>
+            <p>접수 내용을 명장프로가 바로 확인하고 담당 기사에게 전달했어요.</p>
+          </div>
+        </li>
+        <li class="qd-step">
+          <span class="qd-step-num" aria-hidden="true">2</span>
+          <div class="qd-step-body">
+            <div class="qd-step-top"><strong>벽면·설치 환경 체크</strong></div>
+            <p id="step2Desc">벽면 재질(콘크리트·석고보드)과 콘센트 위치를 사진으로 미리 확인해요.</p>
+          </div>
+        </li>
+        <li class="qd-step">
+          <span class="qd-step-num" aria-hidden="true">3</span>
+          <div class="qd-step-body">
+            <div class="qd-step-top"><strong>현직 전문 팀장 배정</strong></div>
+            <div class="qd-step-manager">
+              <img src="../../photos/quote-done-manager.webp" alt="현직 전문 팀장 배정 배지" width="58" height="58" loading="lazy" decoding="async" />
+              <div class="qd-mgr-txt">
+                <b>삼성 · LG · 하이마트 현직 기사</b>
+                <span>삼성·LG·하이마트 현직 전문 기사가 직접 방문 일정을 확정해요.</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="qd-step">
+          <span class="qd-step-num" aria-hidden="true">4</span>
+          <div class="qd-step-body">
+            <div class="qd-step-top"><strong>수평계 칼각 시공 완료</strong></div>
+            <p>수평계로 수평을 맞추고, 배선 정리까지 깔끔하게 마무리해요.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 시공 전·후 비교 -->
+    <section class="qd-card qd-ba-card" aria-labelledby="qdBaTitle">
+      <div class="qd-card-head">
+        <span class="qd-card-ico" aria-hidden="true">🪄</span>
+        <h4 id="qdBaTitle">시공 전 · 후 비교</h4>
+        <span class="qd-chip">← 밀어서 비교 →</span>
+      </div>
+      <div class="qd-ba" id="qdBa" style="--p: 0.5">
+        <img class="qd-ba-img qd-ba-after" src="../../photos/quote-done-tv-after.webp" alt="무타공 TV 아트월 시공 후" width="960" height="960" loading="lazy" decoding="async" />
+        <img class="qd-ba-img qd-ba-before" src="../../photos/quote-done-tv-before.webp" alt="무타공 TV 시공 전 (전선·셋톱·멀티탭 노출)" width="960" height="960" loading="lazy" decoding="async" />
+        <span class="qd-ba-tag qd-ba-tag-before">BEFORE</span>
+        <span class="qd-ba-tag qd-ba-tag-after">AFTER</span>
+        <span class="qd-ba-handle" aria-hidden="true"><span class="qd-ba-knob">⇄</span></span>
+        <input class="qd-ba-range" id="qdBaRange" type="range" min="0" max="100" step="1" value="50" aria-label="TV 시공 전·후 비교 슬라이더" />
+      </div>
+      <p class="qd-ba-cap">왼쪽은 시공 전(전선·셋톱·멀티탭 노출), 오른쪽은 무타공 시공 후 모습이에요. 슬라이더를 좌우로 밀어 비교해 보세요.</p>
+    </section>
+
+    <!-- 방문 전 10초 체크리스트 -->
+    <section class="qd-card qd-check-card" aria-labelledby="qdCheckTitle">
+      <div class="qd-card-head">
+        <span class="qd-card-ico" aria-hidden="true">✅</span>
+        <h4 id="qdCheckTitle">방문 전 10초 체크리스트</h4>
+        <span class="qd-chip" id="checkCount">0 / 2</span>
+      </div>
+      <div class="qd-checks" id="qdChecks">
+        <button type="button" class="qd-check" aria-pressed="false"><span class="qd-check-box" aria-hidden="true">✓</span><span class="qd-check-txt">설치할 벽면·콘센트 사진 미리 찍어두기</span></button>
+        <button type="button" class="qd-check" aria-pressed="false"><span class="qd-check-box" aria-hidden="true">✓</span><span class="qd-check-txt">아파트 단지 주차·엘리베이터 위치 확인</span></button>
+      </div>
+      <p class="qd-check-sub">눌러서 체크해 두시면 시공 당일 진행이 더 빨라져요.</p>
+    </section>
+
+    <!-- 하단 버튼 -->
+    <div class="qd-actions">
+      <button type="button" class="qd-btn qd-btn-again" id="betaAgain">다른 품목 견적</button>
+      <a class="qd-btn qd-btn-call" id="betaCall" href="tel:01030932007">📞 바로 통화하기</a>
+    </div>
+    <p class="qd-hint">급한 문의는 <a href="tel:01030932007">010-3093-2007</a>로 바로 전화 주셔도 됩니다.</p>
+  </div>
+
+  <p class="beta-foot">※ 베타 미리보기 페이지입니다. 실제 <a href="https://mjpro.kr/#quote">mjpro.kr 견적 화면</a>에 적용하기 전 시안이며, 여기서 누른 내용은 저장되지 않습니다.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 품목별 일러스트·요약 데이터 — 실제 홈페이지 단가표 기준 */
+  var ART = {
+    tv: {
+      src: '../../photos/quote-done-tv-after.webp',
+      alt: '무타공 TV 아트월 시공 일러스트',
+      item: '무타공 TV',
+      price: '210,000원',
+      basis: '중앙단자 기본형 · 65인치 이하 · 선 숨김 포함',
+      step2: '벽면 재질(콘크리트·석고보드)과 콘센트 위치를 사진으로 미리 확인해요.'
+    },
+    washer: {
+      src: '../../photos/quote-done-washer.webp',
+      alt: '세탁기·건조기 직렬 설치 일러스트',
+      item: '세탁기·건조기',
+      price: '110,000원',
+      basis: '세탁기+건조기 직렬 · 신규 설치',
+      step2: '급수·배수 호스 위치와 문 폭, 엘리베이터 반입 동선을 미리 확인해요.'
+    },
+    fridge: {
+      src: '../../photos/quote-done-fridge.webp',
+      alt: '빌트인 냉장고 설치 일러스트',
+      item: '냉장고·기타 가전',
+      price: '50,000원',
+      basis: '냉장고 650L 이하 · 신규 방문 설치',
+      step2: '문 통과 폭과 설치 자리 콘센트를 확인하고 양중 필요 여부를 판단해요.'
+    }
+  };
+
+  var elArt = document.getElementById('qdArt');
+  var elArtImg = document.getElementById('qdArtImg');
+  var elItem = document.getElementById('sumItem');
+  var elPrice = document.getElementById('sumPrice');
+  var elBasis = document.getElementById('sumBasis');
+  var elStep2 = document.getElementById('step2Desc');
+  var tabs = [].slice.call(document.querySelectorAll('.qd-switch-btn'));
+
+  function setArt(key) {
+    var art = ART[key] || ART.tv;
+    if (elArtImg.getAttribute('src') !== art.src) {
+      elArtImg.setAttribute('src', art.src);
+      elArtImg.classList.remove('is-swap');
+      void elArtImg.offsetWidth;
+      elArtImg.classList.add('is-swap');
+    }
+    elArtImg.setAttribute('alt', art.alt);
+    elItem.textContent = art.item;
+    elPrice.textContent = art.price;
+    elBasis.textContent = art.basis;
+    elStep2.textContent = art.step2;
+    elArt.setAttribute('data-art', key);
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-art') === key;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setArt(t.getAttribute('data-art')); });
+  });
+
+  /* Before / After 슬라이더 */
+  var elBa = document.getElementById('qdBa');
+  var elRange = document.getElementById('qdBaRange');
+  function setBa(pct) {
+    pct = Math.max(0, Math.min(100, isFinite(Number(pct)) ? Number(pct) : 50));
+    elBa.style.setProperty('--p', (pct / 100).toFixed(3));
+    elRange.setAttribute('aria-valuetext', '시공 전 ' + Math.round(pct) + '% · 시공 후 ' + Math.round(100 - pct) + '%');
+  }
+  if (elRange) {
+    elRange.addEventListener('input', function () { setBa(elRange.value); });
+    elRange.addEventListener('change', function () { setBa(elRange.value); });
+    setBa(elRange.value);
+  }
+
+  /* 체크리스트 */
+  var elChecks = document.getElementById('qdChecks');
+  var elCount = document.getElementById('checkCount');
+  function syncChecks() {
+    var all = [].slice.call(elChecks.querySelectorAll('.qd-check'));
+    var on = 0;
+    all.forEach(function (b) {
+      var isOn = b.classList.contains('is-on');
+      if (isOn) on += 1;
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+    elCount.textContent = on + ' / ' + all.length;
+  }
+  elChecks.addEventListener('click', function (e) {
+    var b = e.target.closest('.qd-check');
+    if (!b) return;
+    b.classList.toggle('is-on');
+    syncChecks();
+  });
+  syncChecks();
+
+  /* 토스트 */
+  var elToast = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { elToast.classList.remove('is-on'); }, 2400);
+  }
+  var elAgain = document.getElementById('betaAgain');
+  if (elAgain) {
+    elAgain.addEventListener('click', function () {
+      toast('베타 미리보기예요 · 실제 화면에서는 견적 1단계로 돌아갑니다');
+    });
+  }
+})();
+</script>
+</body>
+</html>
