@@ -1,0 +1,17 @@
+{
+  "name": "명장프로 테스트 모드 검색기",
+  "short_name": "테스트모드",
+  "description": "LG·삼성 가전 테스트 모드(Test Mode) 진입 방법 검색기",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/testmode/",
+  "scope": "/testmode/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#F6F7F9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

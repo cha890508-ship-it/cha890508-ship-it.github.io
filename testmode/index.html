@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="명장프로 가전 설치 기사용 테스트 모드(Test Mode) 진입 방법 검색기. LG·삼성 세탁기·건조기·냉장고·식기세척기·스타일러·안마의자 진입 버튼과 정상 완료 기준을 빠르게 검색합니다.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="테스트모드">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>테스트 모드 검색기 | 명장프로</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --fill-hover: #E7EAEE;
+  --text: #111214;
+  --quiet: #646A73;
+  --faint: #9AA0A8;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --lg: #15803D;
+  --lg-bg: #DCFCE7;
+  --lg-add: #B91C1C;
+  --lg-add-bg: #FEE2E2;
+  --ss: #1D4ED8;
+  --ss-bg: #DBEAFE;
+  --amber: #B45309;
+  --amber-bg: #FEF3C7;
+  --radius-card: 20px;
+  --radius-sm: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgb(255 255 255 / .08);
+    --fill-hover: rgb(255 255 255 / .13);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #787E8B;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --lg: #4ADE80;
+    --lg-bg: rgb(74 222 128 / .16);
+    --lg-add: #FCA5A5;
+    --lg-add-bg: rgb(248 113 113 / .16);
+    --ss: #93C5FD;
+    --ss-bg: rgb(96 165 250 / .16);
+    --amber: #FCD34D;
+    --amber-bg: rgb(251 191 36 / .16);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px calc(92px + env(safe-area-inset-bottom));
+}
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.count {
+  font-size: 13px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+.search-box input {
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  padding: 0 46px 0 46px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: box-shadow 140ms ease-out;
+}
+.search-box input::placeholder { color: var(--faint); }
+.search-box input:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.search-ico {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  color: var(--quiet);
+  pointer-events: none;
+}
+.clear-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--quiet);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.clear-btn.show { display: flex; }
+.clear-btn:active { transform: translateY(-50%) scale(.94); }
+
+.chips-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.chip-row::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.chip:active { transform: scale(.96); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.quick-hint {
+  font-size: 12px;
+  color: var(--quiet);
+  margin: 0 0 10px 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.hint-tag {
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.hint-tag:active { transform: scale(.95); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+.item {
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+.badge.lg { background: var(--lg-bg); color: var(--lg); }
+.badge.lg-add { background: var(--lg-add-bg); color: var(--lg-add); }
+.badge.ss { background: var(--ss-bg); color: var(--ss); }
+.badge.cat { background: var(--fill); color: var(--quiet); }
+.model {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.actions {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.ico-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.ico-btn:active { transform: scale(.93); }
+.ico-btn.pinned {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.method-box {
+  background: var(--fill);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.done-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.done-label {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.done-val {
+  font-weight: 700;
+  color: var(--text);
+  white-space: pre-line;
+}
+mark {
+  background: var(--amber-bg);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.empty {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--quiet);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.empty strong {
+  color: var(--text);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.footer-bar {
+  margin-top: 18px;
+  background: var(--card);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.45;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+  z-index: 20;
+  white-space: nowrap;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>테스트 모드 검색기</h1>
+    <div class="count" id="countText">전체 43건</div>
+  </header>
+
+  <div class="search-box">
+    <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+    <input id="q" type="search" placeholder="모델명, 제품, 버튼 검색 (예: F24, 워시타워, 5E)" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="clear-btn" id="clearBtn" aria-label="검색어 지우기">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="chips-wrap">
+    <div class="chip-row" id="brandChips"></div>
+    <div class="chip-row" id="catChips"></div>
+  </div>
+
+  <div class="quick-hint" id="quickHint">
+    <span>빠른 검색</span>
+    <button type="button" class="hint-tag" data-q="워시타워">워시타워</button>
+    <button type="button" class="hint-tag" data-q="RH16">RH16</button>
+    <button type="button" class="hint-tag" data-q="SC5">RX스타일러</button>
+    <button type="button" class="hint-tag" data-q="Smart Install">삼성 Smart Install</button>
+    <button type="button" class="hint-tag" data-q="5E">삼성 5E</button>
+  </div>
+
+  <div class="grid" id="list"></div>
+
+  <div class="footer-bar">
+    <span>추가 품목은 국내·해외 연식별 버튼명이 다를 수 있어요. 없는 모델은 명장프로 차진명 팀장님께 알려 주세요.</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+<script>
+const ITEMS = [
+  // LG 기존 원본 표 (34건)
+  { id:"lg-w-f9", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"F9***", method:"온수헹굼 + 물온도", done:"INSO" },
+  { id:"lg-w-fr9", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"FR9***", method:"물온도 + 건조", done:"INSO" },
+  { id:"lg-w-f12", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"F12*** ~ F24***", method:"헹굼 + 물온도", done:"INSO" },
+  { id:"lg-w-fx23", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"FX23*** ~ FX25***", method:"헹굼 + 물온도", done:"INSO" },
+  { id:"lg-w-fg", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"FG*****", method:"헹굼 + 물온도", done:"INSO" },
+  { id:"lg-w-fxc", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"FX*****C (디스플레이X)", method:"좌측 상단에서 하단 쓸어내리고 하단 두 칸 터치 (이전+확인)", done:"INSO" },
+  { id:"lg-w-t", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"일반", model:"T*****", method:"세탁 + 탈수", done:"INSO" },
+  { id:"lg-w-tr", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"일반", model:"TR****", method:"세탁 + 탈수", done:"INSO" },
+  { id:"lg-w-f2", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"미니워시", model:"F2**", method:"우측화살표(v) + 헹굼추가", done:"INSO" },
+  { id:"lg-w-f4", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"미니워시", model:"F4**", method:"우측화살표(v) + 헹굼추가", done:"INSO" },
+  { id:"lg-w-fx4", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"미니워시", model:"FX4**", method:"소량삶음 + 물온도", done:"INSO" },
+  { id:"lg-wt-fx", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"워시타워", model:"FX*******", method:"물온도 + 건조준비", done:"INSO" },
+  { id:"lg-wt-rd", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"워시타워", model:"RD******", method:"스팀리프레쉬(패딩리프레쉬) + 콘덴서케어", done:"INSO" },
+  { id:"lg-wt-fl", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"워시타워", model:"FL*******", method:"좌측 상단에서 하단 쓸어내리고 우측 상단 터치", done:"INS OK" },
+  { id:"lg-wt-rl", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"워시타워", model:"RL*******", method:"좌측 상단에서 하단 쓸어내리고 우측 상단 터치", done:"INS OK" },
+  { id:"lg-w-f5", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"꼬망스", model:"F5**", method:"헹굼 + 물온도", done:"INSO" },
+  { id:"lg-w-f8", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"꼬망스", model:"F8**", method:"헹굼 + 물온도", done:"INSO" },
+
+  { id:"lg-d-rh9", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RH9** ~ RH14**", method:"시간추가 + 시간줄임", done:"1 or 33~36" },
+  { id:"lg-d-rh16", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RH16**", method:"시간추가 + 시간줄임\n또는 구김방지(스팀) + 통살균(스팀통살균)", done:"1 or 33~36 / INSO" },
+  { id:"lg-d-rh17", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RH17** ~ RH19**", method:"구김방지 + 통살균", done:"INSO" },
+  { id:"lg-d-rd", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RD*****", method:"부가기능 + 다림질알림", done:"Complete" },
+  { id:"lg-d-rdc", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RD*****C (디스플레이X)", method:"좌측 상단에서 하단 쓸어내리고 하단 두 칸 터치 (이전+확인)", done:"Complete" },
+  { id:"lg-d-rg", brand:"LG", tag:"LG 원본", cls:"lg", cat:"건조기", sub:"건조기", model:"RG*****", method:"패딩리프레쉬 + 시간건조", done:"INSO" },
+
+  { id:"lg-s-s3", brand:"LG", tag:"LG 원본", cls:"lg", cat:"스타일러", sub:"스타일러", model:"S3***", method:"고급의류 + 섬세건조\n또는 스팀살균 + 다운로드코스", done:"INSO" },
+  { id:"lg-s-s5", brand:"LG", tag:"LG 원본", cls:"lg", cat:"스타일러", sub:"스타일러", model:"S5***", method:"고급의류 + 섬세건조\n또는 건조 + 스팀살균", done:"INSO" },
+  { id:"lg-s-sc5", brand:"LG", tag:"LG 원본", cls:"lg", cat:"스타일러", sub:"RX스타일러", model:"SC5*****", method:"좌측 상단에서 하단 쓸어내리고 우측 하단 구석 2회 터치", done:"INSO" },
+
+  { id:"lg-sh-ss4", brand:"LG", tag:"LG 원본", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케어", model:"SS4******", method:"좌측 상단에서 하단 쓸어내리고 우측 하단 구석 3회 터치", done:"저수위 센서 값 1" },
+  { id:"lg-sh-ss1", brand:"LG", tag:"LG 원본", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케이스", model:"SS1******", method:"전원 터치 후 1초 이내 턴테이블 + 조명키 눌러 LQC 모드 진입\n조명 버튼 5회, 조명 버튼 3회 (총 8회)", done:"Main Fan Motor 동작 여부(5회 터치)\n턴테이블 동작 여부(8회 터치)" },
+
+  { id:"lg-m-mh21", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"아르떼", model:"MH21**", method:"[자가진단] 온열 + 자동코스 동시에 3초 이상", done:"전원버튼 빨간색 LED 점등\n에러코드 없는 화면 (안마속도 LED 없어야 함)" },
+  { id:"lg-m-mh60", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"몰디브", model:"MH60/61*", method:"[자가진단] 몰디브 힐링 코스 시작 후 원위치+다리각도내림(v)+온열 3개 버튼 동시 누른 뒤 손을 떼고 퀵스타트 버튼 누름\n[수동진단] 동일하게 3개 버튼 동시 누른 뒤 손을 떼고 안마세기 조절 버튼 누름", done:"자가진단 후 에러코드 없는 화면" },
+  { id:"lg-m-mh65", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"파타야", model:"MH65/66/67**", method:"[자가진단] 전신코스 안마 시작 후 원위치+전신각도 세움+다리각도 내림 3개 버튼 동시 누른 뒤 손을 떼고 온열 버튼 누름\n[수동진단] 동일하게 3개 버튼 동시 누른 뒤 손을 떼고 일시정지 버튼 누름", done:"자가진단 후 에러코드 없는 화면" },
+  { id:"lg-m-mh81", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"시드니", model:"MH81**", method:"[자가진단] 전신코스 안마 시작 후 다리길이 줄임+전신각도 세움+다리각도 내림 버튼 누르고 온열 버튼 누름\n[수동진단] 동일하게 3개 버튼 누르고 일시정지 버튼 누름", done:"자가진단 후 에러코드 없는 화면" },
+  { id:"lg-m-mx70", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"타히티", model:"MX70/71*", method:"[자가진단] 전원 꺼진 상태에서 이전+홈+일시정지 3초 누른 뒤 손을 떼고 확인 버튼 누름\n[수동진단] 전원 꺼진 상태에서 이전+홈+퀵스타트 3초 누른 뒤 점검", done:"자가진단 후 모든 항목 흰색이면 정상" },
+  { id:"lg-m-mn10", brand:"LG", tag:"LG 원본", cls:"lg", cat:"안마의자", sub:"사이판", model:"MN10*", method:"롤링 → 주무르기 → 두드리기 → 에어 → 온열 각 부위 동작 확인\n*별도 자가진단 모드 없음", done:"전원 켠 후 자동 1번 코스 동작중인 사진" },
+
+  // LG 추가 품목 (4건)
+  { id:"lg-r-pcb", brand:"LG", tag:"LG 추가", cls:"lg-add", cat:"냉장고", sub:"강제운전·제상", model:"메인 PCB 모델", method:"후면 메인 PCB 커버 분리 → PCB의 TEST 버튼 눌러 진입\n· 1회: TEST 1 강제운전 (비프음 1회, 콤프·팬 확인)\n· 2회: TEST 2 제상 또는 댐퍼·밸브 (비프음 2회)\n· 3회: 3-3 강제제상 (비프음 3회, 저온일 때 히터 동작)", done:"비프음·디스플레이 확인 후 종료는 전원 코드 뺐다 재연결" },
+  { id:"lg-r-demo", brand:"LG", tag:"LG 추가", cls:"lg-add", cat:"냉장고", sub:"전시모드 해제", model:"디스플레이 모델 (데모 OFF)", method:"도어를 연 상태에서 아이스플러스 + 냉장 (일부 모델 냉동) 5초 이상 동시 누름", done:"OFF 해제 · 정상 온도 복귀" },
+  { id:"lg-dw-test", brand:"LG", tag:"LG 추가", cls:"lg-add", cat:"식기세척기", sub:"LQC / 테스트", model:"모델별 상이 (LQC)", method:"전원 + 시작 동시 입력 (또는 전원 + 자동 + 시작 / 구형 일부 강력+전원+예약, 전원+고온)\n시작 버튼 반복 눌러 단계 이동", done:"각 급수·배수·동작 점검 / 종료 시 전원 끄기" },
+  { id:"lg-dw-hard", brand:"LG", tag:"LG 추가", cls:"lg-add", cat:"식기세척기", sub:"경도레벨 설정", model:"국내 일반 모델", method:"전원 꺼진 상태에서 전원 + 부분세척 동시 누름 → 예약으로 레벨 선택 → 시작 저장", done:"설정 저장 후 자동 전원 OFF" },
+
+  // 삼성 추가 품목 (5건)
+  { id:"ss-w-si", brand:"삼성", tag:"삼성 추가", cls:"ss", cat:"세탁기", sub:"드럼 · 통돌이", model:"Smart Install (자가진단)", method:"세탁통 비우고 전원 켜기 → 예약 17H 설정 (SmartThings 연동 시 현재시각 +17시간)\n→ 시작/일시정지 3~5초 길게 눌러 AS 표시 → 시작 1회 더 누름\n*수동: AS에서 예약 버튼 / 진단코드: CR 진입 후 다이얼 회전", done:"자동 1~10단계 후 OK (또는 Ot)\n비정상 nG · 4C/5C/3C/dC" },
+  { id:"ss-d-si", brand:"삼성", tag:"삼성 추가", cls:"ss", cat:"건조기", sub:"Smart Install", model:"버튼형 · 스마트컨트롤", method:"드럼 비우고 전원 켜기\n→ 버튼형: 시간올림 + 온도 / 스마트컨트롤형: 옵션 + 온도 길게 → AS 표시\n→ 도어 열고 드럼 내부 습도 바 센서 터치 (0 → 1 확인) → 문 닫고 시작", done:"정상 완료 OT\n배기 막힘 HC / HC1" },
+  { id:"ss-r-test", brand:"삼성", tag:"삼성 추가", cls:"ss", cat:"냉장고", sub:"강제운전·제상", model:"모델별 상이 (FF/rd/Fd)", method:"파워냉동+냉장 (또는 냉동+조명 · 에너지절약+냉장 · 냉장+플렉스존) 8초 동시 누름\n→ 온도 표시 꺼지면 냉장 버튼으로 순환:\nFF(강제운전) → OF r → rd(냉장 제상) → Fd(전체 제상)", done:"코드 표시·냉기·팬 동작 확인\n종료는 전원 코드 재연결" },
+  { id:"ss-r-5e", brand:"삼성", tag:"삼성 추가", cls:"ss", cat:"냉장고", sub:"국내 5E 해제", model:"냉기 정상 시만 (지펠/심플)", method:"지펠 신형: 냉동실 + 잠금/풀림 10초\n지펠 구형: 파워냉동 + 파워냉장 10초\n심플형: 좌측(<) + 우측(>) 12초 (전시모드 진입 주의, 냉기 없으면 AS 접수)", done:"정상 복귀 · 냉기 순환 확인" },
+  { id:"ss-dw-si", brand:"삼성", tag:"삼성 추가", cls:"ss", cat:"식기세척기", sub:"Smart Install", model:"최신 · 구형", method:"전원 켜기 → 예약 17H 설정 → 고온세척(일부 시작) 7초 이상 길게 → AS 표시\n→ 시작 후 3.7초 내 문 닫기\n*구형 일부: 강력+섬세+전원 2초 (표준 버튼으로 단계 이동)", done:"정상 완료 Ot (0 time left)\n문 열림 dC / dC1" }
+];
+
+const BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
+const CATS = ["전체", "세탁기", "건조기", "냉장고", "스타일러", "식기세척기", "슈케어·슈케이스", "안마의자"];
+
+let state = {
+  q: "",
+  brand: "전체",
+  cat: "전체"
+};
+
+try {
+  const saved = sessionStorage.getItem("tm_filter");
+  if (saved) state = Object.assign(state, JSON.parse(saved));
+} catch (e) {}
+
+function saveSession() {
+  try { sessionStorage.setItem("tm_filter", JSON.stringify(state)); } catch (e) {}
+}
+
+function isPinned(id) {
+  try { return localStorage.getItem("pin:" + id) === "1"; } catch (e) { return false; }
+}
+
+function togglePin(id) {
+  try {
+    if (isPinned(id)) localStorage.removeItem("pin:" + id);
+    else localStorage.setItem("pin:" + id, "1");
+  } catch (e) {}
+  render();
+}
+
+function escHtml(s) {
+  return s.replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function highlight(text, q) {
+  const safe = escHtml(text);
+  if (!q) return safe;
+  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try {
+    return safe.replace(new RegExp("(" + escapedQ + ")", "gi"), "<mark>$1</mark>");
+  } catch (e) {
+    return safe;
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+function copyItem(item) {
+  const txt = `[${item.brand} ${item.cat} · ${item.sub}] ${item.model}\n진입: ${item.method}\n정상 완료: ${item.done}`;
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, txt.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(ok ? "문구를 복사했어요" : "내용을 길게 눌러 복사해 주세요");
+}
+
+function renderChips() {
+  const bWrap = document.getElementById("brandChips");
+  bWrap.innerHTML = "";
+  const pinCount = ITEMS.filter(x => isPinned(x.id)).length;
+  BRANDS.forEach(b => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (state.brand === b ? " active" : "");
+    btn.textContent = b === "즐겨찾기" && pinCount > 0 ? `즐겨찾기 ${pinCount}` : b;
+    btn.addEventListener("click", () => { state.brand = b; saveSession(); render(); });
+    bWrap.appendChild(btn);
+  });
+
+  const cWrap = document.getElementById("catChips");
+  cWrap.innerHTML = "";
+  CATS.forEach(c => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (state.cat === c ? " active" : "");
+    btn.textContent = c;
+    btn.addEventListener("click", () => { state.cat = c; saveSession(); render(); });
+    cWrap.appendChild(btn);
+  });
+}
+
+function matches(item, q) {
+  if (state.brand === "즐겨찾기" && !isPinned(item.id)) return false;
+  if (state.brand !== "전체" && state.brand !== "즐겨찾기" && item.brand !== state.brand) return false;
+  if (state.cat !== "전체" && item.cat !== state.cat) return false;
+  if (!q) return true;
+  const hay = [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.tag, item.cat, item.sub, item.model, item.method, item.done].join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+}
+
+function render() {
+  renderChips();
+  const q = state.q.trim();
+  const clearBtn = document.getElementById("clearBtn");
+  clearBtn.classList.toggle("show", q.length > 0);
+
+  let rows = ITEMS.filter(x => matches(x, q));
+  // Pinned float to top
+  rows.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
+
+  document.getElementById("countText").textContent = q || state.brand !== "전체" || state.cat !== "전체"
+    ? `${rows.length}건 / 전체 ${ITEMS.length}건`
+    : `전체 ${ITEMS.length}건`;
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  if (rows.length === 0) {
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.innerHTML = `<strong>검색 결과가 없어요</strong>다른 모델명(예: F24, RH16)이나 브랜드 필터를 풀어 보세요.`;
+    list.appendChild(div);
+    return;
+  }
+
+  const firstToken = q.split(/\s+/).filter(Boolean)[0] || "";
+
+  rows.forEach(item => {
+    const pinned = isPinned(item.id);
+    const el = document.createElement("article");
+    el.className = "item";
+    el.innerHTML = `
+      <div class="item-top">
+        <div style="min-width:0">
+          <div class="badges">
+            <span class="badge ${item.cls}">${escHtml(item.tag)}</span>
+            <span class="badge cat">${highlight(item.cat, firstToken)} · ${highlight(item.sub, firstToken)}</span>
+          </div>
+          <div class="model">${highlight(item.model, firstToken)}</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="ico-btn ${pinned ? "pinned" : ""}" data-act="pin" aria-label="즐겨찾기">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="${pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+          <button type="button" class="ico-btn" data-act="copy" aria-label="문구 복사">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="method-box">${highlight(item.method, firstToken)}</div>
+      <div class="done-row">
+        <span class="done-label">정상 완료</span>
+        <span class="done-val">${highlight(item.done, firstToken)}</span>
+      </div>
+    `;
+    el.querySelector('[data-act="pin"]').addEventListener("click", () => togglePin(item.id));
+    el.querySelector('[data-act="copy"]').addEventListener("click", () => copyItem(item));
+    list.appendChild(el);
+  });
+}
+
+const input = document.getElementById("q");
+input.value = state.q;
+input.addEventListener("input", e => {
+  state.q = e.target.value;
+  saveSession();
+  render();
+});
+document.getElementById("clearBtn").addEventListener("click", () => {
+  state.q = "";
+  input.value = "";
+  saveSession();
+  input.focus();
+  render();
+});
+document.querySelectorAll(".hint-tag").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const val = btn.dataset.q || "";
+    state.q = val;
+    state.brand = "전체";
+    state.cat = "전체";
+    input.value = val;
+    saveSession();
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
