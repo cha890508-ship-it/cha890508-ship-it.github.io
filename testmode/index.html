@@ -739,6 +739,105 @@ mark {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+.badge.plux { background: #EDE9FE; color: #6D28D9; }
+@media (prefers-color-scheme: dark) {
+  .badge.plux { background: rgb(167 139 250 / .18); color: #C4B5FD; }
+}
+/* Coupang/Samsung manual-style photo + dimension overlay */
+.photo-dim {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 10px 10px;
+  position: relative;
+  overflow: hidden;
+}
+.photo-dim-inner {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.photo-dim-inner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pd-w-front {
+  position: absolute;
+  top: 2px;
+  left: 6%;
+  width: 39%;
+  border-bottom: 1.5px solid #94A3B8;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0F172A;
+  padding-bottom: 2px;
+  line-height: 1.1;
+}
+.pd-w-side {
+  position: absolute;
+  top: 2px;
+  right: 5%;
+  width: 38%;
+  border-bottom: 1.5px solid #94A3B8;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0F172A;
+  padding-bottom: 2px;
+  line-height: 1.1;
+}
+.pd-h {
+  position: absolute;
+  top: 20%;
+  bottom: 14%;
+  left: 47%;
+  transform: translateX(-50%);
+  border-left: 1.5px solid #94A3B8;
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #0F172A;
+  white-space: nowrap;
+}
+.pd-h span {
+  background: rgb(255 255 255 / .92);
+  padding: 2px 3px;
+  border-radius: 4px;
+  line-height: 1.15;
+}
+.pd-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  margin-top: 4px;
+  letter-spacing: -0.01em;
+}
+.pd-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  justify-content: center;
+}
+.pd-extra {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1D4ED8;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
 </style>
 </head>
 <body>
@@ -753,7 +852,7 @@ mark {
           <div class="brand-sub">LG · 삼성 가전 설치 기사 전용 진단 도구</div>
         </div>
       </div>
-      <div class="ver-pill mono">PRO v3.0</div>
+      <div class="ver-pill mono">PRO v4.0</div>
     </div>
     <h1>현장 진단 가이드</h1>
     <div class="stats">
@@ -766,11 +865,11 @@ mark {
         <div class="stat-lbl">에러코드</div>
       </div>
       <div class="stat">
-        <div class="stat-num mono" id="stSpec">12</div>
+        <div class="stat-num mono" id="stSpec">69</div>
         <div class="stat-lbl">설치가이드</div>
       </div>
       <div class="stat">
-        <div class="stat-num mono" id="stAll">80</div>
+        <div class="stat-num mono" id="stAll">137</div>
         <div class="stat-lbl">전체 항목</div>
       </div>
     </div>
@@ -786,7 +885,7 @@ mark {
       에러코드 <span class="tab-cnt mono" id="tabErrCnt">25</span>
     </button>
     <button type="button" class="tab" id="tabSpec" role="tab" aria-selected="false">
-      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">12</span>
+      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">69</span>
     </button>
   </div>
 
@@ -934,132 +1033,1449 @@ const ERROR_ITEMS = [
 
 const SPEC_ITEMS = [
   {
-    id:"sp-ss-aicombo", brand:"삼성", cls:"ss", cat:"세탁·건조", sub:"일체형 콤보",
-    model:"BESPOKE AI 콤보 (WD25DB8995B*)",
-    w:"686", h:"1,110", d:"875", doorOpen:"1,430", sideGap:"20", backGap:"25", minDist:"795",
-    shape:"drum",
-    notes:[
+    "id": "sp-ss-aicombo",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "일체형 콤보",
+    "model": "BESPOKE AI 콤보 (WD25DB8995B*)",
+    "w": "686",
+    "h": "1,110",
+    "d": "875",
+    "doorOpen": "1,430",
+    "sideGap": "20",
+    "backGap": "25",
+    "minDist": "795",
+    "img": "combo",
+    "notes": [
       "별도 건조기 상단 설치키트를 제공하지 않는 일체형 제품입니다.",
       "단차(바닥 높이차)가 있을 때 최소 설치 거리(795mm)는 앞쪽 수평 다리(LEG)~벽면 기준입니다.",
       "미용실·피부관리실·마사지실·뷰티샵·안마시술소·정비소·피부과·왁싱샵·병원 등 가연성/인화성 물질 취급 업체는 판매 및 설치 불가입니다."
     ]
   },
   {
-    id:"sp-lg-wt", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시타워",
-    model:"LG 트롬 워시타워 (W20 / W21 · 23~24kg)",
-    w:"700", h:"1,890", d:"830", doorOpen:"1,410", sideGap:"75", backGap:"-", minDist:"-",
-    shape:"tower",
-    notes:[
+    "id": "sp-lg-wt",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "워시타워",
+    "model": "LG 트롬 워시타워 (W20 / W21 · 23~24kg)",
+    "w": "700",
+    "h": "1,890",
+    "d": "830",
+    "doorOpen": "1,410",
+    "sideGap": "75",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tower",
+    "notes": [
       "권장 설치 공간: 수도꼭지 측면 시 폭 850mm · 높이 2,000mm / 수도꼭지 후면 시 작업 공간 포함 폭 1,050mm.",
       "세탁·건조 별도 직렬 설치 대비 높이가 약 8.7cm 낮습니다 (W20WAN 문 열림 1,406mm).",
       "설치 전 수도꼭지 위치, 배수구, 반입 경로(현관~세탁실) 폭·높이를 반드시 확인하세요."
     ]
   },
   {
-    id:"sp-lg-wtc", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시타워 컴팩트",
-    model:"LG 트롬 워시타워 컴팩트",
-    w:"600", h:"1,655", d:"660", doorOpen:"1,200+", sideGap:"75", backGap:"-", minDist:"-",
-    shape:"tower",
-    notes:[
+    "id": "sp-lg-wtc",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "워시타워 컴팩트",
+    "model": "LG 트롬 워시타워 컴팩트",
+    "w": "600",
+    "h": "1,655",
+    "d": "660",
+    "doorOpen": "1,200+",
+    "sideGap": "75",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tower",
+    "notes": [
       "일반 워시타워 대비 높이 23.5cm · 폭 10cm · 깊이 17cm 슬림 설계.",
       "권장 설치 공간: 수도꼭지 측면 기준 폭 750mm · 높이 1,765mm.",
       "좁은 세탁실·소형 아파트 반입에 적합합니다."
     ]
   },
   {
-    id:"sp-lg-wc", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시콤보",
-    model:"LG 트롬 워시콤보 (25/15kg 기준)",
-    w:"700", h:"990", d:"830", doorOpen:"1,410+", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"drum",
-    notes:[
+    "id": "sp-lg-wc",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "워시콤보",
+    "model": "LG 트롬 워시콤보 (25/15kg 기준)",
+    "w": "700",
+    "h": "990",
+    "d": "830",
+    "doorOpen": "1,410+",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
       "상단 슬라이드 필터 청소 공간 250mm 필요 → 권장 설치 높이 1,240mm (미니워시 결합 시 1,600mm).",
       "25/21kg 모델은 깊이 885mm 기준입니다.",
       "워시콤보 컴팩트는 600 × 850 × 565mm (권장 높이 855mm)."
     ]
   },
   {
-    id:"sp-ss-rf-kf", brand:"삼성", cls:"ss", cat:"냉장고", sub:"4도어 키친핏",
-    model:"BESPOKE 4도어 키친핏 615L (RF60DB9KF1*)",
-    w:"912", h:"1,853", d:"683~697", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"fridge4",
-    notes:[
+    "id": "sp-ss-rf-kf",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "냉장고",
+    "sub": "4도어 키친핏",
+    "model": "BESPOKE 4도어 키친핏 615L (RF60DB9KF1*)",
+    "w": "912",
+    "h": "1,853",
+    "d": "683~697",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
       "글래스 도어 683mm / 패널 선택형 697mm (무게 131~145kg).",
       "현관·방문 폭이 800mm 이하이면 도어 분해 반입 여부를 먼저 확인하세요.",
       "키친핏 장 깊이 및 상부·측면 마감 치수는 현장 실측 기준 확인 권장."
     ]
   },
   {
-    id:"sp-ss-rf-fs", brand:"삼성", cls:"ss", cat:"냉장고", sub:"4도어 프리스탠딩",
-    model:"BESPOKE 4도어 852~869L (RF85DB91*)",
-    w:"912", h:"1,853", d:"930", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"fridge4",
-    notes:[
+    "id": "sp-ss-rf-fs",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "냉장고",
+    "sub": "4도어 프리스탠딩",
+    "model": "BESPOKE 4도어 852~869L (RF85DB91*)",
+    "w": "912",
+    "h": "1,853",
+    "d": "930",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
       "대용량 프리스탠딩 깊이 930mm (무게 153~156kg).",
       "출입문·복도 폭 800mm 이하 시 도어 분해 반입 필수 검토 (분해 불가 시 설치 제한 안내).",
       "이동 시 바닥 찍힘 방지 보양재 및 양쪽 도어 개폐 각도 확인."
     ]
   },
   {
-    id:"sp-lg-rf-fm", brand:"LG", cls:"lg", cat:"냉장고", sub:"Fit & Max 4도어",
-    model:"LG 디오스 Fit & Max 600L (M626GBB352)",
-    w:"914", h:"1,860", d:"698", doorOpen:"-", sideGap:"4", backGap:"-", minDist:"-",
-    shape:"fridge4",
-    notes:[
+    "id": "sp-lg-rf-fm",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "냉장고",
+    "sub": "Fit & Max 4도어",
+    "model": "LG 디오스 Fit & Max 600L (M626GBB352)",
+    "w": "914",
+    "h": "1,860",
+    "d": "698",
+    "doorOpen": "-",
+    "sideGap": "4",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
       "제로클리어런스 힌지: 좌우 최소 4mm 밀착 가능 (1대 단독 4mm 밀착 시 OC-KIT6 필수).",
       "상단 간격 최소 15mm 이상 / 페어(2대) 설치 시 가구장 높이 1,875mm · 깊이 700mm 이상.",
       "2대 이상 연결 시 전용 페어 설치키트(OC-KIT7/8) 필요 여부 사전 확인."
     ]
   },
   {
-    id:"sp-lg-rf-fs", brand:"LG", cls:"lg", cat:"냉장고", sub:"4도어 프리스탠딩",
-    model:"LG 디오스 오브제 870L (T876MEE111)",
-    w:"914", h:"1,787", d:"918", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"fridge4",
-    notes:[
+    "id": "sp-lg-rf-fs",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "냉장고",
+    "sub": "4도어 프리스탠딩",
+    "model": "LG 디오스 오브제 870L (T876MEE111)",
+    "w": "914",
+    "h": "1,787",
+    "d": "918",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
       "문 열림 각도 135° (냉장칸 기준), 무게 146kg.",
       "출입문 폭 800mm 이하 환경은 도어 분해 반입 여부 사전 확인.",
       "냉동실 도어 높이는 수평 조절 너트에 따라 845~853mm 범위에서 변동."
     ]
   },
   {
-    id:"sp-lg-st5", brand:"LG", cls:"lg", cat:"스타일러", sub:"5벌+1 (ALL NEW)",
-    model:"LG ALL NEW 스타일러 5벌 (SC5*)",
-    w:"600", h:"1,965", d:"620", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"slim",
-    notes:[
+    "id": "sp-lg-st5",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "의류관리기",
+    "sub": "스타일러 5벌+1",
+    "model": "LG ALL NEW 스타일러 5벌 (SC5*)",
+    "w": "600",
+    "h": "1,965",
+    "d": "620",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "styler",
+    "notes": [
       "기존 S5* (600 × 1,960 × 596~605mm) 대비 깊이 620mm · 높이 1,965mm.",
       "천장·상부장 높이와 전면 도어 열림 여유 공간을 함께 확인하세요.",
       "바닥 수평 맞추기 및 도어 방향(양방향 모델 여부) 체크."
     ]
   },
   {
-    id:"sp-lg-st3", brand:"LG", cls:"lg", cat:"스타일러", sub:"3벌+1",
-    model:"LG 스타일러 3벌 (S3*)",
-    w:"445", h:"1,850", d:"585", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"slim",
-    notes:[
+    "id": "sp-lg-st3",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "의류관리기",
+    "sub": "스타일러 3벌+1",
+    "model": "LG 스타일러 3벌 (S3*)",
+    "w": "445",
+    "h": "1,850",
+    "d": "585",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "styler",
+    "notes": [
       "슬림형 3벌 + 바지관리기 1벌 기준.",
       "드레스룸·좁은 복도 배치 시 높이 1,850mm 및 도어 열림 반경 확인."
     ]
   },
   {
-    id:"sp-lg-ss4", brand:"LG", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케어 (4켤레)",
-    model:"LG 슈케어 (SS4*)",
-    w:"380", h:"1,008", d:"390", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"slim",
-    notes:[
+    "id": "sp-lg-ss4",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "슈케어·슈케이스",
+    "sub": "슈케어 (4켤레)",
+    "model": "LG 슈케어 (SS4*)",
+    "w": "380",
+    "h": "1,008",
+    "d": "390",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "styler",
+    "notes": [
       "최대 4켤레, 기본 우측 열림(양방향 도어 지원).",
       "슈케이스(SS1*)와 직렬 연결 시 최대 1대 조합 가능."
     ]
   },
   {
-    id:"sp-lg-ss1", brand:"LG", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케이스 (1켤레)",
-    model:"LG 슈케이스 (SS1*)",
-    w:"380", h:"328", d:"390", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
-    shape:"box",
-    notes:[
+    "id": "sp-lg-ss1",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "슈케어·슈케이스",
+    "sub": "슈케이스 (1켤레)",
+    "model": "LG 슈케이스 (SS1*)",
+    "w": "380",
+    "h": "328",
+    "d": "390",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
       "최대 1켤레 전시·보관용, 슬라이딩 도어.",
       "직렬 설치 시 최대 4대까지 연결 가능."
+    ]
+  },
+  {
+    "id": "sp-ss-wf25",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "드럼세탁기 · 25kg",
+    "model": "BESPOKE 그랑데 AI 세탁기 25kg (WF25CB8895B*)",
+    "w": "686",
+    "h": "984",
+    "d": "875",
+    "doorOpen": "1,445",
+    "sideGap": "20",
+    "backGap": "25",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "삼성 설치가이드(WF25CB*·WF25B* 계열): 좌우 각 20mm·후면 25mm, 도어 열림 시 후면 벽까지 1,445mm 필요.",
+      "무게 104kg, 25kg 용량(2023년 3월 출시). 수도꼭지·배수구 돌출 시 본체가 앞으로 밀리므로 후면 실측 주의.",
+      "건조기 직렬 설치 시 전용 스태킹 키트와 상단 여유 공간을 별도 확인."
+    ]
+  },
+  {
+    "id": "sp-ss-wf21",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "드럼세탁기 · 21kg",
+    "model": "BESPOKE 그랑데 AI 세탁기 21kg (WF21CB6850B*)",
+    "w": "686",
+    "h": "984",
+    "d": "796",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "686×984×796mm·92kg — 25kg 모델(깊이 875mm)보다 79mm 얕음.",
+      "좌우 20mm·후면 50mm는 삼성 세탁기 설치 공통 안내(모델별 사용설명서 확인).",
+      "올인원/심플 컨트롤 등 세부 사양은 접미사(BE/BW/BV)에 따라 다름."
+    ]
+  },
+  {
+    "id": "sp-ss-dv20",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "드럼 건조기 · 20kg",
+    "model": "BESPOKE 그랑데 AI 건조기 20kg (DV20CB8800B*)",
+    "w": "686",
+    "h": "984",
+    "d": "872",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "20",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "삼성 건조기 공통 설치 기준: 측면 20mm·후면 20mm·상단 25mm, 주변 온도 5~35℃.",
+      "2단(직렬) 설치 시 천장까지 약 150mm 여유 필요.",
+      "콘덴싱 배수 방식 — 물통 또는 배수호스 연결 확인. 686×984×872mm·77kg."
+    ]
+  },
+  {
+    "id": "sp-ss-dv21",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "드럼 건조기 · 21kg",
+    "model": "AI 건조기 21kg (DV21DG8600BV)",
+    "w": "686",
+    "h": "984",
+    "d": "844",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "20",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "2025년 1월 출시, 인버터 히트펌프+히터, 심플 컨트롤(올인원 컨트롤 미지원). 686×984×844mm·72kg.",
+      "삼성 건조기 공통 기준: 측면 20mm·후면 20mm·상단 25mm.",
+      "WF25DG8650BV와 직렬 설치 시 완성 높이 1,998mm + 상단 여유 150mm = 2,148mm 필요(삼성 설치 도면)."
+    ]
+  },
+  {
+    "id": "sp-ss-wa25",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "통돌이(전자동) · 25kg",
+    "model": "그랑데 통버블 세탁기 25kg (WA25B8377KV)",
+    "w": "700",
+    "h": "1,151",
+    "d": "748",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "통돌이(전자동)는 수직 설치 불가 제품 — 위에 건조기를 올릴 수 없음.",
+      "나란히 설치 시 제품 간 20mm 이상, 좌우 20mm·후면 50mm 이상(삼성 세탁기 공통 안내).",
+      "높이 1,151mm·깊이 748mm — 상부 선반·보일러 배관 및 뚜껑 개방 공간 확인."
+    ]
+  },
+  {
+    "id": "sp-ss-wa16",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "세탁·건조",
+    "sub": "통돌이(전자동) · 16kg",
+    "model": "그랑데 통버블 세탁기 16kg (WA16CG6441BY)",
+    "w": "637",
+    "h": "1,093",
+    "d": "701",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "637×1,093×701mm·45kg — 폭 637mm로 좁은 세탁실·베란다 반입에 유리.",
+      "통돌이는 수직 설치 불가, 좌우 20mm·후면 50mm·제품 간 20mm 이상 확보.",
+      "상부 뚜껑 개방 공간 확인, 2023년 7월 출시·태국 제조."
+    ]
+  },
+  {
+    "id": "sp-ss-rs84dg5002",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "냉장고",
+    "sub": "양문형 냉장고 · 852L",
+    "model": "BESPOKE 양문형 냉장고 852L (RS84DG5002M9/WW)",
+    "w": "912",
+    "h": "1,780",
+    "d": "892",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "fridge2",
+    "notes": [
+      "삼성 냉장고 공통 안내: 옆면·뒷면 약 50mm, 윗면 100mm 이상, 주변 온도 5~43℃.",
+      "852L(냉장 532L/냉동 320L), 912×1,780×892mm. 2024년 7월 출시.",
+      "출입문·복도 폭 800mm 이하 환경은 도어 분해 반입 여부 사전 확인."
+    ]
+  },
+  {
+    "id": "sp-ss-rs84dg5602",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "냉장고",
+    "sub": "양문형 냉장고 · 846L (푸드쇼케이스)",
+    "model": "BESPOKE 푸드쇼케이스 양문형 846L (RS84DG5602M9)",
+    "w": "912",
+    "h": "1,786",
+    "d": "892",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "fridge2",
+    "notes": [
+      "삼성 냉장고 공통 안내: 옆면·뒷면 약 50mm, 윗면 100mm 이상.",
+      "846L(냉장 526L/냉동 320L), 912×1,786×892mm, 오토오픈도어·푸드쇼케이스.",
+      "높이 1,786mm·깊이 892mm — 주방 통로 폭과 도어 열림 반경 실측."
+    ]
+  },
+  {
+    "id": "sp-ss-rq49",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 4도어 김치냉장고 · 490L",
+    "model": "BESPOKE 김치플러스 4도어 490L (RQ49C9401AP / RQ49C94W1AP)",
+    "w": "795",
+    "h": "1,853",
+    "d": "794",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "삼성 4도어 김치냉장고 프리스탠딩 설치 기준: 뒷면·좌우 벽과 최소 50mm, 설치 공간 높이 1,900mm 이상.",
+      "490L(상칸 294L/중칸 104L/하칸 92L), 795×1,853×794mm·157kg.",
+      "뒷면 핸들 포함 깊이 794mm, 상단 도어 130° 개방 및 하칸 서랍 인출 시 앞쪽 여유 확보."
+    ]
+  },
+  {
+    "id": "sp-ss-rk70f49",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 4도어 김치냉장고 · 490L (2025)",
+    "model": "BESPOKE AI 김치플러스 4도어 490L (RK70F49F1X)",
+    "w": "799",
+    "h": "1,853",
+    "d": "794",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "삼성 RK**F49* 설치 가이드: 좌우·뒤 50mm, 설치 공간 높이 1,900mm 이상.",
+      "상단 도어 두 개 125° 개방 시 가로 약 1,306mm, 하칸 서랍 최대 인출 깊이 약 1,294mm(공용 설치가이드 기준).",
+      "2025년 8월 출시·새틴화이트, 799×1,853×794mm·165kg."
+    ]
+  },
+  {
+    "id": "sp-ss-rq58",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 4도어 김치냉장고 · 586L",
+    "model": "BESPOKE 김치플러스 4도어 586L (RQ58C949EAP)",
+    "w": "795",
+    "h": "1,853",
+    "d": "892",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "50",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "586L(상칸 348L/중칸 127L/하칸 111L), 795×1,853×892mm.",
+      "삼성 4도어 프리스탠딩 설치 기준: 뒷면·좌우 50mm, 설치 공간 높이 1,900mm 이상.",
+      "상단 도어 130° 개방, 뒷면 핸들 포함 깊이 892mm."
+    ]
+  },
+  {
+    "id": "sp-ss-rq42-kitchenfit",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "김치냉장고",
+    "sub": "키친핏 스탠드형 4도어 김치냉장고 · 420L",
+    "model": "BESPOKE AI 김치플러스 키친핏 4도어 420L (RQ42DB94J2AP)",
+    "w": "795",
+    "h": "1,853",
+    "d": "697",
+    "doorOpen": "-",
+    "sideGap": "12",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "삼성 김치플러스 키친핏은 420L 라인업(490/586L은 프리스탠딩) — 냉장고장 치수 먼저 확인.",
+      "키친핏(빌트인 룩) 설치 시 냉장고장 좌우 이격 각 12mm, 싱크대 깊이 700mm 기준.",
+      "도어를 끝까지 열었을 때 필요한 가로 길이 980mm(삼성 설치가이드)."
+    ]
+  },
+  {
+    "id": "sp-ss-airedresser3",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "의류관리기",
+    "sub": "에어드레서 · 3벌 · 상의 3벌 + 하의 3벌",
+    "model": "BESPOKE 에어드레서 3벌 (DF60A8500HG)",
+    "w": "445",
+    "h": "1,850",
+    "d": "632",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "styler",
+    "notes": [
+      "상의 3벌+하의 3벌, 우측 열림 도어, 445×1,850×632mm·81kg.",
+      "높이 1,850mm·도어 열림 반경 확인, 전용 220V 콘센트와 물통(배수) 공간 확보.",
+      "삼성 에어드레서 공식 벽면 여유 수치는 미확인 — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-ss-airedresser5",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "의류관리기",
+    "sub": "에어드레서 · 5벌 대용량 · 상의 5~9벌 + 하의 5벌",
+    "model": "BESPOKE AI 에어드레서 대용량 5벌 (DF24CB9900DR)",
+    "w": "595",
+    "h": "1,960",
+    "d": "595",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "styler",
+    "notes": [
+      "상의 5~9벌+하의 5벌, 595×1,960×595mm·97kg.",
+      "높이 1,960mm — 현관·엘리베이터 반입 경로와 우측 도어 열림 공간 확인.",
+      "히트펌프 저온제습, 물통 내장형."
+    ]
+  },
+  {
+    "id": "sp-ss-dw60bb800",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "식기세척기",
+    "sub": "키친핏 빌트인 · 14인용",
+    "model": "BESPOKE 식기세척기 키친핏 빌트인 14인용 (DW60BB800UAP)",
+    "w": "595",
+    "h": "815",
+    "d": "572",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "삼성 빌트인 식기세척기 설치 최소 공간: 가로 600mm·높이 815mm·깊이 575mm 이상(삼성전자서비스).",
+      "키친핏 빌트인(도어 패널 기본 부착) — 하부장 걸레받이 절단 없이 설치, 시공 전 하부장 실측.",
+      "베란다 등 동결 위험 장소 설치 불가, 전용 15A 콘센트 권장."
+    ]
+  },
+  {
+    "id": "sp-ss-dw60bg837",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "식기세척기",
+    "sub": "트루빌트인 · 14인용",
+    "model": "BESPOKE AI 트루빌트인 식기세척기 14인용 (DW60BG837B*)",
+    "w": "595",
+    "h": "815",
+    "d": "572",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "트루빌트인: 도어 패널을 별도 제작·부착(인테리어 패널), 하부장 걸레받이 절단 없이 시공.",
+      "설치 최소 공간 가로 600mm·높이 815mm·깊이 575mm 이상.",
+      "급수 호스 최대 4m·배수 호스 최대 4.5m, 급·배수관에서 2.5m 이내 권장."
+    ]
+  },
+  {
+    "id": "sp-ss-dw60a8575",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "식기세척기",
+    "sub": "키친핏 빌트인 · 12인용",
+    "model": "BESPOKE 식기세척기 키친핏 빌트인 12인용 (DW60A8575UG)",
+    "w": "598",
+    "h": "815",
+    "d": "570",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "키친핏 빌트인 12인용, 598×815×570mm.",
+      "설치 최소 공간 가로 600mm·높이 815mm·깊이 575mm 이상(삼성전자서비스 기준).",
+      "도어 패널 기본 부착 모델, 상부 터치 조작."
+    ]
+  },
+  {
+    "id": "sp-lg-fx25",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "드럼세탁기 · 25kg",
+    "model": "LG 트롬 오브제컬렉션 세탁기 25kg (FX25GSGR / FX25WSQR / FX25TF)",
+    "w": "700",
+    "h": "990",
+    "d": "830",
+    "doorOpen": "1,410",
+    "sideGap": "20",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "LG 설치 안내: 좌우 2cm·뒤 10cm(수도꼭지가 측면이면 5cm)·위 0.5cm 이상.",
+      "도어 열림 시 크기 700×990×1,410mm, 무게 94~95kg.",
+      "수전과 제품이 닿을 우려가 있으면 수전 끝에서 10cm 추가 여유, 도어 방향 변경 불가."
+    ]
+  },
+  {
+    "id": "sp-lg-fg21",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "드럼세탁기 · 21kg",
+    "model": "LG 트롬 오브제컬렉션 세탁기 21kg (FG21EN / FG21KNR)",
+    "w": "700",
+    "h": "990",
+    "d": "770",
+    "doorOpen": "1,360",
+    "sideGap": "20",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "도어 열림 시 700×990×1,360mm, 21kg·91kg — 25kg 모델보다 깊이 60mm 얕음.",
+      "LG 설치 안내: 좌우 2cm·뒤 10cm·위 0.5cm 이상(수전 위치에 따라 조정).",
+      "2024년 10월 출시, 도어 방향 변경 불가."
+    ]
+  },
+  {
+    "id": "sp-lg-rd20",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "드럼 건조기 · 20kg",
+    "model": "LG 트롬 건조기 20kg (RD20WNR)",
+    "w": "700",
+    "h": "990",
+    "d": "824",
+    "doorOpen": "1,380",
+    "sideGap": "50",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "LG 건조기 설치 안내: 좌우 5cm·뒤 10cm·위 20cm 이상.",
+      "도어 열림 시 700×990×1,380mm, 20kg·73kg.",
+      "콘덴싱 배수 — 물통 사용 시 매 사용 후 비움, 배수호스 사용 시 배수구 필요."
+    ]
+  },
+  {
+    "id": "sp-lg-rd21",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "드럼 건조기 · 21kg",
+    "model": "LG 트롬 오브제컬렉션 건조기 21kg (RD21ESE / RD21GN)",
+    "w": "700",
+    "h": "990",
+    "d": "820",
+    "doorOpen": "1,380",
+    "sideGap": "50",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "도어 열림 시 700×990×1,380mm, 21kg·75~78kg.",
+      "LG 건조기 설치 안내: 좌우 5cm·뒤 10cm·위 20cm 이상.",
+      "드럼 25kg(FX25*) 세탁기와 직렬 시 전용 스태킹 키트 필요."
+    ]
+  },
+  {
+    "id": "sp-lg-t25px9",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 25kg",
+    "model": "LG 통돌이 세탁기 25kg (T25PX9)",
+    "w": "690",
+    "h": "1,070",
+    "d": "730",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "LG 통돌이 설치 불가 환경: 주방·거실·방 등 세탁실 외 실내, 배수구 상향 돌출로 배수 호스 높이가 지면에서 6cm 초과, 우수관 연결, 강화마루·벽돌 위 등.",
+      "LG 일반 기준: 좌우 2cm·위 0.5cm 이상, 수전 위치에 따라 후면 여유 확보.",
+      "690×1,070×730mm·59kg(25kg), 상부 뚜껑 개방 공간 확인."
+    ]
+  },
+  {
+    "id": "sp-lg-t19mx8",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 19kg",
+    "model": "LG 통돌이 세탁기 19kg (T19MX8)",
+    "w": "632",
+    "h": "1,040",
+    "d": "670",
+    "doorOpen": "-",
+    "sideGap": "20",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "632×1,040×670mm·46kg — 폭 632mm로 좁은 공간에 적합.",
+      "배수구 상향 돌출 등으로 배수 호스 높이가 지면에서 6cm를 초과하면 설치 불가(모델 공식 안내).",
+      "세탁실 외 실내, 우수관 연결, 강화마루·벽돌 위 설치 불가."
+    ]
+  },
+  {
+    "id": "sp-lg-s834",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "냉장고",
+    "sub": "양문형 냉장고 · 832L",
+    "model": "LG 디오스 AI 오브제컬렉션 양문형 832L (S834MEE111 / S836MWW002)",
+    "w": "913",
+    "h": "1,790",
+    "d": "913",
+    "doorOpen": "-",
+    "sideGap": "50",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "fridge2",
+    "notes": [
+      "LG 냉장고 공통 안내: 옆면 5cm 이상·뒷면 10cm(일반냉장고 안내는 옆면 10cm), 주변 온도 5~43℃.",
+      "832L(냉장 524L/냉동 308L), 913×1,790×913mm·112~145kg.",
+      "매직스페이스 모델(S834MEE111), 출입문 폭 800mm 이하 시 도어 분해 반입 검토."
+    ]
+  },
+  {
+    "id": "sp-lg-z490",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 4도어 김치냉장고 · 491L",
+    "model": "LG 디오스 AI 오브제컬렉션 김치톡톡 491L (Z490MEEF12)",
+    "w": "835",
+    "h": "1,795",
+    "d": "838",
+    "doorOpen": "-",
+    "sideGap": "100",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "LG 김치냉장고 기준: 후면·좌우 최소 10cm, 상부(설치장) 2.5cm 이상 여유.",
+      "491L 4도어 프리스탠딩, 835×1,795×838mm·127kg, 문 열림 각도 133°(냉장칸 기준).",
+      "상단 도어 133° 개방 시 좌우 여유와 앞쪽 통로 확보."
+    ]
+  },
+  {
+    "id": "sp-lg-z484",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "김치냉장고",
+    "sub": "Fit & Max 스탠드형 4도어 김치냉장고 · 480L",
+    "model": "LG 디오스 오브제컬렉션 김치톡톡 Fit & Max 480L (Z484GBB173)",
+    "w": "835",
+    "h": "1,860",
+    "d": "685",
+    "doorOpen": "-",
+    "sideGap": "4",
+    "backGap": "25",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "Fit & Max 480L: 좌우 각 최소 4mm, 상단 15mm, 가구장 높이 최소 1,875mm·깊이 700mm 이상(720mm 권장).",
+      "4mm 밀착 단독 설치 시 전용 단독 설치키트(25년형 OC-KIT6 / 26년형 FM-KIT1) 별도 구매 필요.",
+      "문 열림 각도 110°(냉장칸 기준), 835×1,860×685mm·148kg."
+    ]
+  },
+  {
+    "id": "sp-lg-due6",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "식기세척기",
+    "sub": "빌트인 전용 · 14인용 (걸레받이 150mm)",
+    "model": "LG 디오스 오브제컬렉션 식기세척기 빌트인 14인용 (DUE6BGL1E)",
+    "w": "598",
+    "h": "815",
+    "d": "567",
+    "doorOpen": "590",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "LG 설치 가이드: 싱크대 폭 598~605mm(600~605 권장), 높이 815mm 이상(최대 880mm), 깊이 600mm 이상 표준.",
+      "걸레받이 150mm 모델(DU*): 일반 걸레받이용, 싱크대 걸레받이 120mm 이하이면 낮은 걸레받이용(DE*) 권장.",
+      "도어 개방 공간 약 590mm, 베란다(동결 위험) 설치 불가, 좌우 스크류 고정 필요."
+    ]
+  },
+  {
+    "id": "sp-lg-due1",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "식기세척기",
+    "sub": "빌트인 전용 · 12인용 (걸레받이 150mm)",
+    "model": "LG 디오스 오브제컬렉션 식기세척기 빌트인 12인용 (DUE1BGLE)",
+    "w": "598",
+    "h": "815",
+    "d": "567",
+    "doorOpen": "590",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "598×815×567mm·39kg, 12인용 빌트인 전용.",
+      "LG 설치 가이드: 싱크대 폭 598~605mm, 높이 815mm 이상, 깊이 600mm 이상.",
+      "도어 개방 공간 약 590mm, 베란다 설치 불가, 급·배수·전원 위치 사전 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-rf138",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 138L · 138L (냉장 98L/냉동 40L)",
+    "model": "플럭스 138L 일반냉장고 (PLX-RF138DWH)",
+    "w": "474",
+    "h": "1,282",
+    "d": "498",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "474×1,282×498mm, 138L(냉장 98L/냉동 40L), 2도어 상냉동·하냉장.",
+      "2025년 5월 출시, 3등급·월 30.4kWh. 제조원 오리온(중국).",
+      "제조사 벽면 여유 공식 수치 미공개 — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-rf245",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 245L · 245L (냉장 194L/냉동 51L)",
+    "model": "플럭스 245L 1등급 일반냉장고 (PLX-RF245BG / PLX-RF245SL)",
+    "w": "540",
+    "h": "1,670",
+    "d": "555",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "540×1,670×555mm, 245L(냉장 194L/냉동 51L), 1등급·월 23.4kWh.",
+      "2도어 상냉동·하냉장, 히든핸들. 2026년(5월) 모델.",
+      "제조사 HOMA(중국) — 제조사 벽면 여유 수치 미공개, 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-rf252",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "콤비냉장고 · 252L · 252L (냉장 182L/냉동 70L)",
+    "model": "플럭스 252L 1등급 콤비냉장고 (PLX-RF252BG)",
+    "w": "545",
+    "h": "1,810",
+    "d": "600",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "545×1,810×600mm, 252L(냉장 182L/냉동 70L), 1등급·월 21.9kWh.",
+      "2도어 상냉장·하냉동 구조(콤비), 폭 545mm 슬림형.",
+      "2026년 5월 출시, 제조 HOMA(중국)."
+    ]
+  },
+  {
+    "id": "sp-plux-rf330",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 330L · 330L (냉장 256L/냉동 74L)",
+    "model": "플럭스 330L 1등급 일반냉장고 (PLX-RF330BG / PLX-RF330SL)",
+    "w": "605",
+    "h": "1,705",
+    "d": "670",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "605×1,705×670mm, 330L(냉장 256L/냉동 74L), 1등급·월 26.8kWh.",
+      "2도어 상냉동·하냉장, 히든핸들·LED 조명.",
+      "제조사 벽면 여유 공식 수치 미공개 — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-rf420",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 420L · 420L (냉장 325L/냉동 95L)",
+    "model": "플럭스 420L 일반냉장고 (PLX-RF420SL)",
+    "w": "710",
+    "h": "1,780",
+    "d": "685",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "710×1,780×685mm, 420L(냉장 325L/냉동 95L), 3등급·월 29.9kWh.",
+      "2도어 상냉동·하냉장, 인버터 컴프레서·히든핸들.",
+      "제조사 PLUX(중국) — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-rf528",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 528L · 528L (냉장 411L/냉동 117L)",
+    "model": "플럭스 528L 일반냉장고 (PLX-RF528BG)",
+    "w": "800",
+    "h": "1,835",
+    "d": "715",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "800×1,835×715mm, 528L(냉장 411L/냉동 117L), 2026년 3월 출시.",
+      "2도어 상냉동·하냉장, 3등급·월 34.6kWh, 제조 HOMA(중국).",
+      "제조사 벽면 여유 공식 수치 미공개 — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-rf630",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "일반냉장고 · 630L · 630L (냉장 487L/냉동 143L)",
+    "model": "플럭스 630L 일반냉장고 (PLX-RF630SL)",
+    "w": "840",
+    "h": "1,870",
+    "d": "762",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "840×1,870×762mm, 630L(냉장 487L/냉동 143L), 2등급·월 35kWh.",
+      "2도어 상냉동·하냉장, 히든핸들·야채보관실.",
+      "제조사 PLUX(중국) — 높이 1,870mm·깊이 762mm로 반입 경로 확인 필요."
+    ]
+  },
+  {
+    "id": "sp-plux-sbs604",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "양문형 냉장고 · 604L · 604L (냉장 381L/냉동 223L)",
+    "model": "플럭스 604L 양문형냉장고 (PLX-SBS604BK)",
+    "w": "910",
+    "h": "1,770",
+    "d": "730",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge2",
+    "notes": [
+      "910×1,770×730mm, 604L(냉장 381L/냉동 223L), 좌냉동·우냉장.",
+      "3등급·월 41.9kWh, 오토클로징·메탈(블랙).",
+      "높이 1,770mm·폭 910mm — 출입문 폭 800mm 이하 시 도어 분해 반입 검토."
+    ]
+  },
+  {
+    "id": "sp-plux-frf470",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "4도어 냉장고 · 470L · 470L (냉장 295L/냉동 175L)",
+    "model": "플럭스 470L 베이지 4도어 냉장고 (PLX-FRF470BG)",
+    "w": "795",
+    "h": "1,800",
+    "d": "740",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "795×1,800×740mm, 470L(냉장 295L/냉동 175L), 4도어.",
+      "3등급·월 36.5kWh, 오토클로징·정면 히든핸들.",
+      "2026년 6월 출시, 폭 795mm로 좁은 주방에 적합."
+    ]
+  },
+  {
+    "id": "sp-plux-frf566",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "냉장고",
+    "sub": "초슬림Fit 4도어 냉장고 · 566L · 566L (냉장 364L/냉동 202L)",
+    "model": "플럭스 566L 초슬림Fit 4도어 냉장고 (PLX-FRF566WB2)",
+    "w": "911",
+    "h": "1,830",
+    "d": "693",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "fridge4",
+    "notes": [
+      "911×1,830×693mm, 566L(냉장 364L/냉동 202L), 4도어 상냉장·하냉동.",
+      "3등급·월 41.4kWh, 깊이 693mm 초슬림Fit(싱크대 깊이 700mm급 주방에 맞춤).",
+      "폭 911mm — 800mm 이하 출입문은 도어 분해 반입 검토."
+    ]
+  },
+  {
+    "id": "sp-plux-skr150",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 1도어 김치냉장고 · 150L",
+    "model": "플럭스 150L 초정온 김치냉장고 (PLX-SKR150BG)",
+    "w": "590",
+    "h": "1,230",
+    "d": "600",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "590×1,230×600mm, 150L·김치통 6개, 스탠드형 1도어.",
+      "3등급·월 12.57kWh, 인버터·메탈(베이지). 2025년 8월 출시.",
+      "제조사 벽면 여유 공식 수치 미공개 — 현장 실측 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-skr338",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "김치냉장고",
+    "sub": "스탠드형 3도어 김치냉장고 · 338L",
+    "model": "플럭스 338L 1등급 김치냉장고 (PLX-SKR338BG)",
+    "w": "690",
+    "h": "1,860",
+    "d": "643",
+    "doorOpen": "-",
+    "sideGap": "100",
+    "backGap": "100",
+    "minDist": "-",
+    "img": "kimchi",
+    "notes": [
+      "제품 설명서 기준: 제품 크기 690×1,860×643mm, 무게 114kg(포장 123.5kg).",
+      "설치 도면: 제품 뒷면·측면 각 10cm 이상 간격 확보, 앞쪽 조절다리로 약간 높게(문 자동 닫힘) 조정.",
+      "338L·김치통 9개(86.4L), 3도어 독립냉각, 1등급·월 12.65kWh. 주변 온도 16~32℃ 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-wm03",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "소형 통돌이(삶는 세탁기) · 3kg",
+    "model": "플럭스 3kg 고온 세탁 삶는 세탁기 (PLX-WM03STBG / 화이트·베이지)",
+    "w": "415",
+    "h": "710",
+    "d": "445",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "415×710×445mm, 3kg 소형 통돌이, 1등급·삶음/살균세탁.",
+      "아기 전용·속옷 세탁용 — 급수·배수 위치와 전원 확인(220V).",
+      "상부 뚜껑 개방 공간 필요, 단차 없는 평평한 바닥 권장."
+    ]
+  },
+  {
+    "id": "sp-plux-wm075",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 7.5kg",
+    "model": "플럭스 7.5kg 간편세탁 일반세탁기 (PLX-WM075ACGY)",
+    "w": "545",
+    "h": "900",
+    "d": "555",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "545×900×555mm, 7.5kg, 2등급, 일반세탁기.",
+      "2025년 8월 출시, 제조원 일코전자(중국).",
+      "제조사 설치 여유 수치 미공개 — 급수·배수·상부 개방 공간 현장 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-wm10",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 10kg",
+    "model": "플럭스 10kg 간편세탁 일반세탁기 (PLX-WM10ACGY)",
+    "w": "550",
+    "h": "940",
+    "d": "582",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "550×940×582mm, 10kg, 3등급, 일반세탁기(실버).",
+      "2025년 6월 출시, 세탁조 스테인리스+플라스틱, 통세척.",
+      "제조사 설치 여유 수치 미공개 — 현장 실측."
+    ]
+  },
+  {
+    "id": "sp-plux-wm12",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 12kg",
+    "model": "플럭스 12kg 일반 세탁기 (PLX-WM12ACGY)",
+    "w": "580",
+    "h": "960",
+    "d": "620",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "580×960×620mm, 12kg, 3등급, 제조원 Changhong Meiling(중국).",
+      "가로 580·높이 960mm — 좁은 세탁실에 적합하나 상부 뚜껑 개방 공간 확인.",
+      "제조사 설치 여유 수치 미공개 — 현장 실측."
+    ]
+  },
+  {
+    "id": "sp-plux-wm16",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 16kg",
+    "model": "플럭스 16kg 1등급 일반세탁기 (PLX-WM16DDGY)",
+    "w": "685",
+    "h": "1,070",
+    "d": "700",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "685×1,070×700mm, 16kg, 1등급, 인버터 DD모터.",
+      "제조원 일코전자(중국), 2026년 2월 출시.",
+      "높이 1,070mm·깊이 700mm — 상부 개방 공간과 배수 호스 위치 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-wm18",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 18kg",
+    "model": "플럭스 18kg 일반세탁기 (PLX-WM18ACWH)",
+    "w": "685",
+    "h": "1,110",
+    "d": "700",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "685×1,110×700mm, 18kg, 1등급.",
+      "제조원 Guangdong Welly Electrical(중국)/일코전자, 2026년 8월 출시.",
+      "제조사 설치 여유 수치 미공개 — 상부 개방·배수 조건 현장 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-wm21",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "통돌이 세탁기 · 21kg",
+    "model": "플럭스 21kg 1등급 일반세탁기 (PLX-WM21DDGY)",
+    "w": "685",
+    "h": "1,110",
+    "d": "700",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "topwasher",
+    "notes": [
+      "685×1,110×700mm, 21kg, 1등급, 인버터 DD모터.",
+      "제조원 일코전자(중국), 2026년 2~3월 출시.",
+      "제조사 설치 여유 수치 미공개 — 상부 개방·배수 조건 현장 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-dry03",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "세탁·건조",
+    "sub": "미니 PTC 건조기 · 3kg · 3kg (표준 2.5kg)",
+    "model": "플럭스 3kg 국내생산 미니건조기 (PLX-DRY03PTCBG)",
+    "w": "490",
+    "h": "631",
+    "d": "401",
+    "doorOpen": "-",
+    "sideGap": "150",
+    "backGap": "150",
+    "minDist": "-",
+    "img": "combo",
+    "notes": [
+      "490×631×401mm·17kg, 3kg PTC 히터 건조기(국내 생산, 인아).",
+      "설치 안내: 평평한 곳에 두고 제품과 벽 사이 15cm 이상 거리 확보.",
+      "무설치·무타공(콘센트만 연결), 5등급, UV 살균·46dB."
+    ]
+  },
+  {
+    "id": "sp-plux-pd5003",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "식기세척기",
+    "sub": "식기건조기 · 50L · 50L (4~5인용)",
+    "model": "플럭스 50리터 식기건조기 (PLX-PD5003STBK)",
+    "w": "440",
+    "h": "465",
+    "d": "365",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "dishwasher",
+    "notes": [
+      "440×465×365mm, 50L, 2단 스테인리스 트레이, UV-C+열풍 건조.",
+      "소비전력 280W(판매처 표기 310W), 스텐304, 블루/블랙.",
+      "PLUX 라인업에 식기세척기는 없고 식기건조기만 판매 — 대형 식기세척기 설치 문의는 타사 모델로."
+    ]
+  },
+  {
+    "id": "sp-plux-tv32hd",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "HD LED TV · 32인치 · 32인치 HD (1366×768)",
+    "model": "플럭스 81cm(32인치) HD TV (PLX-TV32HDBK)",
+    "w": "719",
+    "h": "423(스탠드 484)",
+    "d": "75(스탠드 208)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 719×423×75mm, 스탠드 포함 719×484×208mm, 3.6(4.1)kg.",
+      "VESA 100×100mm, 에너지 1등급·56W, 스탠드형(자가설치).",
+      "스탠드 높이 484mm·깊이 208mm — TV장 폭과 벽면 여유 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-tv32ql",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "QLED TV · 32인치 · 32인치 QLED FHD",
+    "model": "플럭스 81cm(32인치) 화이트 QLED TV (PLX-TV32QLWH)",
+    "w": "718",
+    "h": "422(스탠드 468)",
+    "d": "85(스탠드 180)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 718×422×85mm, 스탠드 포함 718×468×180mm.",
+      "QLED FHD, 1등급·45W, 구글TV 5.0, HDMI 2개.",
+      "2025년 9월 출시, 스탠드형."
+    ]
+  },
+  {
+    "id": "sp-plux-43uhwh",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "QLED TV · 43인치 (이동형) · 43인치 QLED 4K",
+    "model": "플럭스 109cm(43인치) 이동형 QLED TV (PLX-43UHWH / PLX-43STWH 패키지)",
+    "w": "957",
+    "h": "556(스탠드 604)",
+    "d": "84(스탠드 206)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 957×556×84mm, 스탠드 포함 957×604×206mm.",
+      "VESA 200×200mm, QLED 4K, 1등급·75W, HDMI 2.1 3개.",
+      "이동형 스탠드(PLX-43STWH) 패키지 옵션 — 조립·바퀴 축 하중 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-tv43fh",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "FHD LED TV · 43인치 · 43인치 FHD",
+    "model": "플럭스 109cm(43인치) FHD TV (PLX-TV43FHBK)",
+    "w": "955",
+    "h": "603",
+    "d": "180",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 포함 955×603×180mm·6.3kg(에누리·오늘의집 표기).",
+      "일부 상품고시에 954×654×180mm로 표기 — 현장 실측 기준으로 확인.",
+      "LED FHD, 1등급·70W, 구글TV, HDMI 3개, 스탠드형 자가설치."
+    ]
+  },
+  {
+    "id": "sp-plux-tv50ql",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "QLED TV · 50인치 · 50인치 QLED 4K",
+    "model": "플럭스 126cm(50인치) QLED TV (PLX-TV50QLBK)",
+    "w": "1,100",
+    "h": "640(스탠드 691)",
+    "d": "80(스탠드 260)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 1,100×640×80mm, 스탠드 포함 1,100×691×260mm, 8.6(9.1)kg.",
+      "스탠드 폭 1,004mm — TV장 폭이 1,004mm 이상인지 확인.",
+      "QLED 4K, 3등급·100W, 구글TV, 돌비비전·돌비애트모스."
+    ]
+  },
+  {
+    "id": "sp-plux-tv55ql",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "QLED TV · 55인치 · 55인치 QLED 4K",
+    "model": "플럭스 139cm(55인치) QLED TV (PLX-TV55QLBK)",
+    "w": "1,225",
+    "h": "705(스탠드 756)",
+    "d": "80(스탠드 260)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 1,225×705×80mm, 스탠드 포함 1,225×756×260mm, 11.0(11.5)kg.",
+      "스탠드 폭 1,022mm — TV장 폭 실측 후 배치.",
+      "QLED 4K, 3등급·110W, 구글TV 5.0, 벽걸이·스탠드 옵션."
+    ]
+  },
+  {
+    "id": "sp-plux-tv65ql",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "QLED TV · 65인치 · 65인치 QLED 4K",
+    "model": "플럭스 165cm(65인치) QLED TV (PLX-TV65QLBK)",
+    "w": "1,445",
+    "h": "832(스탠드 888)",
+    "d": "92(스탠드 278)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 1,445×832×92mm, 스탠드 포함 1,445×888×278mm.",
+      "QLED 4K 120Hz, 4등급·200W, 구글TV.",
+      "스탠드 포함 높이 888mm·깊이 278mm — TV장·벽면 간섭 확인."
+    ]
+  },
+  {
+    "id": "sp-plux-tv75ml",
+    "brand": "PLUX",
+    "cls": "plux",
+    "cat": "TV",
+    "sub": "미니LED TV · 75인치 · 75인치 미니LED 4K",
+    "model": "플럭스 191cm(75인치) 미니LED TV (PLX-TV75MLBK)",
+    "w": "1,670",
+    "h": "957(스탠드 1,026)",
+    "d": "81(스탠드 370)",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "img": "tv",
+    "notes": [
+      "본체 1,670×957×81mm, 스탠드 포함 1,670×1,026×370mm.",
+      "미니LED 4K 144Hz, 4등급, HDMI 2.1 4개, 구글TV.",
+      "75인치(폭 1,670mm) — 엘리베이터·계단 반입 경로와 TV장 폭 확인."
     ]
   }
 ];
@@ -1068,8 +2484,8 @@ const TEST_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
 const TEST_CATS = ["전체", "세탁기", "건조기", "냉장고", "스타일러", "식기세척기", "슈케어·슈케이스", "안마의자"];
 const ERR_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
 const ERR_CATS = ["전체", "세탁기", "건조기", "냉장고", "식기세척기"];
-const SPEC_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
-const SPEC_CATS = ["전체", "세탁·건조", "냉장고", "스타일러", "슈케어·슈케이스"];
+const SPEC_BRANDS = ["전체", "즐겨찾기", "LG", "삼성", "PLUX"];
+const SPEC_CATS = ["전체", "세탁·건조", "냉장고", "김치냉장고", "식기세척기", "의류관리기", "TV", "슈케어·슈케이스"];
 
 let state = {
   tab: "test",
@@ -1150,66 +2566,19 @@ function formatCopy(item) {
 }
 
 function renderSpecSvg(item) {
-  // Clean blueprint SVG showing front + side proportions + key mm dimensions
-  const wLabel = item.w + " mm";
-  const hLabel = item.h + " mm";
-  const dLabel = item.d + " mm";
-  const sideLabel = item.sideGap && item.sideGap !== "-" ? `${item.sideGap}mm` : "";
-  const backLabel = item.backGap && item.backGap !== "-" ? `뒤 ${item.backGap}mm` : "";
-  const openLabel = item.doorOpen && item.doorOpen !== "-" ? `도어열림 ${item.doorOpen}mm` : "";
-  const minLabel = item.minDist && item.minDist !== "-" ? `최소 ${item.minDist}mm` : "";
-
-  let frontInner = "";
-  if (item.shape === "drum") {
-    frontInner = `<rect x="44" y="34" width="76" height="84" rx="7" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
-      <circle cx="82" cy="80" r="26" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
-      <circle cx="82" cy="80" r="18" fill="#1E293B"/>
-      <rect x="52" y="41" width="24" height="7" rx="2" fill="#38BDF8" opacity=".8"/>`;
-  } else if (item.shape === "tower") {
-    frontInner = `<rect x="48" y="22" width="68" height="98" rx="7" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
-      <circle cx="82" cy="48" r="19" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>
-      <rect x="54" y="69" width="56" height="6" rx="2" fill="#38BDF8" opacity=".75"/>
-      <circle cx="82" cy="96" r="19" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>`;
-  } else if (item.shape === "fridge4") {
-    frontInner = `<rect x="42" y="24" width="80" height="96" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
-      <line x1="82" y1="24" x2="82" y2="120" stroke="#475569" stroke-width="1.5"/>
-      <line x1="42" y1="74" x2="122" y2="74" stroke="#475569" stroke-width="1.5"/>`;
-  } else if (item.shape === "box") {
-    frontInner = `<rect x="48" y="54" width="68" height="58" rx="6" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
-      <rect x="56" y="62" width="52" height="42" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>`;
-  } else {
-    frontInner = `<rect x="56" y="22" width="52" height="98" rx="6" fill="#475569" stroke="#64748B" stroke-width="1.5"/>
-      <rect x="64" y="34" width="12" height="72" rx="2" fill="#334155" opacity=".7"/>`;
-  }
-
-  return `<svg viewBox="0 0 380 148" xmlns="http://www.w3.org/2000/svg" aria-label="${escHtml(item.model)} 치수 도면">
-    <!-- Front width dim -->
-    <line x1="42" y1="14" x2="122" y2="14" stroke="#2563EB" stroke-width="1.2"/>
-    <line x1="42" y1="10" x2="42" y2="18" stroke="#2563EB" stroke-width="1.2"/>
-    <line x1="122" y1="10" x2="122" y2="18" stroke="#2563EB" stroke-width="1.2"/>
-    <text x="82" y="10" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB">${wLabel}</text>
-    <!-- Front height dim -->
-    <line x1="28" y1="24" x2="28" y2="120" stroke="#2563EB" stroke-width="1.2"/>
-    <line x1="24" y1="24" x2="32" y2="24" stroke="#2563EB" stroke-width="1.2"/>
-    <line x1="24" y1="120" x2="32" y2="120" stroke="#2563EB" stroke-width="1.2"/>
-    <text x="16" y="74" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563EB" transform="rotate(-90 16 74)">${hLabel}</text>
-    ${frontInner}
-    ${sideLabel ? `<text x="42" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">여유 ${sideLabel}</text>
-    <text x="122" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">여유 ${sideLabel}</text>` : `<text x="82" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">정면</text>`}
-    <!-- Side View -->
-    <rect x="242" y="28" width="90" height="92" rx="6" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
-    <!-- Wall line -->
-    <line x1="348" y1="18" x2="348" y2="124" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
-    ${openLabel ? `<!-- Open Door Arc -->
-    <rect x="196" y="54" width="46" height="40" rx="18" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <line x1="196" y1="14" x2="348" y2="14" stroke="#2563EB" stroke-width="1.2"/>
-    <text x="272" y="10" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563EB">${openLabel}</text>` : `<text x="287" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">측면 깊이</text>`}
-    <!-- Depth dim -->
-    <line x1="242" y1="129" x2="332" y2="129" stroke="#0F172A" stroke-width="1.2"/>
-    <text x="287" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#2563EB">깊이 ${dLabel}</text>
-    ${backLabel ? `<text x="287" y="42" text-anchor="middle" font-size="9" font-weight="700" fill="#E2E8F0">${backLabel}</text>` : ""}
-    ${minLabel ? `<text x="200" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">${minLabel}</text>` : ""}
-  </svg>`;
+  const extras = [];
+  if (item.doorOpen && item.doorOpen !== "-") extras.push(`도어열림 ${item.doorOpen}mm`);
+  if (item.sideGap && item.sideGap !== "-") extras.push(`좌우여유 ${item.sideGap}mm`);
+  if (item.backGap && item.backGap !== "-") extras.push(`뒤간격 ${item.backGap}mm`);
+  if (item.minDist && item.minDist !== "-") extras.push(`최소설치 ${item.minDist}mm`);
+  return `<div class="photo-dim-inner">
+    <div class="pd-w-front mono">폭 : ${escHtml(item.w)} mm</div>
+    <div class="pd-w-side mono">깊이 : ${escHtml(item.d)} mm</div>
+    <div class="pd-h mono"><span>높이<br>${escHtml(item.h)} mm</span></div>
+    <img src="diagrams/${escHtml(item.img || "combo")}.jpg" alt="${escHtml(item.model)} 정면·측면">
+    <div class="pd-labels"><span>정면</span><span>측면</span></div>
+    ${extras.length ? `<div class="pd-extras">${extras.map(e => `<span class="pd-extra mono">${escHtml(e)}</span>`).join("")}</div>` : ""}
+  </div>`;
 }
 
 function renderMethodHtml(method, firstToken) {
@@ -1236,7 +2605,7 @@ function renderMethodHtml(method, firstToken) {
 function renderQuick() {
   const row = document.getElementById("quickRow");
   const tags = state.tab === "spec"
-    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["키친핏","키친핏"],["Fit & Max","Fit"],["스타일러","스타일러"],["800mm","800"]]
+    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["키친핏","키친핏"],["Fit & Max","Fit"],["김치","김치"],["PLUX","PLUX"],["TV","TV"]]
     : state.tab === "err"
     ? [["IE 급수","IE"],["OE 배수","OE"],["4C","4C"],["5C","5C"],["UE 탈수","UE"],["dE/dC","dC"]]
     : [["워시타워","워시타워"],["RH16","RH16"],["RX스타일러","SC5"],["Smart Install","Smart Install"],["삼성 5E","5E"]];
@@ -1299,7 +2668,7 @@ function openSheet(item) {
     badges.innerHTML = `<span class="badge ${item.cls}">${escHtml(item.brand)}</span><span class="badge cat">${escHtml(item.cat)} · ${escHtml(item.sub)}</span>`;
     title.textContent = item.model;
     body.innerHTML = `
-      <div class="diagram-box">${renderSpecSvg(item)}</div>
+      <div class="photo-dim">${renderSpecSvg(item)}</div>
       <div class="dim-grid">
         <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w} mm</div></div>
         <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h} mm</div></div>
@@ -1355,7 +2724,7 @@ function render() {
   document.getElementById("tabSpec").classList.toggle("active", isSpec);
   document.getElementById("tabSpec").setAttribute("aria-selected", String(isSpec));
   document.getElementById("q").placeholder = isSpec
-    ? "모델명, 제품, 치수 검색 (예: AI 콤보, 워시타워, 키친핏)"
+    ? "모델명, 브랜드, 치수 검색 (예: AI 콤보, PLUX, 김치)"
     : isErr
     ? "에러코드, 증상, 제품 검색 (예: 4C, IE, 배수, 도어)"
     : "모델명, 제품, 버튼 검색 (예: F24, 워시타워, 5E)";
@@ -1378,10 +2747,10 @@ function render() {
     if (state.cat !== "전체" && !item.cat.includes(state.cat)) return false;
     if (!q) return true;
     const hay = isSpec
-      ? [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.cat, item.sub, item.model, item.w, item.h, item.d, item.notes.join(" ")].join(" ").toLowerCase()
+      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.sub, item.model, item.w, item.h, item.d, item.notes.join(" ")].join(" ").toLowerCase()
       : isErr
-      ? [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase()
-      : [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
+      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase()
+      : [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
   });
   rows.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
@@ -1425,7 +2794,7 @@ function render() {
             </button>
           </div>
         </div>
-        <div class="diagram-box">${renderSpecSvg(item)}</div>
+        <div class="photo-dim">${renderSpecSvg(item)}</div>
         <div class="dim-grid">
           <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w}</div></div>
           <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h}</div></div>
