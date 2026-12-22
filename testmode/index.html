@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="명장프로 가전 설치 기사용 테스트 모드(Test Mode) 진입 방법 검색기. LG·삼성 세탁기·건조기·냉장고·식기세척기·스타일러·안마의자 진입 버튼과 정상 완료 기준을 빠르게 검색합니다.">
+<meta name="description" content="명장프로 가전 설치 기사용 현장 진단 가이드. LG·삼성 세탁기·건조기·냉장고·식기세척기·스타일러·안마의자 테스트 모드(Test Mode) 진입 방법, 에러코드, 설치가이드를 빠르게 검색합니다.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<title>명장프로 현장 진단 가이드 | 테스트 모드 · 에러코드</title>
+<title>명장프로 현장 진단 가이드 | 테스트 모드 · 에러코드 · 설치가이드</title>
 <style>
 :root {
   --ground: #F2F4F8;
@@ -153,6 +153,100 @@ html, body {
   border-radius: 999px;
   white-space: nowrap;
 }
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 5px;
+  margin-bottom: 12px;
+}
+.tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  white-space: nowrap;
+  transition: background 140ms ease-out, color 140ms ease-out, transform 110ms ease-out;
+}
+.tab:active { transform: scale(.98); }
+.tab.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.tab-cnt {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .75;
+}
+/* Spec Diagram */
+.diagram-box {
+  background: var(--fill);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 10px 8px;
+}
+.diagram-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.dim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.dim-pill {
+  background: var(--fill);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.dim-pill .dl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.dim-pill .dv {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+}
+.warn-banner {
+  background: var(--err-bg);
+  border: 1px solid rgb(239 68 68 / .25);
+  color: var(--err-text);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.warn-banner strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.note-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.note-list li { margin-bottom: 4px; }
 .hero h1 {
   margin: 0 0 14px;
   font-size: 24px;
@@ -582,6 +676,7 @@ mark {
   color: var(--quiet);
   line-height: 1.48;
 }
+
 /* Detail Sheet */
 .sheet-backdrop {
   position: fixed;
@@ -696,7 +791,7 @@ mark {
           <div class="brand-sub">LG · 삼성 가전 설치 기사 전용 진단 도구</div>
         </div>
       </div>
-      <div class="ver-pill mono">PRO v2.0</div>
+      <div class="ver-pill mono">PRO v3.0</div>
     </div>
     <h1>현장 진단 가이드</h1>
     <div class="stats">
@@ -705,16 +800,16 @@ mark {
         <div class="stat-lbl">테스트 모드</div>
       </div>
       <div class="stat">
-        <div class="stat-num mono" id="stLg">38</div>
-        <div class="stat-lbl">LG 가전</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num mono" id="stSs">5</div>
-        <div class="stat-lbl">삼성 가전</div>
-      </div>
-      <div class="stat">
         <div class="stat-num mono" id="stErr">25</div>
         <div class="stat-lbl">에러코드</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mono" id="stSpec">12</div>
+        <div class="stat-lbl">설치가이드</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num mono" id="stAll">80</div>
+        <div class="stat-lbl">전체 항목</div>
       </div>
     </div>
   </div>
@@ -723,10 +818,13 @@ mark {
 <div class="wrap">
   <div class="tabs" role="tablist">
     <button type="button" class="tab active" id="tabTest" role="tab" aria-selected="true">
-      TEST MODE <span class="tab-cnt mono" id="tabTestCnt">43</span>
+      테스트 <span class="tab-cnt mono" id="tabTestCnt">43</span>
     </button>
     <button type="button" class="tab" id="tabErr" role="tab" aria-selected="false">
       에러코드 <span class="tab-cnt mono" id="tabErrCnt">25</span>
+    </button>
+    <button type="button" class="tab" id="tabSpec" role="tab" aria-selected="false">
+      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">12</span>
     </button>
   </div>
 
@@ -749,6 +847,7 @@ mark {
   </div>
 
   <div class="quick-row" id="quickRow"></div>
+  <div id="specBanner"></div>
 
   <div class="result-bar">
     <span id="countText">전체 43건</span>
@@ -871,10 +970,144 @@ const ERROR_ITEMS = [
   { id:"e-ss-lc", brand:"삼성", cls:"ss", cat:"세탁기·식기세척기", code:"LC / LC1", title:"누수 감지", cause:"호스 연결부 누수, 배수 체결 불량, 바닥 물기", check:"급수 밸브 잠그고 본체 하단·배수호스 누수 흔적 확인 → 체결부 패킹 재조립 후 건조" }
 ];
 
+const SPEC_ITEMS = [
+  {
+    id:"sp-ss-aicombo", brand:"삼성", cls:"ss", cat:"세탁·건조", sub:"일체형 콤보",
+    model:"BESPOKE AI 콤보 (WD25DB8995B*)",
+    w:"686", h:"1,110", d:"875", doorOpen:"1,430", sideGap:"20", backGap:"25", minDist:"795",
+    shape:"drum",
+    notes:[
+      "별도 건조기 상단 설치키트를 제공하지 않는 일체형 제품입니다.",
+      "단차(바닥 높이차)가 있을 때 최소 설치 거리(795mm)는 앞쪽 수평 다리(LEG)~벽면 기준입니다.",
+      "미용실·피부관리실·마사지실·뷰티샵·안마시술소·정비소·피부과·왁싱샵·병원 등 가연성/인화성 물질 취급 업체는 판매 및 설치 불가입니다."
+    ]
+  },
+  {
+    id:"sp-lg-wt", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시타워",
+    model:"LG 트롬 워시타워 (W20 / W21 · 23~24kg)",
+    w:"700", h:"1,890", d:"830", doorOpen:"1,410", sideGap:"75", backGap:"-", minDist:"-",
+    shape:"tower",
+    notes:[
+      "권장 설치 공간: 수도꼭지 측면 시 폭 850mm · 높이 2,000mm / 수도꼭지 후면 시 작업 공간 포함 폭 1,050mm.",
+      "세탁·건조 별도 직렬 설치 대비 높이가 약 8.7cm 낮습니다 (W20WAN 문 열림 1,406mm).",
+      "설치 전 수도꼭지 위치, 배수구, 반입 경로(현관~세탁실) 폭·높이를 반드시 확인하세요."
+    ]
+  },
+  {
+    id:"sp-lg-wtc", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시타워 컴팩트",
+    model:"LG 트롬 워시타워 컴팩트",
+    w:"600", h:"1,655", d:"660", doorOpen:"1,200+", sideGap:"75", backGap:"-", minDist:"-",
+    shape:"tower",
+    notes:[
+      "일반 워시타워 대비 높이 23.5cm · 폭 10cm · 깊이 17cm 슬림 설계.",
+      "권장 설치 공간: 수도꼭지 측면 기준 폭 750mm · 높이 1,765mm.",
+      "좁은 세탁실·소형 아파트 반입에 적합합니다."
+    ]
+  },
+  {
+    id:"sp-lg-wc", brand:"LG", cls:"lg", cat:"세탁·건조", sub:"워시콤보",
+    model:"LG 트롬 워시콤보 (25/15kg 기준)",
+    w:"700", h:"990", d:"830", doorOpen:"1,410+", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"drum",
+    notes:[
+      "상단 슬라이드 필터 청소 공간 250mm 필요 → 권장 설치 높이 1,240mm (미니워시 결합 시 1,600mm).",
+      "25/21kg 모델은 깊이 885mm 기준입니다.",
+      "워시콤보 컴팩트는 600 × 850 × 565mm (권장 높이 855mm)."
+    ]
+  },
+  {
+    id:"sp-ss-rf-kf", brand:"삼성", cls:"ss", cat:"냉장고", sub:"4도어 키친핏",
+    model:"BESPOKE 4도어 키친핏 615L (RF60DB9KF1*)",
+    w:"912", h:"1,853", d:"683~697", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"fridge4",
+    notes:[
+      "글래스 도어 683mm / 패널 선택형 697mm (무게 131~145kg).",
+      "현관·방문 폭이 800mm 이하이면 도어 분해 반입 여부를 먼저 확인하세요.",
+      "키친핏 장 깊이 및 상부·측면 마감 치수는 현장 실측 기준 확인 권장."
+    ]
+  },
+  {
+    id:"sp-ss-rf-fs", brand:"삼성", cls:"ss", cat:"냉장고", sub:"4도어 프리스탠딩",
+    model:"BESPOKE 4도어 852~869L (RF85DB91*)",
+    w:"912", h:"1,853", d:"930", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"fridge4",
+    notes:[
+      "대용량 프리스탠딩 깊이 930mm (무게 153~156kg).",
+      "출입문·복도 폭 800mm 이하 시 도어 분해 반입 필수 검토 (분해 불가 시 설치 제한 안내).",
+      "이동 시 바닥 찍힘 방지 보양재 및 양쪽 도어 개폐 각도 확인."
+    ]
+  },
+  {
+    id:"sp-lg-rf-fm", brand:"LG", cls:"lg", cat:"냉장고", sub:"Fit & Max 4도어",
+    model:"LG 디오스 Fit & Max 600L (M626GBB352)",
+    w:"914", h:"1,860", d:"698", doorOpen:"-", sideGap:"4", backGap:"-", minDist:"-",
+    shape:"fridge4",
+    notes:[
+      "제로클리어런스 힌지: 좌우 최소 4mm 밀착 가능 (1대 단독 4mm 밀착 시 OC-KIT6 필수).",
+      "상단 간격 최소 15mm 이상 / 페어(2대) 설치 시 가구장 높이 1,875mm · 깊이 700mm 이상.",
+      "2대 이상 연결 시 전용 페어 설치키트(OC-KIT7/8) 필요 여부 사전 확인."
+    ]
+  },
+  {
+    id:"sp-lg-rf-fs", brand:"LG", cls:"lg", cat:"냉장고", sub:"4도어 프리스탠딩",
+    model:"LG 디오스 오브제 870L (T876MEE111)",
+    w:"914", h:"1,787", d:"918", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"fridge4",
+    notes:[
+      "문 열림 각도 135° (냉장칸 기준), 무게 146kg.",
+      "출입문 폭 800mm 이하 환경은 도어 분해 반입 여부 사전 확인.",
+      "냉동실 도어 높이는 수평 조절 너트에 따라 845~853mm 범위에서 변동."
+    ]
+  },
+  {
+    id:"sp-lg-st5", brand:"LG", cls:"lg", cat:"스타일러", sub:"5벌+1 (ALL NEW)",
+    model:"LG ALL NEW 스타일러 5벌 (SC5*)",
+    w:"600", h:"1,965", d:"620", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"slim",
+    notes:[
+      "기존 S5* (600 × 1,960 × 596~605mm) 대비 깊이 620mm · 높이 1,965mm.",
+      "천장·상부장 높이와 전면 도어 열림 여유 공간을 함께 확인하세요.",
+      "바닥 수평 맞추기 및 도어 방향(양방향 모델 여부) 체크."
+    ]
+  },
+  {
+    id:"sp-lg-st3", brand:"LG", cls:"lg", cat:"스타일러", sub:"3벌+1",
+    model:"LG 스타일러 3벌 (S3*)",
+    w:"445", h:"1,850", d:"585", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"slim",
+    notes:[
+      "슬림형 3벌 + 바지관리기 1벌 기준.",
+      "드레스룸·좁은 복도 배치 시 높이 1,850mm 및 도어 열림 반경 확인."
+    ]
+  },
+  {
+    id:"sp-lg-ss4", brand:"LG", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케어 (4켤레)",
+    model:"LG 슈케어 (SS4*)",
+    w:"380", h:"1,008", d:"390", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"slim",
+    notes:[
+      "최대 4켤레, 기본 우측 열림(양방향 도어 지원).",
+      "슈케이스(SS1*)와 직렬 연결 시 최대 1대 조합 가능."
+    ]
+  },
+  {
+    id:"sp-lg-ss1", brand:"LG", cls:"lg", cat:"슈케어·슈케이스", sub:"슈케이스 (1켤레)",
+    model:"LG 슈케이스 (SS1*)",
+    w:"380", h:"328", d:"390", doorOpen:"-", sideGap:"-", backGap:"-", minDist:"-",
+    shape:"box",
+    notes:[
+      "최대 1켤레 전시·보관용, 슬라이딩 도어.",
+      "직렬 설치 시 최대 4대까지 연결 가능."
+    ]
+  }
+];
+
 const TEST_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
 const TEST_CATS = ["전체", "세탁기", "건조기", "냉장고", "스타일러", "식기세척기", "슈케어·슈케이스", "안마의자"];
 const ERR_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
 const ERR_CATS = ["전체", "세탁기", "건조기", "냉장고", "식기세척기"];
+const SPEC_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
+const SPEC_CATS = ["전체", "세탁·건조", "냉장고", "스타일러", "슈케어·슈케이스"];
 
 let state = {
   tab: "test",
@@ -939,11 +1172,82 @@ function copyText(txt) {
 }
 
 function formatCopy(item) {
+  if (state.tab === "spec") {
+    return `[${item.brand} 설치가이드] ${item.model}\n치수(W×H×D): ${item.w} × ${item.h} × ${item.d} mm` +
+      (item.doorOpen && item.doorOpen !== "-" ? `\n도어 열림 깊이: ${item.doorOpen} mm` : "") +
+      (item.sideGap && item.sideGap !== "-" ? `\n좌우 여유: ${item.sideGap} mm` : "") +
+      (item.backGap && item.backGap !== "-" ? ` / 뒤 간격: ${item.backGap} mm` : "") +
+      (item.minDist && item.minDist !== "-" ? ` / 최소 설치 거리: ${item.minDist} mm` : "") +
+      `\n유의사항:\n- ` + item.notes.join("\n- ");
+  }
   if (state.tab === "err") {
     return `[${item.brand} 에러코드] ${item.code} - ${item.title}\n적용: ${item.cat}\n원인: ${item.cause}\n1차 점검: ${item.check}`;
   }
   const doneTxt = [item.doneCode, item.doneNote].filter(Boolean).join(" / ");
   return `[${item.brand} ${item.cat} · ${item.sub}] ${item.model}\n진입: ${item.method}\n정상 완료: ${doneTxt}`;
+}
+
+function renderSpecSvg(item) {
+  // Clean blueprint SVG showing front + side proportions + key mm dimensions
+  const wLabel = item.w + " mm";
+  const hLabel = item.h + " mm";
+  const dLabel = item.d + " mm";
+  const sideLabel = item.sideGap && item.sideGap !== "-" ? `${item.sideGap}mm` : "";
+  const backLabel = item.backGap && item.backGap !== "-" ? `뒤 ${item.backGap}mm` : "";
+  const openLabel = item.doorOpen && item.doorOpen !== "-" ? `도어열림 ${item.doorOpen}mm` : "";
+  const minLabel = item.minDist && item.minDist !== "-" ? `최소 ${item.minDist}mm` : "";
+
+  let frontInner = "";
+  if (item.shape === "drum") {
+    frontInner = `<rect x="44" y="34" width="76" height="84" rx="7" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="82" cy="80" r="26" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+      <circle cx="82" cy="80" r="18" fill="#1E293B"/>
+      <rect x="52" y="41" width="24" height="7" rx="2" fill="#38BDF8" opacity=".8"/>`;
+  } else if (item.shape === "tower") {
+    frontInner = `<rect x="48" y="22" width="68" height="98" rx="7" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+      <circle cx="82" cy="48" r="19" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>
+      <rect x="54" y="69" width="56" height="6" rx="2" fill="#38BDF8" opacity=".75"/>
+      <circle cx="82" cy="96" r="19" fill="#0F172A" stroke="#94A3B8" stroke-width="1.8"/>`;
+  } else if (item.shape === "fridge4") {
+    frontInner = `<rect x="42" y="24" width="80" height="96" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+      <line x1="82" y1="24" x2="82" y2="120" stroke="#475569" stroke-width="1.5"/>
+      <line x1="42" y1="74" x2="122" y2="74" stroke="#475569" stroke-width="1.5"/>`;
+  } else if (item.shape === "box") {
+    frontInner = `<rect x="48" y="54" width="68" height="58" rx="6" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+      <rect x="56" y="62" width="52" height="42" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>`;
+  } else {
+    frontInner = `<rect x="56" y="22" width="52" height="98" rx="6" fill="#475569" stroke="#64748B" stroke-width="1.5"/>
+      <rect x="64" y="34" width="12" height="72" rx="2" fill="#334155" opacity=".7"/>`;
+  }
+
+  return `<svg viewBox="0 0 380 148" xmlns="http://www.w3.org/2000/svg" aria-label="${escHtml(item.model)} 치수 도면">
+    <!-- Front width dim -->
+    <line x1="42" y1="14" x2="122" y2="14" stroke="#2563EB" stroke-width="1.2"/>
+    <line x1="42" y1="10" x2="42" y2="18" stroke="#2563EB" stroke-width="1.2"/>
+    <line x1="122" y1="10" x2="122" y2="18" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="82" y="10" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563EB">${wLabel}</text>
+    <!-- Front height dim -->
+    <line x1="28" y1="24" x2="28" y2="120" stroke="#2563EB" stroke-width="1.2"/>
+    <line x1="24" y1="24" x2="32" y2="24" stroke="#2563EB" stroke-width="1.2"/>
+    <line x1="24" y1="120" x2="32" y2="120" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="16" y="74" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563EB" transform="rotate(-90 16 74)">${hLabel}</text>
+    ${frontInner}
+    ${sideLabel ? `<text x="42" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">여유 ${sideLabel}</text>
+    <text x="122" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">여유 ${sideLabel}</text>` : `<text x="82" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#64748B">정면</text>`}
+    <!-- Side View -->
+    <rect x="242" y="28" width="90" height="92" rx="6" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+    <!-- Wall line -->
+    <line x1="348" y1="18" x2="348" y2="124" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+    ${openLabel ? `<!-- Open Door Arc -->
+    <rect x="196" y="54" width="46" height="40" rx="18" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="196" y1="14" x2="348" y2="14" stroke="#2563EB" stroke-width="1.2"/>
+    <text x="272" y="10" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563EB">${openLabel}</text>` : `<text x="287" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">측면 깊이</text>`}
+    <!-- Depth dim -->
+    <line x1="242" y1="129" x2="332" y2="129" stroke="#0F172A" stroke-width="1.2"/>
+    <text x="287" y="142" text-anchor="middle" font-size="10" font-weight="800" fill="#2563EB">깊이 ${dLabel}</text>
+    ${backLabel ? `<text x="340" y="76" text-anchor="end" font-size="9" font-weight="700" fill="#64748B">${backLabel}</text>` : ""}
+    ${minLabel ? `<text x="200" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#B45309">${minLabel}</text>` : ""}
+  </svg>`;
 }
 
 function renderMethodHtml(method, firstToken) {
@@ -969,9 +1273,11 @@ function renderMethodHtml(method, firstToken) {
 
 function renderQuick() {
   const row = document.getElementById("quickRow");
-  const tags = state.tab === "test"
-    ? [["워시타워","워시타워"],["RH16","RH16"],["RX스타일러","SC5"],["Smart Install","Smart Install"],["삼성 5E","5E"]]
-    : [["IE 급수","IE"],["OE 배수","OE"],["4C","4C"],["5C","5C"],["UE 탈수","UE"],["dE/dC","dC"]];
+  const tags = state.tab === "spec"
+    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["키친핏","키친핏"],["Fit & Max","Fit"],["스타일러","스타일러"],["800mm","800"]]
+    : state.tab === "err"
+    ? [["IE 급수","IE"],["OE 배수","OE"],["4C","4C"],["5C","5C"],["UE 탈수","UE"],["dE/dC","dC"]]
+    : [["워시타워","워시타워"],["RH16","RH16"],["RX스타일러","SC5"],["Smart Install","Smart Install"],["삼성 5E","5E"]];
   row.innerHTML = tags.map(([lbl, q]) => `<button type="button" class="hint-tag" data-q="${escHtml(q)}">${escHtml(lbl)}</button>`).join("");
   row.querySelectorAll(".hint-tag").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -987,9 +1293,10 @@ function renderQuick() {
 
 function renderChips() {
   const isErr = state.tab === "err";
-  const brands = isErr ? ERR_BRANDS : TEST_BRANDS;
-  const cats = isErr ? ERR_CATS : TEST_CATS;
-  const src = isErr ? ERROR_ITEMS : TEST_ITEMS;
+  const isSpec = state.tab === "spec";
+  const brands = isSpec ? SPEC_BRANDS : isErr ? ERR_BRANDS : TEST_BRANDS;
+  const cats = isSpec ? SPEC_CATS : isErr ? ERR_CATS : TEST_CATS;
+  const src = isSpec ? SPEC_ITEMS : isErr ? ERROR_ITEMS : TEST_ITEMS;
   const pinCount = src.filter(x => isPinned(x.id)).length;
 
   const bWrap = document.getElementById("brandChips");
@@ -1026,7 +1333,19 @@ function openSheet(item) {
   const title = document.getElementById("sheetTitle");
   const body = document.getElementById("sheetBody");
 
-  if (state.tab === "err") {
+  if (state.tab === "spec") {
+    badges.innerHTML = `<span class="badge ${item.cls}">${escHtml(item.brand)}</span><span class="badge cat">${escHtml(item.cat)} · ${escHtml(item.sub)}</span>`;
+    title.textContent = item.model;
+    body.innerHTML = `
+      <div class="diagram-box">${renderSpecSvg(item)}</div>
+      <div class="dim-grid">
+        <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w} mm</div></div>
+        <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h} mm</div></div>
+        <div class="dim-pill"><div class="dl">깊이 (D)</div><div class="dv mono">${item.d} mm</div></div>
+      </div>
+      <div><div class="sheet-lbl">설치 유의사항</div><div class="sheet-box"><ul class="note-list">${item.notes.map(n => `<li>${escHtml(n)}</li>`).join("")}</ul></div></div>
+    `;
+  } else if (state.tab === "err") {
     badges.innerHTML = `<span class="badge ${item.cls}">${escHtml(item.brand)}</span><span class="badge cat">${escHtml(item.cat)}</span>`;
     title.textContent = `${item.code} · ${item.title}`;
     body.innerHTML = `
@@ -1058,20 +1377,30 @@ function closeSheet() {
 function render() {
   // Update header stats dynamically
   document.getElementById("stTotal").textContent = TEST_ITEMS.length;
-  document.getElementById("stLg").textContent = TEST_ITEMS.filter(x => x.brand === "LG").length;
-  document.getElementById("stSs").textContent = TEST_ITEMS.filter(x => x.brand === "삼성").length;
   document.getElementById("stErr").textContent = ERROR_ITEMS.length;
+  document.getElementById("stSpec").textContent = SPEC_ITEMS.length;
+  document.getElementById("stAll").textContent = TEST_ITEMS.length + ERROR_ITEMS.length + SPEC_ITEMS.length;
   document.getElementById("tabTestCnt").textContent = TEST_ITEMS.length;
   document.getElementById("tabErrCnt").textContent = ERROR_ITEMS.length;
+  document.getElementById("tabSpecCnt").textContent = SPEC_ITEMS.length;
 
   const isErr = state.tab === "err";
-  document.getElementById("tabTest").classList.toggle("active", !isErr);
-  document.getElementById("tabTest").setAttribute("aria-selected", String(!isErr));
+  const isSpec = state.tab === "spec";
+  document.getElementById("tabTest").classList.toggle("active", !isErr && !isSpec);
+  document.getElementById("tabTest").setAttribute("aria-selected", String(!isErr && !isSpec));
   document.getElementById("tabErr").classList.toggle("active", isErr);
   document.getElementById("tabErr").setAttribute("aria-selected", String(isErr));
-  document.getElementById("q").placeholder = isErr
+  document.getElementById("tabSpec").classList.toggle("active", isSpec);
+  document.getElementById("tabSpec").setAttribute("aria-selected", String(isSpec));
+  document.getElementById("q").placeholder = isSpec
+    ? "모델명, 제품, 치수 검색 (예: AI 콤보, 워시타워, 키친핏)"
+    : isErr
     ? "에러코드, 증상, 제품 검색 (예: 4C, IE, 배수, 도어)"
     : "모델명, 제품, 버튼 검색 (예: F24, 워시타워, 5E)";
+
+  document.getElementById("specBanner").innerHTML = isSpec
+    ? `<div class="warn-banner"><strong>현장 반입 · 설치 불가 공통 유의</strong>· <strong>건조기/콤보 설치 불가 업종</strong>: 미용실·피부관리실·마사지실·뷰티샵·안마시술소·정비소·피부과·왁싱샵·병원 등 가연성/인화성 물질 취급 업체<br>· <strong>냉장고 반입</strong>: 현관·방문 폭 800mm 이하이면 도어 분해 반입 여부를 먼저 확인하세요.</div>`
+    : "";
 
   renderChips();
   renderQuick();
@@ -1079,14 +1408,16 @@ function render() {
   const q = state.q.trim();
   document.getElementById("clearBtn").classList.toggle("show", q.length > 0);
   const firstToken = q.split(/\s+/).filter(Boolean)[0] || "";
-  const src = isErr ? ERROR_ITEMS : TEST_ITEMS;
+  const src = isSpec ? SPEC_ITEMS : isErr ? ERROR_ITEMS : TEST_ITEMS;
 
   let rows = src.filter(item => {
     if (state.brand === "즐겨찾기" && !isPinned(item.id)) return false;
     if (state.brand !== "전체" && state.brand !== "즐겨찾기" && item.brand !== state.brand) return false;
     if (state.cat !== "전체" && !item.cat.includes(state.cat)) return false;
     if (!q) return true;
-    const hay = isErr
+    const hay = isSpec
+      ? [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.cat, item.sub, item.model, item.w, item.h, item.d, item.notes.join(" ")].join(" ").toLowerCase()
+      : isErr
       ? [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase()
       : [item.brand, item.brand === "LG" ? "엘지" : "삼전", item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
     return q.toLowerCase().split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
@@ -1113,7 +1444,34 @@ function render() {
     const el = document.createElement("article");
     el.className = "item";
 
-    if (isErr) {
+    if (isSpec) {
+      el.innerHTML = `
+        <div class="item-top">
+          <div style="min-width:0">
+            <div class="badges">
+              <span class="badge ${item.cls}">${escHtml(item.brand)}</span>
+              <span class="badge cat">${highlight(item.cat, firstToken)} · ${highlight(item.sub, firstToken)}</span>
+            </div>
+            <div class="model" style="font-size:17px">${highlight(item.model, firstToken)}</div>
+          </div>
+          <div class="actions">
+            <button type="button" class="ico-btn ${pinned ? "pinned" : ""}" data-act="pin" aria-label="즐겨찾기">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="${pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <button type="button" class="ico-btn" data-act="copy" aria-label="문구 복사">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="diagram-box">${renderSpecSvg(item)}</div>
+        <div class="dim-grid">
+          <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w}</div></div>
+          <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h}</div></div>
+          <div class="dim-pill"><div class="dl">깊이 (D)</div><div class="dv mono">${item.d}</div></div>
+        </div>
+        <div class="done-note">${highlight(item.notes[0], firstToken)}</div>
+      `;
+    } else if (isErr) {
       el.innerHTML = `
         <div class="item-top">
           <div style="min-width:0">
@@ -1180,6 +1538,9 @@ document.getElementById("tabTest").addEventListener("click", () => {
 });
 document.getElementById("tabErr").addEventListener("click", () => {
   state.tab = "err"; state.cat = "전체"; state.brand = "전체"; saveSession(); render();
+});
+document.getElementById("tabSpec").addEventListener("click", () => {
+  state.tab = "spec"; state.cat = "전체"; state.brand = "전체"; saveSession(); render();
 });
 const input = document.getElementById("q");
 input.value = state.q;
