@@ -1,7 +1,7 @@
 {
-  "name": "명장프로 테스트 모드 검색기",
+  "name": "하이마트 테스트 모드 검색기",
   "short_name": "테스트모드",
-  "description": "LG·삼성 가전 테스트 모드(Test Mode) 진입 방법 검색기",
+  "description": "LG·삼성·PLUX 가전 테스트 모드(Test Mode) 진입 방법 검색기",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/testmode/",
