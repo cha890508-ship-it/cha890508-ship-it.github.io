@@ -638,7 +638,6 @@ mark {
   color: var(--quiet);
   line-height: 1.48;
 }
-
 /* Detail Sheet */
 .sheet-backdrop {
   position: fixed;
@@ -838,6 +837,13 @@ mark {
   border-radius: 999px;
 }
 
+
+.pd-extra.vesa {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
 </style>
 </head>
 <body>
@@ -849,10 +855,10 @@ mark {
         <div class="brand-mark">명</div>
         <div>
           <div class="brand-name">명장프로 현장 매뉴얼</div>
-          <div class="brand-sub">LG · 삼성 가전 설치 기사 전용 진단 도구</div>
+          <div class="brand-sub">LG · 삼성 · PLUX 가전 설치 기사 전용 진단 도구</div>
         </div>
       </div>
-      <div class="ver-pill mono">PRO v4.0</div>
+      <div class="ver-pill mono">PRO v4.1</div>
     </div>
     <h1>현장 진단 가이드</h1>
     <div class="stats">
@@ -865,11 +871,11 @@ mark {
         <div class="stat-lbl">에러코드</div>
       </div>
       <div class="stat">
-        <div class="stat-num mono" id="stSpec">69</div>
+        <div class="stat-num mono" id="stSpec">99</div>
         <div class="stat-lbl">설치가이드</div>
       </div>
       <div class="stat">
-        <div class="stat-num mono" id="stAll">137</div>
+        <div class="stat-num mono" id="stAll">167</div>
         <div class="stat-lbl">전체 항목</div>
       </div>
     </div>
@@ -885,7 +891,7 @@ mark {
       에러코드 <span class="tab-cnt mono" id="tabErrCnt">25</span>
     </button>
     <button type="button" class="tab" id="tabSpec" role="tab" aria-selected="false">
-      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">69</span>
+      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">99</span>
     </button>
   </div>
 
@@ -2328,8 +2334,10 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 719×423×75mm, 스탠드 포함 719×484×208mm, 3.6(4.1)kg.",
       "VESA 100×100mm, 에너지 1등급·56W, 스탠드형(자가설치).",
-      "스탠드 높이 484mm·깊이 208mm — TV장 폭과 벽면 여유 확인."
-    ]
+      "스탠드 높이 484mm·깊이 208mm — TV장 폭과 벽면 여유 확인.",
+      "롯데하이마트 공식 상품 페이지 스펙에 \"VESA간격 100 X 100mm\" 표기 확인(제조사 제공 상품정보). 볼트 규격은 미표기."
+    ],
+    "vesa": "100×100"
   },
   {
     "id": "sp-plux-tv32ql",
@@ -2349,7 +2357,8 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 718×422×85mm, 스탠드 포함 718×468×180mm.",
       "QLED FHD, 1등급·45W, 구글TV 5.0, HDMI 2개.",
-      "2025년 9월 출시, 스탠드형."
+      "2025년 9월 출시, 스탠드형.",
+      "롯데하이마트·다나와·에누리 상품 스펙에 VESA/베사홀 항목이 공개되어 있지 않아 확인 불가(-). 현장 실측 필요."
     ]
   },
   {
@@ -2370,8 +2379,10 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 957×556×84mm, 스탠드 포함 957×604×206mm.",
       "VESA 200×200mm, QLED 4K, 1등급·75W, HDMI 2.1 3개.",
-      "이동형 스탠드(PLX-43STWH) 패키지 옵션 — 조립·바퀴 축 하중 확인."
-    ]
+      "이동형 스탠드(PLX-43STWH) 패키지 옵션 — 조립·바퀴 축 하중 확인.",
+      "에누리·다나와 상품 상세정보에 \"베사홀 200x200mm\" 표기 확인. 볼트 규격은 미표기."
+    ],
+    "vesa": "200×200"
   },
   {
     "id": "sp-plux-tv43fh",
@@ -2391,7 +2402,8 @@ const SPEC_ITEMS = [
     "notes": [
       "스탠드 포함 955×603×180mm·6.3kg(에누리·오늘의집 표기).",
       "일부 상품고시에 954×654×180mm로 표기 — 현장 실측 기준으로 확인.",
-      "LED FHD, 1등급·70W, 구글TV, HDMI 3개, 스탠드형 자가설치."
+      "LED FHD, 1등급·70W, 구글TV, HDMI 3개, 스탠드형 자가설치.",
+      "에누리·오늘의집 상품 스펙에 VESA/베사홀 항목이 없어 확인 불가(-). 현장 실측 필요."
     ]
   },
   {
@@ -2412,7 +2424,8 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 1,100×640×80mm, 스탠드 포함 1,100×691×260mm, 8.6(9.1)kg.",
       "스탠드 폭 1,004mm — TV장 폭이 1,004mm 이상인지 확인.",
-      "QLED 4K, 3등급·100W, 구글TV, 돌비비전·돌비애트모스."
+      "QLED 4K, 3등급·100W, 구글TV, 돌비비전·돌비애트모스.",
+      "에누리·다나와 상품 스펙에 VESA/베사홀 항목이 없어 확인 불가(-). 현장 실측 필요."
     ]
   },
   {
@@ -2433,7 +2446,8 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 1,225×705×80mm, 스탠드 포함 1,225×756×260mm, 11.0(11.5)kg.",
       "스탠드 폭 1,022mm — TV장 폭 실측 후 배치.",
-      "QLED 4K, 3등급·110W, 구글TV 5.0, 벽걸이·스탠드 옵션."
+      "QLED 4K, 3등급·110W, 구글TV 5.0, 벽걸이·스탠드 옵션.",
+      "에누리·SK스토아 상품 스펙에 VESA/베사홀 항목이 없어 확인 불가(-). 현장 실측 필요."
     ]
   },
   {
@@ -2454,7 +2468,8 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 1,445×832×92mm, 스탠드 포함 1,445×888×278mm.",
       "QLED 4K 120Hz, 4등급·200W, 구글TV.",
-      "스탠드 포함 높이 888mm·깊이 278mm — TV장·벽면 간섭 확인."
+      "스탠드 포함 높이 888mm·깊이 278mm — TV장·벽면 간섭 확인.",
+      "에누리 상품 스펙에 VESA/베사홀 항목이 없어 확인 불가(-). 현장 실측 필요."
     ]
   },
   {
@@ -2475,7 +2490,728 @@ const SPEC_ITEMS = [
     "notes": [
       "본체 1,670×957×81mm, 스탠드 포함 1,670×1,026×370mm.",
       "미니LED 4K 144Hz, 4등급, HDMI 2.1 4개, 구글TV.",
-      "75인치(폭 1,670mm) — 엘리베이터·계단 반입 경로와 TV장 폭 확인."
+      "75인치(폭 1,670mm) — 엘리베이터·계단 반입 경로와 TV장 폭 확인.",
+      "다나와 상품 스펙에 베사홀 항목이 \"-\"로 표기되어 확인 불가(-). 현장 실측 필요."
+    ]
+  },
+  {
+    "id": "sp-ss-43uh8000",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Crystal UHD UH8000 · 43인치 (2026) · 6.5kg",
+    "model": "삼성 Crystal UHD UH8000 43인치 (KU43UH8000FXKR)",
+    "w": "957.8",
+    "h": "558.8",
+    "d": "76.3",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "200×200",
+    "bolt": "M8 (체결 깊이 23–25mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 957.8×558.8×76.3mm, 스탠드 포함 957.8 x 609 x 157 mm.",
+      "스탠드 제외 무게 6.5kg (스탠드 포함 6.7kg).",
+      "VESA 200×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 23–25mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-43qd67",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "QLED 4K QD67 · 43인치 (2024) · 8.4kg",
+    "model": "삼성 QLED 4K QD67 43인치 (KQ43QD67AFXKR)",
+    "w": "965.5",
+    "h": "559.4",
+    "d": "25.7",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "200×200",
+    "bolt": "M8 (체결 깊이 11–13mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 965.5×559.4×25.7mm, 스탠드 포함 965.5 x 598.1 x 181 mm.",
+      "스탠드 제외 무게 8.4kg (스탠드 포함 8.6kg).",
+      "VESA 200×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 11–13mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2024년 3월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-50mh70",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Mini LED MH70 · 50인치 (2026) · 8.5kg",
+    "model": "삼성 Mini LED MH70 50인치 (KU50MH70AFXKR)",
+    "w": "1,110.8",
+    "h": "643.8",
+    "d": "76.4",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "200×200",
+    "bolt": "M8 (체결 깊이 23–25mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,110.8×643.8×76.4mm, 스탠드 포함 1110.8 x 696 x 199 mm.",
+      "스탠드 제외 무게 8.5kg (스탠드 포함 8.8kg).",
+      "VESA 200×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 23–25mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-55qnh80",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Neo QLED 4K QNH80 · 55인치 (2026) · 13.2kg",
+    "model": "삼성 Neo QLED 4K QNH80 55인치 (KQ55QNH80AFXKR)",
+    "w": "1,224",
+    "h": "708",
+    "d": "52",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "M8 (체결 깊이 18–20mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,224×708×52mm, 스탠드 포함 1224 x 744 x 218 mm.",
+      "스탠드 제외 무게 13.2kg (스탠드 포함 13.5kg).",
+      "VESA 300×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 18–20mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 144 Hz (VRR Support), 에너지효율 4등급."
+    ]
+  },
+  {
+    "id": "sp-ss-55sh90",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "OLED SH90 · 55인치 (2026) · 16.0kg",
+    "model": "삼성 OLED SH90 55인치 (KQ55SH90AFXKR)",
+    "w": "1,225.4",
+    "h": "708.6",
+    "d": "39.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "M8 (체결 깊이 28–30mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,225.4×708.6×39.9mm, 스탠드 포함 1225.4 x 773.6 x 265.2 mm.",
+      "스탠드 제외 무게 16.0kg (스탠드 포함 17.3kg).",
+      "VESA 300×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 28–30mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 165 Hz (VRR Support), 에너지효율 4등급."
+    ]
+  },
+  {
+    "id": "sp-ss-65qnh80",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Neo QLED 4K QNH80 · 65인치 (2026) · 17.2kg",
+    "model": "삼성 Neo QLED 4K QNH80 65인치 (KQ65QNH80AFXKR)",
+    "w": "1,442.9",
+    "h": "831.2",
+    "d": "52",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×300",
+    "bolt": "M8 (체결 깊이 18–20mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,442.9×831.2×52mm, 스탠드 포함 1442.9 x 867.1 x 256.8 mm.",
+      "스탠드 제외 무게 17.2kg (스탠드 포함 17.6kg).",
+      "VESA 400×300mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 18–20mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 144 Hz (VRR Support), 에너지효율 4등급."
+    ]
+  },
+  {
+    "id": "sp-ss-65sh93",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "OLED SH93 · 65인치 (2026) · 21.2kg",
+    "model": "삼성 OLED SH93 65인치 (KQ65SH93AFXKR)",
+    "w": "1,444.3",
+    "h": "831.7",
+    "d": "39.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "M8 (체결 깊이 28–30mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,444.3×831.7×39.9mm, 스탠드 포함 1444.3 x 896.7 x 265.2 mm.",
+      "스탠드 제외 무게 21.2kg (스탠드 포함 22.5kg).",
+      "VESA 300×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 28–30mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 165 Hz (VRR Support), 에너지효율 4등급."
+    ]
+  },
+  {
+    "id": "sp-ss-65uh8500",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Crystal UHD UH8500 · 65인치 (2026) · 14.1kg",
+    "model": "삼성 Crystal UHD UH8500 65인치 (KU65UH8500FXKR)",
+    "w": "1,444.1",
+    "h": "831.2",
+    "d": "76.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "200×200",
+    "bolt": "M8 (체결 깊이 23–25mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,444.1×831.2×76.8mm, 스탠드 포함 1444.1 x 882.2 x 222 mm.",
+      "스탠드 제외 무게 14.1kg (스탠드 포함 14.4kg).",
+      "VESA 200×200mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 23–25mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-75qnh80",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Neo QLED 4K QNH80 · 75인치 (2026) · 23kg",
+    "model": "삼성 Neo QLED 4K QNH80 75인치 (KQ75QNH80AFXKR)",
+    "w": "1,666.6",
+    "h": "957.8",
+    "d": "52.3",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×300",
+    "bolt": "M8 (체결 깊이 18–20mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,666.6×957.8×52.3mm, 스탠드 포함 1666.6 x 993.8 x 319.8 mm.",
+      "스탠드 제외 무게 23kg (스탠드 포함 23.5kg).",
+      "VESA 400×300mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 18–20mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 144 Hz (VRR Support), 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-75qf7s",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "QLED 4K QF7S · 75인치 (2025) · 25.3kg",
+    "model": "삼성 QLED 4K QF7S 75인치 (KQ75QF7SAFXKR)",
+    "w": "1,677.5",
+    "h": "962.4",
+    "d": "61.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×400",
+    "bolt": "M8 (체결 깊이 19–21mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,677.5×962.4×61.1mm, 스탠드 포함 1677.5 x 1006.3 x 325 mm.",
+      "스탠드 제외 무게 25.3kg (스탠드 포함 25.80kg).",
+      "VESA 400×400mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 19–21mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2025년 4월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-77sh85",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "OLED SH85 · 77인치 (2026) · 28.1kg",
+    "model": "삼성 OLED SH85 77인치 (KQ77SH85AEXKR)",
+    "w": "1,721.4",
+    "h": "991.4",
+    "d": "33.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×300",
+    "bolt": "M8 (체결 깊이 19–21mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,721.4×991.4×33.9mm, 스탠드 포함 1721.4 x 1060 x 330.2 mm.",
+      "스탠드 제외 무게 28.1kg (스탠드 포함 28.8kg).",
+      "VESA 400×300mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 19–21mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 120 Hz (VRR Support), 에너지효율 3등급."
+    ]
+  },
+  {
+    "id": "sp-ss-83sh93",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "OLED SH93 · 83인치 (2026) · 37.6kg",
+    "model": "삼성 OLED SH93 83인치 (KQ83SH93AEXKR)",
+    "w": "1,851.0",
+    "h": "1,062.8",
+    "d": "44.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×300",
+    "bolt": "M8 (체결 깊이 28–30mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,851.0×1,062.8×44.9mm, 스탠드 포함 1851.0 x 1133.7 x 359.0 mm.",
+      "스탠드 제외 무게 37.6kg (스탠드 포함 39.4kg).",
+      "VESA 400×300mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 28–30mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 165 Hz (VRR Support), 에너지효율 4등급."
+    ]
+  },
+  {
+    "id": "sp-ss-85qnh80",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Neo QLED 4K QNH80 · 85인치 (2026) · 32.1kg",
+    "model": "삼성 Neo QLED 4K QNH80 85인치 (KQ85QNH80AFXKR)",
+    "w": "1,888.8",
+    "h": "1,083.2",
+    "d": "52.5",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "600×400",
+    "bolt": "M8 (체결 깊이 18–20mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,888.8×1,083.2×52.5mm, 스탠드 포함 1888.8 x 1123 x 369 mm.",
+      "스탠드 제외 무게 32.1kg (스탠드 포함 32.8kg).",
+      "VESA 600×400mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 18–20mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 144 Hz (VRR Support), 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-85uh8500",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Crystal UHD UH8500 · 85인치 (2026) · 28.4kg",
+    "model": "삼성 Crystal UHD UH8500 85인치 (KU85UH8500FXKR)",
+    "w": "1,889.9",
+    "h": "1,083.5",
+    "d": "77",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×300",
+    "bolt": "M8 (체결 깊이 10–12mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,889.9×1,083.5×77mm, 스탠드 포함 1889.9 x 1132.8 x 326 mm.",
+      "스탠드 제외 무게 28.4kg (스탠드 포함 28.9kg).",
+      "VESA 400×300mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 10–12mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 60Hz, 에너지효율 1등급."
+    ]
+  },
+  {
+    "id": "sp-ss-98qf7a",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "QLED 4K QF7A · 98인치 (2025) · 52.2kg",
+    "model": "삼성 QLED 4K QF7A 98인치 (KQ98QF7AAFXKR)",
+    "w": "2,181.1",
+    "h": "1,244.1",
+    "d": "63.5",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "600×400",
+    "bolt": "M8 (체결 깊이 19–21mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 2,181.1×1,244.1×63.5mm, 스탠드 포함 2181.1 x 1298.2 x 402.3 mm.",
+      "스탠드 제외 무게 52.2kg (스탠드 포함 53.8kg).",
+      "VESA 600×400mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 19–21mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2025년 12월, 주사율 120Hz, 에너지효율 등급."
+    ]
+  },
+  {
+    "id": "sp-ss-98uh9000",
+    "brand": "삼성",
+    "cls": "ss",
+    "cat": "TV",
+    "sub": "Crystal UHD UH9000 · 98인치 (2026) · 51.8kg",
+    "model": "삼성 Crystal UHD UH9000 98인치 (KU98UH9000FXKR)",
+    "w": "2,181.1",
+    "h": "1,244.1",
+    "d": "63.5",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "600×400",
+    "bolt": "M8 (체결 깊이 19–21mm)",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 2,181.1×1,244.1×63.5mm, 스탠드 포함 2181.1 x 1298.2 x 402.3 mm.",
+      "스탠드 제외 무게 51.8kg (스탠드 포함 53.4kg).",
+      "VESA 600×400mm, 볼트 M8(삼성 설치가이드 기준 체결 깊이 19–21mm) — 공식 제품 스펙의 VESA 규격과 일치 확인.",
+      "출시: 2026년 4월, 주사율 144 Hz (VRR Support), 에너지효율 비대상등급."
+    ]
+  },
+  {
+    "id": "sp-lg-43qned70bka",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "QNED AI · 43인치 (2026) · 6.4kg",
+    "model": "LG QNED AI 43인치 (43QNED70BKA)",
+    "w": "959",
+    "h": "563",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 959×563×70.8mm, 스탠드 포함 959 x 618 x 200.",
+      "스탠드 제외 무게 6.4kg (스탠드 포함 6.5kg), 화면 사이즈 107 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 mini LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-43nu850bena",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 43인치 (2026) · 6.4kg",
+    "model": "LG NANO 4K UHD AI 43인치 (43NU850BENA)",
+    "w": "959",
+    "h": "563",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 959×563×70.8mm, 스탠드 포함 959 x 618 x 200.",
+      "스탠드 제외 무게 6.4kg (스탠드 포함 6.5kg), 화면 사이즈 107 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-50nu850bxna",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 50인치 (2026) · 8.2kg",
+    "model": "LG NANO 4K UHD AI 50인치 (50NU850BXNA)",
+    "w": "1,112",
+    "h": "649",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,112×649×70.8mm, 스탠드 포함 1,112 x 711 x 230.",
+      "스탠드 제외 무게 8.2kg (스탠드 포함 8.3kg), 화면 사이즈 125 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-oled55c6",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "OLED evo AI · 55인치 (2026) · 14.1kg",
+    "model": "LG OLED evo AI 55인치 (OLED55C6ENA)",
+    "w": "1,222",
+    "h": "703",
+    "d": "45.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,222×703×45.1mm, 스탠드 포함 1,222 x 757 x 230.",
+      "스탠드 제외 무게 14.1kg (스탠드 포함 15.9kg), 화면 사이즈 138 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 올레드, 주사율 120Hz (VRR 최대 165Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-55nu850bena",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 55인치 (2026) · 9.5kg",
+    "model": "LG NANO 4K UHD AI 55인치 (55NU850BENA)",
+    "w": "1,228",
+    "h": "715",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,228×715×70.8mm, 스탠드 포함 1,228 x 776 x 230.",
+      "스탠드 제외 무게 9.5kg (스탠드 포함 9.6kg), 화면 사이즈 138 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-oled65c6",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "OLED evo AI · 65인치 (2026) · 16.6kg",
+    "model": "LG OLED evo AI 65인치 (OLED65C6ENA)",
+    "w": "1,441",
+    "h": "826",
+    "d": "45.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,441×826×45.1mm, 스탠드 포함 1,441 x 880 x 230.",
+      "스탠드 제외 무게 16.6kg (스탠드 포함 18.4kg), 화면 사이즈 163 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 올레드, 주사율 120Hz (VRR 최대 165Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-65qned8m",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "QNED evo AI · 65인치 (2026) · 13.9kg",
+    "model": "LG QNED evo AI 65인치 (65QNED8MBEA)",
+    "w": "1,447",
+    "h": "838",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,447×838×70.8mm, 스탠드 포함 1,447 x 901 x 269.",
+      "스탠드 제외 무게 13.9kg (스탠드 포함 14.1kg), 화면 사이즈 163 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 mini LED, 주사율 120Hz (VRR 최대 144Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-65nu850bena",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 65인치 (2026) · 13.9kg",
+    "model": "LG NANO 4K UHD AI 65인치 (65NU850BENA)",
+    "w": "1,447",
+    "h": "838",
+    "d": "70.8",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,447×838×70.8mm, 스탠드 포함 1,447 x 901 x 269.",
+      "스탠드 제외 무게 13.9kg (스탠드 포함 14.1kg), 화면 사이즈 163 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-75qned8m",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "QNED evo AI · 75인치 (2026) · 22.1kg",
+    "model": "LG QNED evo AI 75인치 (75QNED8MBEA)",
+    "w": "1,669",
+    "h": "963",
+    "d": "72.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×300",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,669×963×72.1mm, 스탠드 포함 1,669 x 1,026 x 361.",
+      "스탠드 제외 무게 22.1kg (스탠드 포함 22.5kg), 화면 사이즈 189 cm.",
+      "VESA 300×300mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 mini LED, 주사율 120Hz (VRR 최대 144Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-75nu850bena",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 75인치 (2026) · 22.1kg",
+    "model": "LG NANO 4K UHD AI 75인치 (75NU850BENA)",
+    "w": "1,669",
+    "h": "963",
+    "d": "72.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×300",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,669×963×72.1mm, 스탠드 포함 1,669 x 1,026 x 361.",
+      "스탠드 제외 무게 22.1kg (스탠드 포함 22.5kg), 화면 사이즈 189 cm.",
+      "VESA 300×300mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 60Hz."
+    ]
+  },
+  {
+    "id": "sp-lg-oled77c6",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "OLED evo AI · 77인치 (2026) · 23.5kg",
+    "model": "LG OLED evo AI 77인치 (OLED77C6QNA)",
+    "w": "1,711",
+    "h": "982",
+    "d": "47.1",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "300×200",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,711×982×47.1mm, 스탠드 포함 1,711 x 1,035 x 267.",
+      "스탠드 제외 무게 23.5kg (스탠드 포함 27.0kg), 화면 사이즈 194 cm.",
+      "VESA 300×200mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 올레드, 주사율 120Hz (VRR 최대 165Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-oled83c6",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "OLED evo AI · 83인치 (2026) · 28.3kg",
+    "model": "LG OLED evo AI 83인치 (OLED83C6QNA)",
+    "w": "1,842",
+    "h": "1,055",
+    "d": "52.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "400×400",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,842×1,055×52.9mm, 스탠드 포함 1,842 x 1,096/1,144 x 297.",
+      "스탠드 제외 무게 28.3kg (스탠드 포함 33kg), 화면 사이즈 209 cm.",
+      "VESA 400×400mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 올레드, 주사율 120Hz (VRR 최대 165Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-86mrgb83b",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "Mini RGB evo AI · 86인치 (2026) · 45.5kg",
+    "model": "LG Mini RGB evo AI 86인치 (86MRGB83BEA)",
+    "w": "1,929",
+    "h": "1,108",
+    "d": "51.9",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "600×400",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 1,929×1,108×51.9mm, 스탠드 포함 1,929 x 1,174 x 359.",
+      "스탠드 제외 무게 45.5kg (스탠드 포함 46.5kg), 화면 사이즈 217 cm.",
+      "VESA 600×400mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 Mini RGB, 주사율 120Hz (VRR 최대 144Hz)."
+    ]
+  },
+  {
+    "id": "sp-lg-98nu850benb",
+    "brand": "LG",
+    "cls": "lg",
+    "cat": "TV",
+    "sub": "NANO 4K UHD AI · 98인치 (2026) · 50kg",
+    "model": "LG NANO 4K UHD AI 98인치 (98NU850BENB)",
+    "w": "2,184",
+    "h": "1,252",
+    "d": "74.5",
+    "doorOpen": "-",
+    "sideGap": "-",
+    "backGap": "-",
+    "minDist": "-",
+    "vesa": "600×400",
+    "bolt": "-",
+    "img": "tv",
+    "notes": [
+      "스탠드 제외(벽걸이 기준) 2,184×1,252×74.5mm, 스탠드 포함 2,184 x 1,346/1,304 x 432.",
+      "스탠드 제외 무게 50kg (스탠드 포함 52.8kg), 화면 사이즈 247 cm.",
+      "VESA 600×400mm. LG 공식 제품 스펙에 모델별 볼트 규격은 미표기(제품 FAQ의 LG 정품 거치대 기준 WB24GDA=M8, WB24GCA·OLW480A=M6 안내만 있음) → 사제 거치대 사용 시 거치대 판매처에 호환 확인 필요.",
+      "디스플레이 LED, 주사율 120Hz (VRR 최대 144Hz)."
     ]
   }
 ];
@@ -2556,6 +3292,8 @@ function formatCopy(item) {
       (item.sideGap && item.sideGap !== "-" ? `\n좌우 여유: ${item.sideGap} mm` : "") +
       (item.backGap && item.backGap !== "-" ? ` / 뒤 간격: ${item.backGap} mm` : "") +
       (item.minDist && item.minDist !== "-" ? ` / 최소 설치 거리: ${item.minDist} mm` : "") +
+      (item.vesa && item.vesa !== "-" ? `\nVESA(베사): ${item.vesa}` : "") +
+      (item.bolt && item.bolt !== "-" ? ` / 볼트: ${item.bolt}` : "") +
       `\n유의사항:\n- ` + item.notes.join("\n- ");
   }
   if (state.tab === "err") {
@@ -2571,13 +3309,15 @@ function renderSpecSvg(item) {
   if (item.sideGap && item.sideGap !== "-") extras.push(`좌우여유 ${item.sideGap}mm`);
   if (item.backGap && item.backGap !== "-") extras.push(`뒤간격 ${item.backGap}mm`);
   if (item.minDist && item.minDist !== "-") extras.push(`최소설치 ${item.minDist}mm`);
+  if (item.vesa && item.vesa !== "-") extras.push(`VESA ${item.vesa}`);
+  if (item.bolt && item.bolt !== "-") extras.push(`볼트 ${item.bolt}`);
   return `<div class="photo-dim-inner">
     <div class="pd-w-front mono">폭 : ${escHtml(item.w)} mm</div>
     <div class="pd-w-side mono">깊이 : ${escHtml(item.d)} mm</div>
     <div class="pd-h mono"><span>높이<br>${escHtml(item.h)} mm</span></div>
     <img src="diagrams/${escHtml(item.img || "combo")}.jpg" alt="${escHtml(item.model)} 정면·측면">
     <div class="pd-labels"><span>정면</span><span>측면</span></div>
-    ${extras.length ? `<div class="pd-extras">${extras.map(e => `<span class="pd-extra mono">${escHtml(e)}</span>`).join("")}</div>` : ""}
+    ${extras.length ? `<div class="pd-extras">${extras.map(e => `<span class="pd-extra mono${e.startsWith("VESA") || e.startsWith("볼트") ? " vesa" : ""}">${escHtml(e)}</span>`).join("")}</div>` : ""}
   </div>`;
 }
 
@@ -2605,7 +3345,7 @@ function renderMethodHtml(method, firstToken) {
 function renderQuick() {
   const row = document.getElementById("quickRow");
   const tags = state.tab === "spec"
-    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["키친핏","키친핏"],["Fit & Max","Fit"],["김치","김치"],["PLUX","PLUX"],["TV","TV"]]
+    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["TV","TV"],["VESA 600×400","600×400"],["VESA 400×300","400×300"],["PLUX","PLUX"],["김치","김치"]]
     : state.tab === "err"
     ? [["IE 급수","IE"],["OE 배수","OE"],["4C","4C"],["5C","5C"],["UE 탈수","UE"],["dE/dC","dC"]]
     : [["워시타워","워시타워"],["RH16","RH16"],["RX스타일러","SC5"],["Smart Install","Smart Install"],["삼성 5E","5E"]];
@@ -2747,7 +3487,7 @@ function render() {
     if (state.cat !== "전체" && !item.cat.includes(state.cat)) return false;
     if (!q) return true;
     const hay = isSpec
-      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.sub, item.model, item.w, item.h, item.d, item.notes.join(" ")].join(" ").toLowerCase()
+      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.sub, item.model, item.w, item.h, item.d, item.vesa || "", item.vesa ? "베사 vesa" : "", item.bolt || "", item.notes.join(" ")].join(" ").toLowerCase()
       : isErr
       ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase()
       : [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
