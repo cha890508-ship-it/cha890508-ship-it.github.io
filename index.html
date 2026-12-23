@@ -31,6 +31,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
   <script type="application/ld+json">
@@ -1006,6 +1007,63 @@
       border: 1px dashed var(--gold-line); background: var(--gold-soft); color: var(--gold-deep);
     }
     .s1-regions button:active { transform: scale(0.98); }
+
+    /* ── 3단계 주소 검색 (카카오·다음 우편번호) ───── */
+    .s1-field > label { display: block; font-size: 0.77rem; font-weight: 800; color: var(--navy); margin-bottom: 7px; }
+    .s1-addr-row { display: flex; align-items: stretch; gap: 8px; }
+    .s1-addr-row input { flex: 1; min-width: 0; }
+    .s1-addr-btn {
+      flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 0 15px; min-height: 48px; border-radius: 13px; border: 1px solid var(--navy);
+      background: var(--navy); color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+      letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(11, 37, 89, 0.18);
+      transition: background .15s ease, border-color .15s ease, transform .12s ease;
+    }
+    .s1-addr-btn svg { width: 15px; height: 15px; flex: none; }
+    .s1-addr-btn:hover { background: var(--blue); border-color: var(--blue); }
+    .s1-addr-btn:active { transform: scale(0.98); }
+    .s1-addr-btn:focus-visible { outline: 3px solid rgba(59,130,246,0.4); outline-offset: 2px; }
+
+    /* 주소 검색 레이어 — 우편번호 embed 팝업 */
+    .addr-modal {
+      position: fixed; inset: 0; z-index: 130;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(7, 18, 42, 0.58);
+      -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    }
+    .addr-modal[hidden] { display: none; }
+    .addr-modal-box {
+      width: 100%; max-width: 540px; height: min(640px, 88vh);
+      background: #fff; border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 26px 60px rgba(4, 12, 30, 0.36);
+    }
+    .addr-modal-head {
+      flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px 12px 18px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+    }
+    .addr-modal-title { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .addr-modal-title small { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .addr-modal-close {
+      flex: none; width: 34px; height: 34px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; color: #3A4658;
+      font-size: 0.95rem; line-height: 1; display: grid; place-items: center; cursor: pointer;
+    }
+    .addr-modal-close:hover { background: var(--navy-soft); color: var(--navy); }
+    .addr-modal-body { position: relative; flex: 1; min-height: 0; background: #fff; }
+    .addr-modal-body iframe { display: block; width: 100% !important; height: 100% !important; border: 0; }
+    .addr-modal-loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; font-size: 0.84rem; font-weight: 600; color: var(--muted); line-height: 1.6;
+    }
+    .addr-modal-loading.is-err { color: #991B1B; }
+    @media (max-width: 560px) {
+      .addr-modal { padding: 0; align-items: flex-end; }
+      .addr-modal-box { max-width: none; height: 90vh; height: 90dvh; border-radius: 20px 20px 0 0; }
+      .addr-modal-head { padding-top: max(12px, env(safe-area-inset-top)); }
+    }
 
     /* ── 3단계 설치환경 사진 첨부 (선택) ─────────── */
     .s1-photo {
@@ -2049,12 +2107,18 @@
               <div class="s1-step" data-step="3" hidden>
                 <h3>방문하실 지역을 알려 주세요</h3>
                 <p class="s1-sub">의정부·양주·남양주·파주 등 경기 북부, 서울 노원·도봉·강북도 다닙니다.</p>
-                <label class="s1-field" for="s1Area">
-                  <span>방문 지역 (시·동)</span>
-                  <input id="s1Area" type="text" placeholder="예: 의정부시 민락동 (시·동까지만 적으셔도 됩니다)" autocomplete="off" enterkeyhint="next" />
-                </label>
+                <div class="s1-field">
+                  <label for="s1Area">방문 지역 (시·동)</label>
+                  <div class="s1-addr-row">
+                    <input id="s1Area" type="text" placeholder="예: 의정부시 민락동" autocomplete="off" enterkeyhint="next" />
+                    <button type="button" class="s1-addr-btn" id="s1AddrBtn" aria-haspopup="dialog" aria-controls="addrModal">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+                      주소 검색
+                    </button>
+                  </div>
+                </div>
                 <div class="s1-regions" id="s1Regions" role="group" aria-label="지역 빠르게 선택"></div>
-                <div class="s1-hint">시·동까지만 적어 주셔도 예상 견적 안내가 가능합니다. 상세 주소는 예약 확정 시 확인합니다.</div>
+                <div class="s1-hint">주소 검색으로 도로명·지번 주소를 불러오거나, 시·동까지만 직접 적어 주셔도 예상 견적 안내가 가능합니다. 상세 주소는 예약 확정 시 확인합니다.</div>
 
                 <!-- 성함 · 희망 일정 (선택) -->
                 <div class="s1-opt-row">
@@ -2901,6 +2965,19 @@
 <div class="bottom-bar">
   <div class="bottom-inner">
     <button class="btn btn-primary bottom-quote" type="button" id="btmQuote"><span aria-hidden="true">⚡</span> 30초 견적 바로가기</button>
+  </div>
+</div>
+
+<!-- 주소 검색 레이어 (카카오·다음 우편번호 embed) -->
+<div class="addr-modal" id="addrModal" role="dialog" aria-modal="true" aria-labelledby="addrModalTitle" hidden>
+  <div class="addr-modal-box" role="document">
+    <div class="addr-modal-head">
+      <div class="addr-modal-title" id="addrModalTitle">주소 검색 <small>도로명·지번 주소를 골라 주세요</small></div>
+      <button type="button" class="addr-modal-close" id="addrModalClose" aria-label="주소 검색 닫기">✕</button>
+    </div>
+    <div class="addr-modal-body" id="addrModalBody">
+      <div class="addr-modal-loading" id="addrModalLoading">주소 검색을 불러오는 중…</div>
+    </div>
   </div>
 </div>
 
@@ -4934,6 +5011,124 @@
     });
 
     render();
+  })();
+
+  /* ══════════════════════════════════════════
+     3단계 주소 검색 — 카카오(다음) 우편번호 서비스 (무료·API 키 없음)
+     · '주소 검색' 버튼 → 레이어 안에 embed (모바일 팝업 차단 영향 없음)
+     · 고른 주소는 방문 지역 입력칸(s1Area)에 채워지고, 직접 수정도 그대로 가능
+     ══════════════════════════════════════════ */
+  (function () {
+    /* 2027년부터 t1.daumcdn.net 주소가 종료 예정이라 새 주소(t1.kakaocdn.net)를 먼저 쓰고, 실패하면 기존 주소로 대체합니다. */
+    var POSTCODE_SRCS = [
+      'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js',
+      'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js'
+    ];
+    var elAddrBtn = document.getElementById('s1AddrBtn');
+    var elAddrModal = document.getElementById('addrModal');
+    var elAddrBody = document.getElementById('addrModalBody');
+    var elAddrClose = document.getElementById('addrModalClose');
+    if (!elAddrBtn || !elAddrModal || !elAddrBody) return;
+
+    var postcodePromise = null;
+    var addrPrevOverflow = '';
+    var addrOpened = false;
+
+    function loadPostcodeScript(src) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = function () {
+          if (window.daum && window.daum.Postcode) resolve(window.daum);
+          else reject(new Error('POSTCODE_UNAVAILABLE'));
+        };
+        s.onerror = function () { reject(new Error('POSTCODE_LOAD_FAILED')); };
+        document.head.appendChild(s);
+      });
+    }
+
+    function loadPostcode() {
+      if (window.daum && window.daum.Postcode) return Promise.resolve(window.daum);
+      if (postcodePromise) return postcodePromise;
+      postcodePromise = loadPostcodeScript(POSTCODE_SRCS[0])
+        ['catch'](function () { return loadPostcodeScript(POSTCODE_SRCS[1]); })
+        ['catch'](function (e) { postcodePromise = null; throw e; });
+      return postcodePromise;
+    }
+
+    function addrLoading(err) {
+      elAddrBody.innerHTML = '';
+      var d = document.createElement('div');
+      d.className = 'addr-modal-loading' + (err ? ' is-err' : '');
+      d.textContent = err
+        ? '주소 검색을 불러오지 못했어요. 잠시 후 다시 눌러 주시거나, 주소를 직접 입력해 주세요.'
+        : '주소 검색을 불러오는 중…';
+      elAddrBody.appendChild(d);
+    }
+
+    function fillArea(data) {
+      var base = (data && data.userSelectedType === 'J')
+        ? (data.jibunAddress || data.roadAddress)
+        : (data.roadAddress || data.jibunAddress);
+      base = base || (data && (data.address || data.jibunAddress || data.roadAddress)) || '';
+      var addr = base;
+      if (data && data.buildingName && addr && addr.indexOf(data.buildingName) === -1) {
+        addr += ' (' + data.buildingName + ')';
+      }
+      addr = addr.replace(/\s+/g, ' ').trim();
+      if (!addr) return;
+      elArea.value = addr;
+      s1.area = addr;
+      try { elArea.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+      s1SyncNav();
+      closeAddr();
+      try { elArea.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    function openAddr() {
+      if (!elAddrModal.hidden) return;
+      addrOpened = true;
+      elAddrModal.hidden = false;
+      addrPrevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      addrLoading(false);
+      loadPostcode().then(function (daum) {
+        if (elAddrModal.hidden) return;
+        elAddrBody.innerHTML = '';
+        try {
+          new daum.Postcode({
+            oncomplete: function (data) { fillArea(data); },
+            width: '100%',
+            height: '100%',
+            animation: false
+          }).embed(elAddrBody);
+        } catch (e) {
+          addrLoading(true);
+        }
+      })['catch'](function () {
+        if (!elAddrModal.hidden) addrLoading(true);
+      });
+    }
+
+    function closeAddr() {
+      if (elAddrModal.hidden) return;
+      elAddrModal.hidden = true;
+      document.body.style.overflow = addrPrevOverflow || '';
+      if (addrOpened) {
+        addrOpened = false;
+        try { elAddrBtn.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    elAddrBtn.addEventListener('click', openAddr);
+    if (elAddrClose) elAddrClose.addEventListener('click', closeAddr);
+    elAddrModal.addEventListener('click', function (e) {
+      if (e.target === elAddrModal) closeAddr();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !elAddrModal.hidden) closeAddr();
+    });
   })();
 
 })();
