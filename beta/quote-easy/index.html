@@ -1995,6 +1995,14 @@
     @media (max-width: 899px) { .hmenu-panel { top: calc(58px + var(--qe-bar-h)); } }
     @media (min-width: 900px) { .s1-feed { top: calc(78px + var(--qe-bar-h)); } }
 
+    /* 모바일: 견적 창(.s1-wizard)을 위로, 실시간 시공·예약 현황(.s1-feed)을 아래로
+       — .s1-grid 는 display:grid 라서 order 가 그대로 먹는다. PC(≥900px) 2열 순서는 그대로. */
+    @media (max-width: 899px) {
+      .s1-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+      .s1-wizard { order: 1; }
+      .s1-feed { order: 2; }
+    }
+
     /* ── 세그먼트 탭 ─────────────────────────── */
     .qe-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
