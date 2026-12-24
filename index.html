@@ -3860,12 +3860,18 @@
     '건조기 (단독 1대)': 60000,
     '세탁기 · 드럼 (단독 1대)': 70000
   };
+  /* 세탁기·건조기 1대 이전 설치 — 2026-12-24 확정 (기본 10km 이내 · 초과 시 추가 안내) */
+  var WASH_SINGLE_MOVE = {
+    '세탁기 · 통돌이 (단독 1대)': 130000,
+    '건조기 (단독 1대)': 140000,
+    '세탁기 · 드럼 (단독 1대)': 150000
+  };
   var FRIDGE_PRICE = {
     '냉장고 650L 이하': { install: 50000, move: 130000 },
     '냉장고 650L 이상': { install: 70000, move: 150000 },
-    /* 김치냉장고는 방문 설치 단가만 확정 (2026-12-10) — 이전 설치는 현장 확인 */
-    '김치냉장고 300L 이하': { install: 50000, move: 0 },
-    '김치냉장고 300L 이상': { install: 70000, move: 0 }
+    /* 김치냉장고 — 방문 설치 2026-12-10 확정 · 이전 설치 2026-12-24 확정 */
+    '김치냉장고 300L 이하': { install: 50000, move: 130000 },
+    '김치냉장고 300L 이상': { install: 70000, move: 150000 }
   };
 
   function won(n) { return Number(n).toLocaleString('ko-KR'); }
@@ -3945,10 +3951,14 @@
       var w1 = WASH_SINGLE[p.layout];
       if (!w1) return null;
       if (mv) {
-        return pendingEst(
-          '현장 확인 후 안내', '현장 확인',
-          p.layout + ' 이전 설치는 철거·재설치 상태를 보고 안내드립니다 · 신규 설치 기준 ' + won(w1) + '원'
-        );
+        var w1m = WASH_SINGLE_MOVE[p.layout];
+        if (!w1m) {
+          return pendingEst(
+            '현장 확인 후 안내', '현장 확인',
+            p.layout + ' 이전 설치는 철거·재설치 상태를 보고 안내드립니다 · 신규 설치 기준 ' + won(w1) + '원'
+          );
+        }
+        return mkEst(w1m, w1m, p.layout + ' 이전 설치 · 기본 10km 이내 · 초과 시 추가 안내');
       }
       return mkEst(w1, w1, p.layout + ' · 신규 방문 설치');
     }
