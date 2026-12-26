@@ -319,7 +319,6 @@
       <div class="save-state" id="saveState">자동 저장 켜짐</div>
     </div>
     <div class="bar-row">
-      <button type="button" class="btn ghost" id="btnSample">원본 예시 채우기</button>
       <button type="button" class="btn ghost" id="btnMember">명장프로 기본정보</button>
       <div class="btn-group">
         <button type="button" class="btn" id="btnPrint">🖨️ PDF 저장 / 인쇄</button>
@@ -351,10 +350,10 @@
     <div class="card">
       <h3>로고 · 브랜드</h3>
       <div class="grid2">
-        <label class="f"><span class="t">브랜드명</span><input type="text" data-k="brand.a" placeholder="벽걸이"></label>
+        <label class="f"><span class="t">브랜드명</span><input type="text" data-k="brand.a" placeholder="예) 명장프로"></label>
         <label class="f"><span class="t">강조 글자 <span style="font-weight:400;color:#94A3B8">(빨강)</span></span><input type="text" data-k="brand.b" placeholder="PRO"></label>
       </div>
-      <label class="f"><span class="t">영문 부제</span><input type="text" data-k="brand.tag" placeholder="The Wall-Mount Professional"></label>
+      <label class="f"><span class="t">영문 부제</span><input type="text" data-k="brand.tag" placeholder="예) The Installation Professional"></label>
       <label class="f"><span class="t">로고 이미지</span>
         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
           <input type="file" id="logoFile" accept="image/*" style="flex:1 1 160px; padding:7px; font-size:12.5px; border:1px solid #D8DCE3; border-radius:9px; background:#fff;">
@@ -448,33 +447,6 @@
   ------------------------------------------------------------------ */
   const LS_KEY = 'myeongjang.quoteDoc.v1';
 
-  const ORIGINAL = {
-    from:{
-      company:'주식회사 벽걸이 프로',
-      biz:'517-81-04013',
-      addr:'경기도 의정부시 문충로 74 (고산동 996-3)\n한강듀클래스의정부 고산 817호',
-      ceo:'박광준',
-      contact:'010-4156-3478 · pkj3478@gmail.com'
-    },
-    brand:{ a:'벽걸이', b:'PRO', tag:'The Wall-Mount Professional', logo:'' },
-    title:'견적서',
-    to:{
-      recv:'롯데하이마트 주식회사 귀중',
-      date:'2026-12-10',
-      valid:'유효기간 : 발행일로부터 30일'
-    },
-    items:[
-      { name:'1안 100×150×2mm PP패드 (블랙·95개입) · 211박스', unit:'890', qty:'20045', mode:'auto', total:'17840050', slim:'1안' },
-      { name:'2안 100×150×2mm PP패드 (블랙·95개입) · 1,158박스', unit:'780', qty:'110010', mode:'auto', total:'85807800', slim:'2안' }
-    ],
-    detailVat:true,
-    tableNote:'※ 단가는 부가가치세(VAT 10%) 포함 금액이며, 총수량은 박스(95개입) 단위 발주 기준 견적처입니다.',
-    sumNote:'※ VAT 10% 포함 금액',
-    remarks:'① 박스 입수량 : 95개/박스 기준 (수량은 박스 단수 발주 기준 견적처)\n② 부가가치세(VAT 10%) 포함 금액 기준\n③ 세부 납품 일정 및 하역지는 발주 확정 시 협의\n④ 직인란 또는 계좌정보는 필요 시 기재\n⑤ 본 견적의 유효기간은 발행일로부터 30일입니다.',
-    seal:{ mode:'text', name:'', size:'9', img:'' },
-    footer:{ phone:'1668-4878', email:'tvmaster@tv-boss.com', web:'www.walltvpro.com' }
-  };
-
   const pad2 = n => String(n).padStart(2,'0');
   function todayISO(){
     const d = new Date();
@@ -519,7 +491,7 @@
   let S = load();
 
   function load(){
-    const base = clone(ORIGINAL);
+    const base = memberPreset();
     try{
       const raw = localStorage.getItem(LS_KEY);
       if(!raw) return base;
@@ -774,7 +746,7 @@
         '</div>' +
       '</div>' +
       '<label class="f"><span class="t">품목명</span>' +
-        '<textarea data-k="items.' + i + '.name" rows="2" placeholder="예) 1안 벽걸이 TV 설치 (삼성 65인치)">' + esc(it.name) + '</textarea>' +
+        '<textarea data-k="items.' + i + '.name" rows="2" placeholder="예) 1안 65인치 TV 설치">' + esc(it.name) + '</textarea>' +
       '</label>' +
       '<div class="grid3">' +
         '<label class="f"><span class="t">단가</span><input type="text" inputmode="numeric" data-num="1" data-k="items.' + i + '.unit" value="' + esc(fmt(it.unit)) + '"></label>' +
@@ -934,10 +906,6 @@
       if(undoState){ S = undoState; undoState = null; hydrateForm(); renderItemsEditor(); renderPaper(); persist(); }
     });
   }
-
-  $('#btnSample').addEventListener('click', function(){
-    applyPreset(clone(ORIGINAL), '원본 예시를');
-  });
 
   $('#btnMember').addEventListener('click', function(){
     // 회사 정보·브랜드·푸터·직인만 명장프로로 (품목·수신처는 그대로)
@@ -1235,7 +1203,7 @@
   window.addEventListener('storage', function(e){
     if(e.key !== LS_KEY || !e.newValue) return;
     try{
-      S = deepMerge(clone(ORIGINAL), JSON.parse(e.newValue));
+      S = deepMerge(clone(memberPreset()), JSON.parse(e.newValue));
       hydrateForm(); renderItemsEditor(); renderPaper();
     }catch(err){}
   });
