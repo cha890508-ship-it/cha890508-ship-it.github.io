@@ -267,6 +267,7 @@ button { appearance: none; -webkit-appearance: none; border: 0; background: none
 .sc-amt.nofee { color: var(--quiet); }
 .sc-amt .unit { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin-left: 1px; }
 .sc-sub { font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+.sc-stand { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 7px; background: var(--fill); color: var(--text); font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.45; }
 .sc-code { font-size: 12px; font-weight: 700; color: var(--quiet); letter-spacing: .01em; overflow-wrap: anywhere; }
 .sc-err-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
 .sc-err-code {
@@ -368,6 +369,18 @@ mark { background: var(--amber-bg); color: var(--text); border-radius: 4px; padd
 .dim-pill { background: var(--fill); border-radius: 10px; padding: 7px 9px; }
 .dim-pill .dl { font-size: 10.5px; font-weight: 700; color: var(--quiet); }
 .dim-pill .dv { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+.stand-card { background: var(--fill); border-radius: 14px; padding: 11px 12px 10px; }
+.stand-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.stand-head .sh-t { font-size: 12px; font-weight: 800; color: var(--text); }
+.stand-head .sh-s { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.stand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sg-item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; min-width: 0; }
+.sg-item.wide { grid-column: 1 / -1; }
+.sg-item .sg-k { display: block; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+.sg-item .sg-v { display: block; font-size: 13px; font-weight: 800; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
+.sg-item .sg-v.na { color: var(--quiet); font-weight: 700; }
+.sg-min { font-weight: 700; color: var(--quiet); font-size: 11.5px; }
+.stand-src { margin-top: 7px; font-size: 11px; line-height: 1.45; color: var(--quiet); }
 .photo-dim {
   background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
   padding: 18px 10px 10px; position: relative; overflow: hidden;
@@ -1911,6 +1924,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standD": "208",
+    "standText": "스탠드 깊이 208mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 208mm'만 표기 · 양쪽 발(제품 이미지)",
     "notes": [
       "본체 719×423×75mm, 스탠드 포함 719×484×208mm, 3.6(4.1)kg.",
       "VESA 100×100mm, 에너지 1등급·56W, 스탠드형(자가설치).",
@@ -1934,6 +1951,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standD": "180",
+    "standText": "스탠드 깊이 180mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 180mm'만 표기 · 양쪽 발(제품 이미지)",
     "notes": [
       "본체 718×422×85mm, 스탠드 포함 718×468×180mm.",
       "QLED FHD, 1등급·45W, 구글TV 5.0, HDMI 2개.",
@@ -1956,6 +1977,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standD": "206",
+    "standText": "스탠드 깊이 206mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 206mm'만 표기 · 양쪽 발(제품 이미지)·이동형 스탠드 PLX-43STWH 옵션",
     "notes": [
       "본체 957×556×84mm, 스탠드 포함 957×604×206mm.",
       "VESA 200×200mm, QLED 4K, 1등급·75W, HDMI 2.1 3개.",
@@ -1979,6 +2004,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standD": "180",
+    "standText": "스탠드 깊이 180mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 180mm'만 표기 · 양쪽 발(제품 이미지)",
     "notes": [
       "스탠드 포함 955×603×180mm·6.3kg(에누리·오늘의집 표기).",
       "일부 상품고시에 954×654×180mm로 표기 — 현장 실측 기준으로 확인.",
@@ -2001,6 +2030,11 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,004",
+    "standD": "260",
+    "standText": "스탠드 발 1,004×260mm",
+    "standNote": "에누리 상품 스펙 '스탠드너비 1004mm' · 스탠드 포함 깊이 260mm · 양쪽 발(제품 이미지)",
     "notes": [
       "본체 1,100×640×80mm, 스탠드 포함 1,100×691×260mm, 8.6(9.1)kg.",
       "스탠드 폭 1,004mm — TV장 폭이 1,004mm 이상인지 확인.",
@@ -2023,6 +2057,11 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,022",
+    "standD": "260",
+    "standText": "스탠드 발 1,022×260mm",
+    "standNote": "에누리 상품 스펙 '스탠드너비 1022mm' · 스탠드 포함 깊이 260mm · 양쪽 발(제품 이미지)",
     "notes": [
       "본체 1,225×705×80mm, 스탠드 포함 1,225×756×260mm, 11.0(11.5)kg.",
       "스탠드 폭 1,022mm — TV장 폭 실측 후 배치.",
@@ -2045,6 +2084,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standD": "278",
+    "standText": "스탠드 깊이 278mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 278mm'만 표기 · 양쪽 발(제품 이미지)",
     "notes": [
       "본체 1,445×832×92mm, 스탠드 포함 1,445×888×278mm.",
       "QLED 4K 120Hz, 4등급·200W, 구글TV.",
@@ -2068,6 +2111,10 @@ const SPEC_ITEMS = [
     "backGap": "-",
     "minDist": "-",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standD": "370",
+    "standText": "스탠드 깊이 370mm · 발 폭 미기재",
+    "standNote": "발 폭(스탠드너비) 미기재 — 상품 스펙에 '스탠드 포함 깊이 370mm'만 표기 · 중앙 스탠드(제품 이미지)",
     "notes": [
       "본체 1,670×957×81mm, 스탠드 포함 1,670×1,026×370mm.",
       "미니LED 4K 144Hz, 4등급, HDMI 2.1 4개, 구글TV.",
@@ -2092,6 +2139,11 @@ const SPEC_ITEMS = [
     "vesa": "200×200",
     "bolt": "M8 (체결 깊이 23–25mm)",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "613",
+    "standD": "157",
+    "standText": "스탠드 발 613×157mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 613×157mm' · 설치가이드 기준 양쪽 발(BASIC FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 957.8×558.8×76.3mm, 스탠드 포함 957.8 x 609 x 157 mm.",
       "스탠드 제외 무게 6.5kg (스탠드 포함 6.7kg).",
@@ -2116,6 +2168,11 @@ const SPEC_ITEMS = [
     "vesa": "200×200",
     "bolt": "M8 (체결 깊이 11–13mm)",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "678",
+    "standD": "181",
+    "standText": "스탠드 발 678×181mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 678×181mm' · 설치가이드 기준 양쪽 발(NEW SIMPLE STAND)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 965.5×559.4×25.7mm, 스탠드 포함 965.5 x 598.1 x 181 mm.",
       "스탠드 제외 무게 8.4kg (스탠드 포함 8.6kg).",
@@ -2140,6 +2197,11 @@ const SPEC_ITEMS = [
     "vesa": "200×200",
     "bolt": "M8 (체결 깊이 23–25mm)",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "747",
+    "standD": "199",
+    "standText": "스탠드 발 747×199mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 747×199mm' · 설치가이드 기준 양쪽 발(BASIC FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,110.8×643.8×76.4mm, 스탠드 포함 1110.8 x 696 x 199 mm.",
       "스탠드 제외 무게 8.5kg (스탠드 포함 8.8kg).",
@@ -2164,6 +2226,12 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "M8 (체결 깊이 18–20mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,034.6",
+    "standWMin": "250",
+    "standD": "218",
+    "standText": "스탠드 발 1,034.6×218mm (좁게 250)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,034.6×218mm · 최소 간격 250×218mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(ROUND FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,224×708×52mm, 스탠드 포함 1224 x 744 x 218 mm.",
       "스탠드 제외 무게 13.2kg (스탠드 포함 13.5kg).",
@@ -2188,6 +2256,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "M8 (체결 깊이 28–30mm)",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "366",
+    "standD": "265.2",
+    "standText": "스탠드 중앙 366×265.2mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 366×265.2mm' · 설치가이드 기준 중앙 받침대형(SIMPLE PLUS BLADE), 위치 조절 없음",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,225.4×708.6×39.9mm, 스탠드 포함 1225.4 x 773.6 x 265.2 mm.",
       "스탠드 제외 무게 16.0kg (스탠드 포함 17.3kg).",
@@ -2212,6 +2285,12 @@ const SPEC_ITEMS = [
     "vesa": "400×300",
     "bolt": "M8 (체결 깊이 18–20mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,209.5",
+    "standWMin": "300.3",
+    "standD": "256.8",
+    "standText": "스탠드 발 1,209.5×256.8mm (좁게 300.3)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,209.5×256.8mm · 최소 간격 300.3×256.8mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(ROUND FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,442.9×831.2×52mm, 스탠드 포함 1442.9 x 867.1 x 256.8 mm.",
       "스탠드 제외 무게 17.2kg (스탠드 포함 17.6kg).",
@@ -2236,6 +2315,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "M8 (체결 깊이 28–30mm)",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "366",
+    "standD": "265.2",
+    "standText": "스탠드 중앙 366×265.2mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 366×265.2mm' · 설치가이드 기준 중앙 받침대형(SIMPLE PLUS BLADE), 위치 조절 없음",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,444.3×831.7×39.9mm, 스탠드 포함 1444.3 x 896.7 x 265.2 mm.",
       "스탠드 제외 무게 21.2kg (스탠드 포함 22.5kg).",
@@ -2260,6 +2344,11 @@ const SPEC_ITEMS = [
     "vesa": "200×200",
     "bolt": "M8 (체결 깊이 23–25mm)",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,004.6",
+    "standD": "222",
+    "standText": "스탠드 발 1,004.6×222mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,004.6×222mm' · 설치가이드 기준 양쪽 발(BASIC FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,444.1×831.2×76.8mm, 스탠드 포함 1444.1 x 882.2 x 222 mm.",
       "스탠드 제외 무게 14.1kg (스탠드 포함 14.4kg).",
@@ -2284,6 +2373,12 @@ const SPEC_ITEMS = [
     "vesa": "400×300",
     "bolt": "M8 (체결 깊이 18–20mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,403.2",
+    "standWMin": "340.6",
+    "standD": "319.8",
+    "standText": "스탠드 발 1,403.2×319.8mm (좁게 340.6)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,403.2×319.8mm · 최소 간격 340.6×319.8mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(ROUND FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,666.6×957.8×52.3mm, 스탠드 포함 1666.6 x 993.8 x 319.8 mm.",
       "스탠드 제외 무게 23kg (스탠드 포함 23.5kg).",
@@ -2308,6 +2403,12 @@ const SPEC_ITEMS = [
     "vesa": "400×400",
     "bolt": "M8 (체결 깊이 19–21mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,253.6",
+    "standWMin": "346.6",
+    "standD": "325",
+    "standText": "스탠드 발 1,253.6×325mm (좁게 346.6)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,253.6×325mm · 최소 간격 346.6×325mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(FLAT FEET NARROW)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,677.5×962.4×61.1mm, 스탠드 포함 1677.5 x 1006.3 x 325 mm.",
       "스탠드 제외 무게 25.3kg (스탠드 포함 25.80kg).",
@@ -2332,6 +2433,12 @@ const SPEC_ITEMS = [
     "vesa": "400×300",
     "bolt": "M8 (체결 깊이 19–21mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,152",
+    "standWMin": "354",
+    "standD": "330.2",
+    "standText": "스탠드 발 1,152×330.2mm (좁게 354)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,152×330.2mm · 최소 간격 354×330.2mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(SIMPLE LINEAR)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,721.4×991.4×33.9mm, 스탠드 포함 1721.4 x 1060 x 330.2 mm.",
       "스탠드 제외 무게 28.1kg (스탠드 포함 28.8kg).",
@@ -2356,6 +2463,11 @@ const SPEC_ITEMS = [
     "vesa": "400×300",
     "bolt": "M8 (체결 깊이 28–30mm)",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "366",
+    "standD": "359",
+    "standText": "스탠드 중앙 366×359mm",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 366×359mm' · 설치가이드 기준 중앙 받침대형(SIMPLE PLUS BLADE), 위치 조절 없음",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,851.0×1,062.8×44.9mm, 스탠드 포함 1851.0 x 1133.7 x 359.0 mm.",
       "스탠드 제외 무게 37.6kg (스탠드 포함 39.4kg).",
@@ -2380,6 +2492,12 @@ const SPEC_ITEMS = [
     "vesa": "600×400",
     "bolt": "M8 (체결 깊이 18–20mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,625.2",
+    "standWMin": "360.6",
+    "standD": "369",
+    "standText": "스탠드 발 1,625.2×369mm (좁게 360.6)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,625.2×369mm · 최소 간격 360.6×369mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(ROUND FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,888.8×1,083.2×52.5mm, 스탠드 포함 1888.8 x 1123 x 369 mm.",
       "스탠드 제외 무게 32.1kg (스탠드 포함 32.8kg).",
@@ -2404,6 +2522,12 @@ const SPEC_ITEMS = [
     "vesa": "400×300",
     "bolt": "M8 (체결 깊이 10–12mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,411",
+    "standWMin": "954",
+    "standD": "326",
+    "standText": "스탠드 발 1,411×326mm (좁게 954)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,411×326mm · 최소 간격 954×326mm' · 설치가이드 기준 양쪽 발(BASIC FEET), 좁게 배치 가능(최소 간격 공개)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,889.9×1,083.5×77mm, 스탠드 포함 1889.9 x 1132.8 x 326 mm.",
       "스탠드 제외 무게 28.4kg (스탠드 포함 28.9kg).",
@@ -2428,6 +2552,12 @@ const SPEC_ITEMS = [
     "vesa": "600×400",
     "bolt": "M8 (체결 깊이 19–21mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,505.6",
+    "standWMin": "455.6",
+    "standD": "402.3",
+    "standText": "스탠드 발 1,505.6×402.3mm (좁게 455.6)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,505.6×402.3mm · 최소 간격 455.6×402.3mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(FLAT FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 2,181.1×1,244.1×63.5mm, 스탠드 포함 2181.1 x 1298.2 x 402.3 mm.",
       "스탠드 제외 무게 52.2kg (스탠드 포함 53.8kg).",
@@ -2452,6 +2582,12 @@ const SPEC_ITEMS = [
     "vesa": "600×400",
     "bolt": "M8 (체결 깊이 19–21mm)",
     "img": "tv",
+    "standType": "양쪽 발 · 2단 위치",
+    "standW": "1,505.6",
+    "standWMin": "455.6",
+    "standD": "402.3",
+    "standText": "스탠드 발 1,505.6×402.3mm (좁게 455.6)",
+    "standNote": "삼성 공식 스펙 '스탠드 기본 간격 1,505.6×402.3mm · 최소 간격 455.6×402.3mm' · 설치가이드 A(넓게)/B(좁게) 2단 위치(FLAT FEET)",
     "notes": [
       "스탠드 제외(벽걸이 기준) 2,181.1×1,244.1×63.5mm, 스탠드 포함 2181.1 x 1298.2 x 402.3 mm.",
       "스탠드 제외 무게 51.8kg (스탠드 포함 53.4kg).",
@@ -2476,6 +2612,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "792",
+    "standD": "200",
+    "standText": "스탠드 발 792×200mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 792×200mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 959×563×70.8mm, 스탠드 포함 959 x 618 x 200.",
       "스탠드 제외 무게 6.4kg (스탠드 포함 6.5kg), 화면 사이즈 107 cm.",
@@ -2500,6 +2641,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "792",
+    "standD": "200",
+    "standText": "스탠드 발 792×200mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 792×200mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 959×563×70.8mm, 스탠드 포함 959 x 618 x 200.",
       "스탠드 제외 무게 6.4kg (스탠드 포함 6.5kg), 화면 사이즈 107 cm.",
@@ -2524,6 +2670,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "902",
+    "standD": "230",
+    "standText": "스탠드 발 902×230mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 902×230mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,112×649×70.8mm, 스탠드 포함 1,112 x 711 x 230.",
       "스탠드 제외 무게 8.2kg (스탠드 포함 8.3kg), 화면 사이즈 125 cm.",
@@ -2548,6 +2699,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "470",
+    "standD": "230",
+    "standText": "스탠드 중앙 470×230mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 470×230mm' · 제품 공식 이미지 기준 중앙 스탠드",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,222×703×45.1mm, 스탠드 포함 1,222 x 757 x 230.",
       "스탠드 제외 무게 14.1kg (스탠드 포함 15.9kg), 화면 사이즈 138 cm.",
@@ -2572,6 +2728,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "989",
+    "standD": "230",
+    "standText": "스탠드 발 989×230mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 989×230mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,228×715×70.8mm, 스탠드 포함 1,228 x 776 x 230.",
       "스탠드 제외 무게 9.5kg (스탠드 포함 9.6kg), 화면 사이즈 138 cm.",
@@ -2596,6 +2757,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "470",
+    "standD": "230",
+    "standText": "스탠드 중앙 470×230mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 470×230mm' · 제품 공식 이미지 기준 중앙 스탠드",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,441×826×45.1mm, 스탠드 포함 1,441 x 880 x 230.",
       "스탠드 제외 무게 16.6kg (스탠드 포함 18.4kg), 화면 사이즈 163 cm.",
@@ -2620,6 +2786,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,185",
+    "standD": "269",
+    "standText": "스탠드 발 1,185×269mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,185×269mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,447×838×70.8mm, 스탠드 포함 1,447 x 901 x 269.",
       "스탠드 제외 무게 13.9kg (스탠드 포함 14.1kg), 화면 사이즈 163 cm.",
@@ -2644,6 +2815,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,185",
+    "standD": "269",
+    "standText": "스탠드 발 1,185×269mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,185×269mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,447×838×70.8mm, 스탠드 포함 1,447 x 901 x 269.",
       "스탠드 제외 무게 13.9kg (스탠드 포함 14.1kg), 화면 사이즈 163 cm.",
@@ -2668,6 +2844,11 @@ const SPEC_ITEMS = [
     "vesa": "300×300",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,299",
+    "standD": "361",
+    "standText": "스탠드 발 1,299×361mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,299×361mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,669×963×72.1mm, 스탠드 포함 1,669 x 1,026 x 361.",
       "스탠드 제외 무게 22.1kg (스탠드 포함 22.5kg), 화면 사이즈 189 cm.",
@@ -2692,6 +2873,11 @@ const SPEC_ITEMS = [
     "vesa": "300×300",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,299",
+    "standD": "361",
+    "standText": "스탠드 발 1,299×361mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,299×361mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,669×963×72.1mm, 스탠드 포함 1,669 x 1,026 x 361.",
       "스탠드 제외 무게 22.1kg (스탠드 포함 22.5kg), 화면 사이즈 189 cm.",
@@ -2716,6 +2902,11 @@ const SPEC_ITEMS = [
     "vesa": "300×200",
     "bolt": "-",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "520",
+    "standD": "267",
+    "standText": "스탠드 중앙 520×267mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 520×267mm' · 제품 공식 이미지 기준 중앙 스탠드",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,711×982×47.1mm, 스탠드 포함 1,711 x 1,035 x 267.",
       "스탠드 제외 무게 23.5kg (스탠드 포함 27.0kg), 화면 사이즈 194 cm.",
@@ -2740,6 +2931,11 @@ const SPEC_ITEMS = [
     "vesa": "400×400",
     "bolt": "-",
     "img": "tv",
+    "standType": "중앙 스탠드",
+    "standW": "460",
+    "standD": "297",
+    "standText": "스탠드 중앙 460×297mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 460×297mm' · 제품 공식 이미지 기준 중앙 스탠드",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,842×1,055×52.9mm, 스탠드 포함 1,842 x 1,096/1,144 x 297.",
       "스탠드 제외 무게 28.3kg (스탠드 포함 33kg), 화면 사이즈 209 cm.",
@@ -2764,6 +2960,11 @@ const SPEC_ITEMS = [
     "vesa": "600×400",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,700",
+    "standD": "359",
+    "standText": "스탠드 발 1,700×359mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,700×359mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 1,929×1,108×51.9mm, 스탠드 포함 1,929 x 1,174 x 359.",
       "스탠드 제외 무게 45.5kg (스탠드 포함 46.5kg), 화면 사이즈 217 cm.",
@@ -2788,6 +2989,11 @@ const SPEC_ITEMS = [
     "vesa": "600×400",
     "bolt": "-",
     "img": "tv",
+    "standType": "양쪽 발",
+    "standW": "1,794",
+    "standD": "432",
+    "standText": "스탠드 발 1,794×432mm",
+    "standNote": "LG 공식 스펙 '스탠드 크기 (WxD, mm) 1,794×432mm' · 제품 공식 이미지 기준 양쪽 발",
     "notes": [
       "스탠드 제외(벽걸이 기준) 2,184×1,252×74.5mm, 스탠드 포함 2,184 x 1,346/1,304 x 432.",
       "스탠드 제외 무게 50kg (스탠드 포함 52.8kg), 화면 사이즈 247 cm.",
@@ -2910,7 +3116,7 @@ function buildCodeWords(it, tab) {
 function buildDiagHay(item) {
   const brandAlias = item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전");
   if (item._kind === "spec") {
-    return [item.brand, brandAlias, item.cat, item.sub, item.model, item.w, item.h, item.d, item.vesa || "", item.vesa ? "베사 vesa" : "", item.bolt || "", (item.notes || []).join(" ")].join(" ").toLowerCase();
+    return [item.brand, brandAlias, item.cat, item.sub, item.model, item.w, item.h, item.d, item.vesa || "", item.vesa ? "베사 vesa" : "", item.bolt || "", item.standType || "", item.standW || "", item.standWMin || "", item.standD || "", item.standText || "", item.standNote || "", (item.notes || []).join(" ")].join(" ").toLowerCase();
   }
   if (item._kind === "err") {
     return [item.brand, brandAlias, item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase();
@@ -2997,6 +3203,49 @@ function formatCodeCopy(item) {
   }
   return item.product + " " + item.variant + " (가전 클리닝 일회성) / " + item.code + " / " + price;
 }
+/* ---------- TV stand foot data (v5.1) ---------- */
+function specStandText(item) {
+  if (item.standText) return item.standText;
+  if (!item.standW && !item.standD) return "";
+  if (item.standW) {
+    const head = item.standType === "중앙 스탠드" ? "스탠드 중앙 " : "스탠드 발 ";
+    return head + item.standW + "×" + (item.standD || "-") + "mm" + (item.standWMin ? " (좁게 " + item.standWMin + ")" : "");
+  }
+  return "스탠드 깊이 " + item.standD + "mm · 발 폭 미기재";
+}
+function standCopyLine(item) {
+  if (item.cat !== "TV") return "";
+  if (!item.standW && !item.standD && !item.standType) return "";
+  const parts = [];
+  if (item.standType) parts.push(item.standType);
+  parts.push(item.standW ? "발 폭 " + item.standW + "mm" + (item.standWMin ? "(좁게 " + item.standWMin + "mm)" : "") : "발 폭 미기재");
+  if (item.standD) parts.push("깊이 " + item.standD + "mm");
+  return "스탠드: " + parts.join(" · ");
+}
+function standBlockHtml(item) {
+  if (item.cat !== "TV") return "";
+  const hasW = !!(item.standW && item.standW !== "-");
+  const hasD = !!(item.standD && item.standD !== "-");
+  const hasT = !!(item.standType && item.standType !== "-");
+  if (!hasW && !hasD && !hasT && !item.standNote) return "";
+  const wTxt = hasW ? `<span class="mono">${escHtml(item.standW)} mm</span>${item.standWMin ? ` <span class="sg-min">· 좁게 ${escHtml(item.standWMin)} mm</span>` : ""}`
+    : (hasD ? `<span class="sg-min">미기재 (스탠드 포함 깊이 ${escHtml(item.standD)} mm만 공개)</span>` : "미기재");
+  const dTxt = hasD ? `<span class="mono">${escHtml(item.standD)} mm</span>` : "미기재";
+  const deskTxt = hasW
+    ? `<span class="mono">${escHtml(item.standW)} × ${escHtml(hasD ? item.standD : "-")} mm</span> 이상`
+    : (hasD ? `폭 미기재 · 깊이 <span class="mono">${escHtml(item.standD)} mm</span> 이상 <span class="sg-min">(본체 폭 ${escHtml(item.w)} mm 참고)</span>` : "미기재");
+  return `
+      <div class="stand-card">
+        <div class="stand-head"><span class="sh-t">스탠드 발 치수 · 거실장 배치 참고</span><span class="sh-s">제조사 공식 스펙 기준</span></div>
+        <div class="stand-grid">
+          <div class="sg-item"><span class="sg-k">스탠드 형태</span><span class="sg-v${hasT ? "" : " na"}">${hasT ? escHtml(item.standType) : "미기재"}</span></div>
+          <div class="sg-item"><span class="sg-k">스탠드 깊이 (앞뒤)</span><span class="sg-v${hasD ? "" : " na"}">${dTxt}</span></div>
+          <div class="sg-item wide"><span class="sg-k">스탠드 발 폭 (좌우)</span><span class="sg-v${hasW ? "" : " na"}">${wTxt}</span></div>
+          <div class="sg-item wide"><span class="sg-k">거실장 최소 폭·깊이 참고</span><span class="sg-v${hasW ? "" : " na"}">${deskTxt}</span></div>
+        </div>
+        ${item.standNote ? `<div class="stand-src">${escHtml(item.standNote)}</div>` : ""}
+      </div>`;
+}
 function formatCopy(item) {
   if (item._kind === "code") return formatCodeCopy(item);
   if (item._kind === "spec") {
@@ -3007,6 +3256,7 @@ function formatCopy(item) {
       (item.minDist && item.minDist !== "-" ? ` / 최소 설치 거리: ${item.minDist} mm` : "") +
       (item.vesa && item.vesa !== "-" ? `\nVESA(베사): ${item.vesa}` : "") +
       (item.bolt && item.bolt !== "-" ? ` / 볼트: ${item.bolt}` : "") +
+      (standCopyLine(item) ? `\n${standCopyLine(item)}` : "") +
       `\n유의사항:\n- ` + item.notes.join("\n- ");
   }
   if (item._kind === "err") {
@@ -3178,7 +3428,8 @@ function renderCardHtml(item, firstTok) {
   if (item._kind === "spec") {
     return `<div class="sc-top"><div class="sc-badges"><span class="badge cat">설치</span><span class="badge ${item.cls}">${escHtml(item.brand)}</span></div>${pinMarkHtml(item)}</div>
       <div class="sc-main"><div class="sc-title">${highlight(item.model, q)}</div></div>
-      <div class="sc-sub">${highlight(item.cat, q)} · ${highlight(item.sub, q)} · <span class="mono">${escHtml(item.w)}×${escHtml(item.h)}×${escHtml(item.d)}</span></div>`;
+      <div class="sc-sub">${highlight(item.cat, q)} · ${highlight(item.sub, q)} · <span class="mono">${escHtml(item.w)}×${escHtml(item.h)}×${escHtml(item.d)}</span></div>
+      ${specStandText(item) ? `<div class="sc-stand">${highlight(specStandText(item), q)}</div>` : ""}`;
   }
   if (item._kind === "code") {
     const tab = item._codeTab;
@@ -3400,7 +3651,7 @@ function openSheet(item) {
         <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w} mm</div></div>
         <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h} mm</div></div>
         <div class="dim-pill"><div class="dl">깊이 (D)</div><div class="dv mono">${item.d} mm</div></div>
-      </div>
+      </div>${standBlockHtml(item)}
       <div><div class="sheet-lbl">설치 유의사항</div><div class="sheet-box"><ul class="note-list">${item.notes.map(n => `<li>${escHtml(n)}</li>`).join("")}</ul></div></div>
     `;
   } else if (item._kind === "err") {
