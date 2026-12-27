@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="하이마트 가전 설치 기사용 현장 진단 가이드. LG·삼성 세탁기·건조기·냉장고·식기세척기·스타일러·안마의자 테스트 모드(Test Mode) 진입 방법, 에러코드, 설치가이드를 빠르게 검색합니다.">
+<meta name="description" content="하이마트 가전 설치 기사용 현장 진단 가이드. LG·삼성·PLUX 세탁기·건조기·냉장고·식기세척기·스타일러·안마의자 테스트 모드(Test Mode) 진입 방법, 에러코드, 설치가이드, 설치코드·단가를 빠르게 검색합니다.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
@@ -91,840 +91,419 @@ html, body {
   overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
+button, select, input { font: inherit; color: inherit; }
+button { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+[hidden] { display: none !important; }
 .mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Pro Navy Hero */
-.hero {
-  background:
-    radial-gradient(circle at 88% 12%, rgb(37 99 235 / .28), transparent 46%),
-    linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
+/* Slim header */
+.slim-head {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
   color: #FFFFFF;
-  padding: calc(18px + env(safe-area-inset-top)) 16px 20px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
 }
-.hero-inner {
+.slim-inner {
   max-width: 980px;
   margin: 0 auto;
-}
-.hero-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 8px;
+  min-width: 0;
 }
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.slim-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark-sm {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: #2563EB; color: #FFFFFF;
+  font-weight: 900; font-size: 13px; letter-spacing: -0.04em;
+  display: flex; align-items: center; justify-content: center; flex: none;
 }
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #2563EB;
-  color: #FFFFFF;
-  font-weight: 900;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: -0.04em;
-  flex: 0 0 auto;
-}
-.brand-name {
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-.brand-sub {
-  font-size: 11.5px;
-  color: rgb(255 255 255 / .66);
-  margin-top: 1px;
+.brand-name-sm {
+  font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
 }
 .ver-pill {
-  font-size: 11px;
-  font-weight: 700;
-  color: #93C5FD;
+  font-size: 10.5px; font-weight: 700; color: #93C5FD;
   background: rgb(59 130 246 / .18);
   border: 1px solid rgb(147 197 253 / .28);
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex: none;
 }
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 5px;
-  margin-bottom: 12px;
-}
-.tab {
-  min-height: 44px;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 0 6px;
-  white-space: nowrap;
-  transition: background 140ms ease-out, color 140ms ease-out, transform 110ms ease-out;
-}
-.tab:active { transform: scale(.98); }
-.tab.active {
-  background: var(--key);
-  color: var(--on-key);
-}
-.tab-cnt {
-  font-size: 11px;
-  font-weight: 700;
-  opacity: .75;
-}
-/* Spec Diagram */
-.diagram-box {
-  background: var(--fill);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px 10px 8px;
-}
-.diagram-box svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.dim-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-.dim-pill {
-  background: var(--fill);
-  border-radius: 10px;
-  padding: 7px 9px;
-}
-.dim-pill .dl {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--quiet);
-}
-.dim-pill .dv {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--text);
-  margin-top: 2px;
-}
-.warn-banner {
-  background: var(--err-bg);
-  border: 1px solid rgb(239 68 68 / .25);
-  color: var(--err-text);
-  border-radius: 14px;
-  padding: 12px 14px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-.warn-banner > strong:first-child {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 3px;
-}
-.note-list {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text);
-}
-.note-list li { margin-bottom: 4px; }
-.hero h1 {
-  margin: 0 0 14px;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-.stat {
-  background: rgb(255 255 255 / .08);
-  border: 1px solid rgb(255 255 255 / .10);
-  border-radius: 12px;
-  padding: 9px 10px;
-}
-.stat-num {
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-.stat-lbl {
-  font-size: 11px;
-  color: rgb(255 255 255 / .68);
-  margin-top: 3px;
+.total-pill {
+  font-size: 11px; font-weight: 700; color: rgb(255 255 255 / .76);
+  white-space: nowrap; flex: none;
 }
 
-/* Main Content */
-.wrap {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 14px 16px calc(92px + env(safe-area-inset-bottom));
+/* Sticky search */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--ground);
+  padding: 8px 16px;
 }
-
-/* Search */
-.search-box {
-  position: relative;
-  margin-bottom: 11px;
-}
+.topbar-inner { max-width: 980px; margin: 0 auto; }
+.search-box { position: relative; }
 .search-box input {
-  width: 100%;
-  height: 50px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 15.5px;
-  padding: 0 46px 0 45px;
-  outline: none;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+  width: 100%; height: 48px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--card); color: var(--text);
+  font-family: inherit; font-size: 15.5px;
+  padding: 0 46px 0 43px;
+  outline: none; appearance: none; -webkit-appearance: none;
 }
-.search-box input::placeholder { color: var(--faint); }
-.search-box input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / .14);
-}
+.search-box input::placeholder { color: var(--quiet); opacity: 1; font-size: 13.5px; }
+.search-box input::-webkit-search-cancel-button,
+.search-box input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(37 99 235 / .16); }
 .search-ico {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 19px;
-  height: 19px;
-  color: var(--quiet);
-  pointer-events: none;
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 19px; height: 19px; color: var(--quiet); pointer-events: none;
 }
 .clear-btn {
-  position: absolute;
-  right: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 11px;
-  background: transparent;
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 12px;
   color: var(--quiet);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  display: none; align-items: center; justify-content: center;
 }
 .clear-btn.show { display: flex; }
+.clear-btn:active { transform: translateY(-50%) scale(.92); }
 
-/* Filter chips */
-.chips-wrap {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
+/* Main */
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding: 2px 16px calc(76px + env(safe-area-inset-bottom));
 }
+.mode-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 15px; padding: 5px; margin-bottom: 6px;
+}
+.mode-tab {
+  min-width: 0; min-height: 44px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 0 6px; font-size: 14px; font-weight: 800; color: var(--quiet);
+  white-space: nowrap; transition: transform 110ms ease-out;
+}
+.mode-tab:active { transform: scale(.98); }
+.mode-tab.active { background: var(--key); color: var(--on-key); }
+.mode-tab .n { font-size: 11.5px; font-weight: 700; opacity: .75; }
+.tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 15px; padding: 5px; margin-bottom: 8px;
+}
+.tab {
+  min-width: 0; min-height: 44px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 4px; font-size: clamp(12.5px, 3.7vw, 13.5px); font-weight: 700;
+  color: var(--quiet); white-space: nowrap; transition: transform 110ms ease-out;
+}
+.tab:active { transform: scale(.97); }
+.tab.active { background: var(--key); color: var(--on-key); }
+.tab-cnt { font-size: 11px; font-weight: 700; opacity: .75; }
+.thin-banner {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--amber-bg); color: var(--amber);
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 8px;
+  font-size: 12.5px; font-weight: 800; line-height: 1.35;
+}
+
+/* One-row filter chips */
+.chips-wrap { min-width: 0; margin: 2px 0 0; }
 .chip-row {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
+  display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none;
+  padding: 2px 0 4px; min-width: 0; -webkit-overflow-scrolling: touch;
 }
 .chip-row::-webkit-scrollbar { display: none; }
 .chip {
-  flex: 0 0 auto;
-  min-height: 38px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 110ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--quiet);
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  white-space: nowrap; transition: transform 110ms ease-out;
 }
 .chip:active { transform: scale(.96); }
-.chip.active {
-  background: var(--key);
-  border-color: var(--key);
-  color: var(--on-key);
-}
+.chip.active { background: var(--key); border-color: var(--key); color: var(--on-key); }
 
 .result-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 4px 2px 10px;
-  font-size: 12.5px;
-  color: var(--quiet);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 2px 2px 8px; min-height: 24px;
+  font-size: 12.5px; color: var(--quiet);
 }
-.quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+.result-right { display: flex; align-items: center; justify-content: flex-end; min-width: 0; }
+.action-pick { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.action-lbl { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.action-select {
+  appearance: none; -webkit-appearance: none;
+  height: 44px; padding: 0 30px 0 12px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
 }
-.hint-tag {
-  border: 0;
-  background: var(--fill-strong);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
+.action-pick svg {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; color: var(--quiet); pointer-events: none;
 }
-.hint-tag:active { transform: scale(.95); }
 
-/* Cards Grid */
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+/* Slim cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+@media (min-width: 720px) { .grid { gap: 10px; } }
+.slim-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 12px 14px; min-width: 0; cursor: pointer;
+  display: flex; flex-direction: column; gap: 5px;
+  color: var(--text); text-align: left;
+  transition: transform 110ms ease-out;
 }
-@media (min-width: 720px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
+.slim-card:active { transform: scale(.985); }
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.sc-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.pin-mark { display: inline-flex; color: var(--amber); flex: none; }
+.pin-mark svg { width: 15px; height: 15px; display: block; }
+.sc-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+.sc-title { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; }
+.sc-variant { font-size: 12.5px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
+.sc-amt { flex: none; font-size: 17.5px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; white-space: nowrap; }
+.sc-amt.nofee { color: var(--quiet); }
+.sc-amt .unit { font-size: 11.5px; font-weight: 700; color: var(--quiet); margin-left: 1px; }
+.sc-sub { font-size: 12.5px; font-weight: 500; color: var(--quiet); line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+.sc-code { font-size: 12px; font-weight: 700; color: var(--quiet); letter-spacing: .01em; overflow-wrap: anywhere; }
+.sc-err-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+.sc-err-code {
+  font-size: 13px; font-weight: 800; padding: 2px 8px;
+  border-radius: 8px; background: var(--err-bg); color: var(--err-text);
 }
-.item {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 15px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  min-width: 0;
-  cursor: pointer;
-  transition: transform 110ms ease-out, border-color 140ms ease-out;
+.empty {
+  grid-column: 1 / -1; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-card); padding: 30px 18px;
+  text-align: center; color: var(--quiet); font-size: 14px; line-height: 1.6;
 }
-.item:active { transform: scale(.99); }
-.item-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 6px;
-}
+.empty strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 16px; }
+
+mark { background: var(--amber-bg); color: var(--text); border-radius: 4px; padding: 0 2px; }
+
+/* Badges (same palette as v4) */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
 .badge {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  line-height: 1.3;
+  font-size: 11.5px; font-weight: 700; padding: 3px 8px;
+  border-radius: 999px; line-height: 1.3;
 }
 .badge.lg { background: var(--lg-bg); color: var(--lg); }
 .badge.lg-add { background: var(--lg-add-bg); color: var(--lg-add); }
 .badge.ss { background: var(--ss-bg); color: var(--ss); }
 .badge.cat { background: var(--fill-strong); color: var(--quiet); }
 .badge.err-code {
-  background: var(--err-bg);
-  color: var(--err-text);
-  font-size: 15px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 9px;
+  background: var(--err-bg); color: var(--err-text);
+  font-size: 15px; font-weight: 800; padding: 4px 10px; border-radius: 9px;
 }
-.model {
-  font-size: 18.5px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.actions {
-  display: flex;
-  gap: 4px;
-  flex: 0 0 auto;
-}
-.ico-btn {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: var(--fill);
-  color: var(--quiet);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 110ms ease-out;
-}
-.ico-btn:active { transform: scale(.92); }
-.ico-btn.pinned {
-  background: var(--amber-bg);
-  border-color: rgb(217 119 6 / .3);
-  color: var(--amber);
-}
-
-/* Keycaps & Method box */
-.method-box {
-  background: var(--fill);
-  border-radius: var(--radius-sm);
-  padding: 12px 13px;
-  font-size: 14px;
-  line-height: 1.55;
-  white-space: pre-line;
-}
-.keycap-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.keycap {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  box-shadow: 0 2px 0 var(--line);
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1.25;
-}
-.plus {
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--quiet);
-}
-.step-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.step-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.48;
-}
-.step-dot {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--fill-strong);
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1px;
-}
-
-/* Done proof row */
-.done-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  padding-top: 2px;
-  border-top: 1px dashed var(--line);
-  padding-top: 10px;
-  font-size: 13px;
-  line-height: 1.4;
-}
-.done-label {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--quiet);
-  flex: 0 0 auto;
-}
-.done-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--done-bg);
-  color: var(--done-text);
-  border: 1px solid var(--done-line);
-  padding: 3px 9px;
-  border-radius: 7px;
-  font-size: 12.5px;
-  font-weight: 800;
-}
-.done-note {
-  color: var(--quiet);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: pre-line;
-}
-
-mark {
-  background: var(--amber-bg);
-  color: var(--text);
-  border-radius: 4px;
-  padding: 0 2px;
-}
-
-/* Error code check row */
-.err-section {
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.err-section strong {
-  color: var(--quiet);
-  font-size: 11.5px;
-  display: block;
-  margin-bottom: 2px;
-}
-
-.empty {
-  grid-column: 1 / -1;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 40px 20px;
-  text-align: center;
-  color: var(--quiet);
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-.empty strong {
-  color: var(--text);
-  display: block;
-  margin-bottom: 4px;
-  font-size: 16px;
-}
-
-/* Footer */
-.footer-bar {
-  margin-top: 18px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 12.5px;
-  color: var(--quiet);
-  line-height: 1.48;
-}
-/* Detail Sheet */
-.sheet-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgb(15 23 42 / .55);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  z-index: 40;
-}
-.sheet-backdrop.open { display: flex; }
-@media (min-width: 720px) {
-  .sheet-backdrop { align-items: center; padding: 24px; }
-}
-.sheet {
-  width: 100%;
-  max-width: 560px;
-  max-height: 86vh;
-  overflow-y: auto;
-  background: var(--card);
-  border-radius: 24px 24px 0 0;
-  padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
-  box-shadow: var(--shadow-sheet);
-}
-@media (min-width: 720px) {
-  .sheet { border-radius: 22px; padding: 22px 24px 24px; }
-}
-.sheet-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.sheet-title {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin: 6px 0 0;
-}
-.sheet-body {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.sheet-box {
-  background: var(--fill);
-  border-radius: 14px;
-  padding: 14px 15px;
-  font-size: 15.5px;
-  line-height: 1.6;
-  white-space: pre-line;
-  user-select: text;
-  -webkit-user-select: text;
-}
-.sheet-lbl {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--quiet);
-  margin-bottom: 5px;
-}
-.sheet-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 14px;
-}
-.btn-lg {
-  min-height: 48px;
-  border: 0;
-  border-radius: 13px;
-  font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.btn-lg.sub { background: var(--fill-strong); color: var(--text); }
-.btn-lg.main { background: var(--key); color: var(--on-key); }
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(24px + env(safe-area-inset-bottom));
-  transform: translateX(-50%) translateY(16px);
-  background: var(--key);
-  color: var(--on-key);
-  font-size: 13.5px;
-  font-weight: 700;
-  padding: 11px 18px;
-  border-radius: 999px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
-  z-index: 60;
-  white-space: nowrap;
-}
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 .badge.plux { background: #EDE9FE; color: #6D28D9; }
 @media (prefers-color-scheme: dark) {
   .badge.plux { background: rgb(167 139 250 / .18); color: #C4B5FD; }
 }
-/* Coupang/Samsung manual-style photo + dimension overlay */
+
+/* Footer */
+.footer-bar {
+  margin-top: 16px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 12px; color: var(--quiet); line-height: 1.5;
+}
+.foot-lines { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+/* Detail sheet (kept from v4) */
+.sheet-backdrop {
+  position: fixed; inset: 0; background: rgb(15 23 42 / .55);
+  display: none; align-items: flex-end; justify-content: center; z-index: 40;
+}
+.sheet-backdrop.open { display: flex; }
+@media (min-width: 720px) { .sheet-backdrop { align-items: center; padding: 24px; } }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
+  background: var(--card); border-radius: 24px 24px 0 0;
+  padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-sheet);
+}
+@media (min-width: 720px) { .sheet { border-radius: 22px; padding: 22px 24px 24px; } }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.sheet-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 0; line-height: 1.25; }
+.sheet-body { display: flex; flex-direction: column; gap: 12px; }
+.sheet-box {
+  background: var(--fill); border-radius: 14px; padding: 14px 15px;
+  font-size: 15.5px; line-height: 1.6; white-space: pre-line;
+  user-select: text; -webkit-user-select: text;
+}
+.sheet-lbl { font-size: 12px; font-weight: 700; color: var(--quiet); margin-bottom: 5px; }
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.btn-lg {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 14px; border: 0; border-radius: 13px;
+  font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  text-align: center; white-space: nowrap; transition: transform 110ms ease-out;
+}
+.btn-lg:active { transform: scale(.97); }
+.btn-lg.sub { background: var(--fill-strong); color: var(--text); }
+.btn-lg.main { background: var(--key); color: var(--on-key); }
+.ico-btn {
+  width: 44px; height: 44px; flex: none;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--fill); color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: transform 110ms ease-out;
+}
+.ico-btn:active { transform: scale(.92); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--key); color: var(--on-key);
+  font-size: 13.5px; font-weight: 700; padding: 11px 18px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity 150ms ease-out, transform 150ms ease-out;
+  z-index: 60; white-space: nowrap; max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Spec sheet diagram (kept from v4) */
+.note-list { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.55; color: var(--text); }
+.note-list li { margin-bottom: 4px; }
+.dim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dim-pill { background: var(--fill); border-radius: 10px; padding: 7px 9px; }
+.dim-pill .dl { font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+.dim-pill .dv { font-size: 13.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
 .photo-dim {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 18px 10px 10px;
-  position: relative;
-  overflow: hidden;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 10px 10px; position: relative; overflow: hidden;
 }
-.photo-dim-inner {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  margin: 0 auto;
-}
-.photo-dim-inner img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
+.photo-dim-inner { position: relative; width: 100%; max-width: 460px; margin: 0 auto; }
+.photo-dim-inner img { width: 100%; height: auto; display: block; }
 .pd-w-front {
-  position: absolute;
-  top: 2px;
-  left: 6%;
-  width: 39%;
-  border-bottom: 1.5px solid #94A3B8;
-  text-align: center;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #0F172A;
-  padding-bottom: 2px;
-  line-height: 1.1;
+  position: absolute; top: 2px; left: 6%; width: 39%;
+  border-bottom: 1.5px solid #94A3B8; text-align: center;
+  font-size: 10.5px; font-weight: 800; color: #0F172A; padding-bottom: 2px; line-height: 1.1;
 }
 .pd-w-side {
-  position: absolute;
-  top: 2px;
-  right: 5%;
-  width: 38%;
-  border-bottom: 1.5px solid #94A3B8;
-  text-align: center;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #0F172A;
-  padding-bottom: 2px;
-  line-height: 1.1;
+  position: absolute; top: 2px; right: 5%; width: 38%;
+  border-bottom: 1.5px solid #94A3B8; text-align: center;
+  font-size: 10.5px; font-weight: 800; color: #0F172A; padding-bottom: 2px; line-height: 1.1;
 }
 .pd-h {
-  position: absolute;
-  top: 20%;
-  bottom: 14%;
-  left: 47%;
-  transform: translateX(-50%);
-  border-left: 1.5px solid #94A3B8;
-  display: flex;
-  align-items: center;
-  padding-left: 4px;
-  font-size: 10px;
-  font-weight: 800;
-  color: #0F172A;
-  white-space: nowrap;
+  position: absolute; top: 20%; bottom: 14%; left: 47%; transform: translateX(-50%);
+  border-left: 1.5px solid #94A3B8; display: flex; align-items: center;
+  padding-left: 4px; font-size: 10px; font-weight: 800; color: #0F172A; white-space: nowrap;
 }
-.pd-h span {
-  background: rgb(255 255 255 / .92);
-  padding: 2px 3px;
-  border-radius: 4px;
-  line-height: 1.15;
-}
+.pd-h span { background: rgb(255 255 255 / .92); padding: 2px 3px; border-radius: 4px; line-height: 1.15; }
 .pd-labels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 800;
-  color: #475569;
-  margin-top: 4px;
-  letter-spacing: -0.01em;
+  display: grid; grid-template-columns: 1fr 1fr; text-align: center;
+  font-size: 11px; font-weight: 800; color: #475569; margin-top: 4px; letter-spacing: -0.01em;
 }
-.pd-extras {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-  justify-content: center;
-}
+.pd-extras { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; justify-content: center; }
 .pd-extra {
-  font-size: 11px;
-  font-weight: 700;
-  color: #1D4ED8;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  padding: 2px 8px;
-  border-radius: 999px;
+  font-size: 11px; font-weight: 700; color: #1D4ED8; background: #EFF6FF;
+  border: 1px solid #BFDBFE; padding: 2px 8px; border-radius: 999px;
 }
+.pd-extra.vesa { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
 
-
-.pd-extra.vesa {
-  background: #FEF3C7;
-  border-color: #FCD34D;
-  color: #92400E;
+/* Code & price sheet additions */
+.code-sub { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.code-sheet-price { display: flex; align-items: baseline; gap: 3px; line-height: 1.08; }
+.code-sheet-price .num { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; }
+.code-sheet-price .cur { font-size: 18px; font-weight: 700; color: var(--quiet); }
+.code-sheet-price .nofee { font-size: 28px; font-weight: 800; }
+.code-badge-btn {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  min-height: 44px; max-width: 100%; padding: 8px 13px;
+  border: 0; border-radius: 11px; background: var(--fill-strong); color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px; font-weight: 800; text-align: left; cursor: pointer;
+  overflow-wrap: anywhere; transition: transform 110ms ease-out;
 }
+.code-badge-btn:active { transform: scale(.98); }
+.code-badge-btn.static { cursor: default; color: var(--quiet); }
+.code-badge-btn .copy-mini {
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-size: 11px; font-weight: 700; color: var(--quiet);
+}
+.code-facts { display: grid; gap: 7px; }
+.code-fact { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; font-size: 13.5px; line-height: 1.45; }
+.code-fact .k { color: var(--quiet); font-weight: 600; }
+.code-fact .v { color: var(--text); font-weight: 600; }
+.code-scope-box { background: var(--fill); border-radius: 14px; padding: 12px 13px; }
+.code-scope-box ul { margin: 0; padding-left: 16px; font-size: 13.5px; line-height: 1.55; color: var(--text); font-weight: 500; }
+.code-scope-box li + li { margin-top: 3px; }
+.code-note {
+  background: var(--amber-bg); color: var(--amber); border-radius: 14px;
+  padding: 11px 13px; font-size: 12.5px; line-height: 1.5; font-weight: 700;
+}
+.code-note strong { display: block; font-size: 13px; font-weight: 800; margin-bottom: 2px; }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
 </style>
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-top">
-      <div class="brand-row">
-        <div class="brand-mark">H</div>
-        <div>
-          <div class="brand-name">하이마트 현장 매뉴얼</div>
-          <div class="brand-sub">LG · 삼성 · PLUX 가전 설치 기사 전용 진단 도구</div>
-        </div>
-      </div>
-      <div class="ver-pill mono">PRO v4.1</div>
+<header class="slim-head">
+  <div class="slim-inner">
+    <div class="slim-left">
+      <div class="brand-mark-sm">하</div>
+      <div class="brand-name-sm">하이마트 현장 매뉴얼</div>
+      <div class="ver-pill mono">PRO v5.0</div>
     </div>
-    <h1>현장 진단 가이드</h1>
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-num mono" id="stTotal">43</div>
-        <div class="stat-lbl">테스트 모드</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num mono" id="stErr">25</div>
-        <div class="stat-lbl">에러코드</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num mono" id="stSpec">99</div>
-        <div class="stat-lbl">설치가이드</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num mono" id="stAll">167</div>
-        <div class="stat-lbl">전체 항목</div>
-      </div>
+    <div class="total-pill mono" id="totalPill">총 400건</div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="search-box">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input id="q" type="search" placeholder="모델명·에러·코드 바로 검색 (예: F24, 4C, DRYER2, 85인치)" autocomplete="off" enterkeyhint="search" aria-label="전체 검색">
+      <button type="button" class="clear-btn" id="clearBtn" aria-label="검색어 지우기">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
   </div>
-</section>
+</div>
 
 <div class="wrap">
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab active" id="tabTest" role="tab" aria-selected="true">
-      테스트 <span class="tab-cnt mono" id="tabTestCnt">43</span>
-    </button>
-    <button type="button" class="tab" id="tabErr" role="tab" aria-selected="false">
-      에러코드 <span class="tab-cnt mono" id="tabErrCnt">25</span>
-    </button>
-    <button type="button" class="tab" id="tabSpec" role="tab" aria-selected="false">
-      설치가이드 <span class="tab-cnt mono" id="tabSpecCnt">99</span>
-    </button>
+  <div id="browseNav">
+    <div class="mode-tabs" role="tablist" aria-label="묶음 선택">
+      <button type="button" class="mode-tab active" id="modeDiag" role="tab" aria-selected="true">진단 <span class="n mono">167</span></button>
+      <button type="button" class="mode-tab" id="modeCodes" role="tab" aria-selected="false">코드·단가 <span class="n mono">233</span></button>
+    </div>
+    <div class="tabs" id="diagTabs" role="tablist" aria-label="진단 가이드 분류">
+      <button type="button" class="tab active" id="tabTest" role="tab" aria-selected="true">테스트 <span class="tab-cnt mono">43</span></button>
+      <button type="button" class="tab" id="tabErr" role="tab" aria-selected="false">에러 <span class="tab-cnt mono">25</span></button>
+      <button type="button" class="tab" id="tabSpec" role="tab" aria-selected="false">설치 <span class="tab-cnt mono">99</span></button>
+    </div>
+    <div class="tabs" id="codeTabs" role="tablist" aria-label="설치코드·단가 분류" hidden>
+      <button type="button" class="tab active" id="tabPurchase" role="tab" aria-selected="true">구매유형 <span class="tab-cnt mono">13</span></button>
+      <button type="button" class="tab" id="tabReinstall" role="tab" aria-selected="false">추가·재설치 <span class="tab-cnt mono">169</span></button>
+      <button type="button" class="tab" id="tabCleaning" role="tab" aria-selected="false">클리닝 <span class="tab-cnt mono">51</span></button>
+    </div>
+    <div id="codeBanner"></div>
   </div>
 
-  <div class="search-box">
-    <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="8"></circle>
-      <path d="m21 21-4.3-4.3"></path>
-    </svg>
-    <input id="q" type="search" placeholder="모델명, 제품, 버튼, 코드 검색 (예: F24, 워시타워, 4C)" autocomplete="off" enterkeyhint="search">
-    <button type="button" class="clear-btn" id="clearBtn" aria-label="검색어 지우기">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M18 6 6 18M6 6l12 12"></path>
-      </svg>
-    </button>
+  <div class="chips-wrap" id="browseChips">
+    <div class="chip-row" id="filterChips" role="group" aria-label="필터"></div>
   </div>
-
-  <div class="chips-wrap">
-    <div class="chip-row" id="brandChips"></div>
-    <div class="chip-row" id="catChips"></div>
-  </div>
-
-  <div class="quick-row" id="quickRow"></div>
-  <div id="specBanner"></div>
 
   <div class="result-bar">
     <span id="countText">전체 43건</span>
-    <span>카드 누르면 큰 글씨 상세보기</span>
+    <span class="result-right" id="resultRight"></span>
   </div>
 
   <div class="grid" id="list"></div>
 
   <div class="footer-bar">
-    <span>추가 품목·에러코드는 국내·해외 연식별 명칭이 다를 수 있어요. 누락 모델은 하이마트 담당 팀장님께 알려 주세요.</span>
+    <div class="foot-lines">
+      <span>추가 품목·에러코드는 국내·해외 연식별 명칭이 다를 수 있어요. 누락 모델은 하이마트 담당 팀장님께 알려 주세요.</span>
+      <span class="foot-code-note">기준표에 없는 금액·코드는 임의 안내하지 마세요.</span>
+    </div>
   </div>
 </div>
 
@@ -953,6 +532,7 @@ mark {
 <div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
 
 <script>
+/* ===== 기존 진단 데이터 167건 (v4.1 원문 그대로) ===== */
 const TEST_ITEMS = [
   // LG 기존 원본 표 (34건)
   { id:"lg-w-f9", brand:"LG", tag:"LG 원본", cls:"lg", cat:"세탁기", sub:"드럼", model:"F9***", method:"온수헹굼 + 물온도", doneCode:"INSO", doneNote:"" },
@@ -3217,29 +2797,152 @@ const SPEC_ITEMS = [
   }
 ];
 
-const TEST_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
-const TEST_CATS = ["전체", "세탁기", "건조기", "냉장고", "스타일러", "식기세척기", "슈케어·슈케이스", "안마의자"];
-const ERR_BRANDS = ["전체", "즐겨찾기", "LG", "삼성"];
-const ERR_CATS = ["전체", "세탁기", "건조기", "냉장고", "식기세척기"];
-const SPEC_BRANDS = ["전체", "즐겨찾기", "LG", "삼성", "PLUX"];
-const SPEC_CATS = ["전체", "세탁·건조", "냉장고", "김치냉장고", "식기세척기", "의류관리기", "TV", "슈케어·슈케이스"];
+/* ===== 설치코드·단가 데이터 233건 ===== */
+const CODE_DATA = {"purchase":[{"id":"purchase-1-0","tab":"purchase","no":1,"purchase":"직렬설치 키트 단독 구매","request":"기존 세탁기와 기존 건조기 직렬 설치","service":"건조기 직렬 설치 비용 청구","product":"건조기","min":0,"max":16,"amount":49000,"code":"INS-WF(DRYER2)","capacity":"건조기 16kg 이하","tags":["kit"],"scope":["직렬설치 키트 단독 구매 후 기존 세탁기와 기존 건조기 직렬 설치"]},{"id":"purchase-1-1","tab":"purchase","no":1,"purchase":"직렬설치 키트 단독 구매","request":"기존 세탁기와 기존 건조기 직렬 설치","service":"건조기 직렬 설치 비용 청구","product":"건조기","min":17,"max":999,"amount":55000,"code":"INS-WF(DRYER16-2)","capacity":"건조기 17kg 이상","tags":["kit"],"scope":["직렬설치 키트 단독 구매 후 기존 세탁기와 기존 건조기 직렬 설치"]},{"id":"purchase-2-2","tab":"purchase","no":2,"purchase":"세탁기 단독 구매","request":"기존 건조기와 키트 직렬 설치","service":"건조기 직렬 설치 비용 청구","product":"건조기","min":0,"max":16,"amount":49000,"code":"INS-WF(DRYER2)","capacity":"건조기 16kg 이하","tags":["washer"],"scope":["세탁기 단독 구매 후 기존 건조기와 키트 직렬 설치"]},{"id":"purchase-2-3","tab":"purchase","no":2,"purchase":"세탁기 단독 구매","request":"기존 건조기와 키트 직렬 설치","service":"건조기 직렬 설치 비용 청구","product":"건조기","min":17,"max":999,"amount":55000,"code":"INS-WF(DRYER16-2)","capacity":"건조기 17kg 이상","tags":["washer"],"scope":["세탁기 단독 구매 후 기존 건조기와 키트 직렬 설치"]},{"id":"purchase-3-4","tab":"purchase","no":3,"purchase":"세탁기 단독 구매","request":"기존 미니워시 직렬 설치","service":"키트 설치 비용 청구","product":"-","min":null,"max":null,"amount":15000,"code":"INS-KIT","capacity":"16kg 미만","tags":["washer","miniwash"],"scope":["세탁기 단독 구매 후 기존 미니워시와 직렬 설치할 때 사용 (16kg 미만)"]},{"id":"purchase-4-5","tab":"purchase","no":4,"purchase":"세탁기, 키트 구매","request":"기존 건조기 직렬 설치","service":"건조기 병렬 설치 비용 청구","product":"건조기","min":0,"max":16,"amount":33000,"code":"INS-WF(DRYER1)","capacity":"건조기 16kg 이하","tags":["washer","kit"],"scope":["세탁기, 키트 구매 후 기존 건조기 직렬 설치"]},{"id":"purchase-4-6","tab":"purchase","no":4,"purchase":"세탁기, 키트 구매","request":"기존 건조기 직렬 설치","service":"건조기 병렬 설치 비용 청구","product":"건조기","min":17,"max":999,"amount":38000,"code":"INS-WF(DRYER16-1)","capacity":"건조기 17kg 이상","tags":["washer","kit"],"scope":["세탁기, 키트 구매 후 기존 건조기 직렬 설치"]},{"id":"purchase-5-7","tab":"purchase","no":5,"purchase":"세탁기, 건조기 구매","request":"기존 키트 직렬 설치","service":"키트 설치 비용 청구","product":"-","min":null,"max":null,"amount":15000,"code":"INS-KIT","capacity":"16kg 미만","tags":["washer","dryer"],"scope":["기존 키트를 활용할 수 있고 세탁기와 건조기를 함께 구매해 직렬 설치할 때 사용 (16kg 미만)"]},{"id":"purchase-6-8","tab":"purchase","no":6,"purchase":"건조기 단독 구매","request":"기존 세탁기와 키트 직렬 설치","service":"건조기 병렬 설치 비용 청구","product":"건조기","min":0,"max":16,"amount":33000,"code":"INS-WF(DRYER1)","capacity":"건조기 16kg 이하","tags":["dryer"],"scope":["건조기 단독 구매 후 기존 세탁기와 키트 직렬 설치"]},{"id":"purchase-6-9","tab":"purchase","no":6,"purchase":"건조기 단독 구매","request":"기존 세탁기와 키트 직렬 설치","service":"건조기 병렬 설치 비용 청구","product":"건조기","min":17,"max":999,"amount":38000,"code":"INS-WF(DRYER16-1)","capacity":"건조기 17kg 이상","tags":["dryer"],"scope":["건조기 단독 구매 후 기존 세탁기와 키트 직렬 설치"]},{"id":"purchase-7-10","tab":"purchase","no":7,"purchase":"건조기, 키트 구매","request":"고객댁 세탁기와 직렬 설치","service":"미청구","product":"-","min":null,"max":null,"amount":null,"code":"-","capacity":"용량 구분 없음","tags":["dryer","kit"],"scope":["건조기, 키트 구매 후 고객댁 세탁기와 직렬 설치"]},{"id":"purchase-8-11","tab":"purchase","no":8,"purchase":"미니워시 또는 수납함 구매","request":"기존 세탁기 직렬 설치","service":"세탁기 병렬 설치 비용 청구","product":"세탁기","min":0,"max":20,"amount":44000,"code":"INS-WF(DRM17)","capacity":"세탁기 20kg 이하","tags":["miniwash"],"scope":["미니워시 또는 수납함 구매 후 기존 세탁기 직렬 설치"]},{"id":"purchase-8-12","tab":"purchase","no":8,"purchase":"미니워시 또는 수납함 구매","request":"기존 세탁기 직렬 설치","service":"세탁기 병렬 설치 비용 청구","product":"세탁기","min":21,"max":999,"amount":47000,"code":"INS-WF(DRM21)","capacity":"세탁기 21kg 이상","tags":["miniwash"],"scope":["미니워시 또는 수납함 구매 후 기존 세탁기 직렬 설치"]}],"reinstall":[{"id":"reinstall-REMOVE-STAND_50_","tab":"reinstall","product":"TV","variant":"스탠드 · 41인치 이상 50인치 미만","action":"철거","code":"REMOVE-STAND(50)","amount":24000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 스탠드 TV 철거만 진행"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-INS-STAND_50_","tab":"reinstall","product":"TV","variant":"스탠드 · 41인치 이상 50인치 미만","action":"설치","code":"SET-INS-STAND(50)","amount":35000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["스탠드 설치 후 TV 정상 작동 확인"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-LIFT-SS_50_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 41인치 이상 50인치 미만","action":"중간 이동","code":"SET-LIFT-SS(50)","amount":67000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 스탠드로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-MOVE-SS_50_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 41인치 이상 50인치 미만","action":"이전 설치","code":"SET-MOVE-SS(50)","amount":77000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 스탠드로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-LIFT-SW_50_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 41인치 이상 50인치 미만","action":"중간 이동","code":"SET-LIFT-SW(50)","amount":111000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 벽걸이로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-MOVE-SW_50_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 41인치 이상 50인치 미만","action":"이전 설치","code":"SET-MOVE-SW(50)","amount":118000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 벽걸이로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-REMOVE-WALL_50_","tab":"reinstall","product":"TV","variant":"벽걸이 · 41인치 이상 50인치 미만","action":"철거","code":"REMOVE-WALL(50)","amount":45000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 벽걸이 TV 철거만 진행"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-INS-WALL_50_","tab":"reinstall","product":"TV","variant":"벽걸이 · 41인치 이상 50인치 미만","action":"설치","code":"SET-INS-WALL(50)","amount":67000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["고객이 보유한 TV와 벽걸이 자재로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-LIFT-WS_50_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 41인치 이상 50인치 미만","action":"중간 이동","code":"SET-LIFT-WS(50)","amount":102000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 스탠드로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-MOVE-WS_50_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 41인치 이상 50인치 미만","action":"이전 설치","code":"SET-MOVE-WS(50)","amount":114000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 스탠드로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-LIFT-WW_50_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 41인치 이상 50인치 미만","action":"중간 이동","code":"SET-LIFT-WW(50)","amount":124000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 벽걸이로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-SET-MOVE-WW_50_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 41인치 이상 50인치 미만","action":"이전 설치","code":"SET-MOVE-WW(50)","amount":139000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 벽걸이로 설치"],"sizeMin":41,"sizeMax":50},{"id":"reinstall-REMOVE-STAND_60_","tab":"reinstall","product":"TV","variant":"스탠드 · 50인치 이상 60인치 미만","action":"철거","code":"REMOVE-STAND(60)","amount":36000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 스탠드 TV 철거만 진행"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-INS-STAND_60_","tab":"reinstall","product":"TV","variant":"스탠드 · 50인치 이상 60인치 미만","action":"설치","code":"SET-INS-STAND(60)","amount":54000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["스탠드 설치 후 TV 정상 작동 확인"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-LIFT-SS_60_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 50인치 이상 60인치 미만","action":"중간 이동","code":"SET-LIFT-SS(60)","amount":98000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 스탠드로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-MOVE-SS_60_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 50인치 이상 60인치 미만","action":"이전 설치","code":"SET-MOVE-SS(60)","amount":106000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 스탠드로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-LIFT-SW_60_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 50인치 이상 60인치 미만","action":"중간 이동","code":"SET-LIFT-SW(60)","amount":134000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 벽걸이로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-MOVE-SW_60_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 50인치 이상 60인치 미만","action":"이전 설치","code":"SET-MOVE-SW(60)","amount":144000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 벽걸이로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-REMOVE-WALL_60_","tab":"reinstall","product":"TV","variant":"벽걸이 · 50인치 이상 60인치 미만","action":"철거","code":"REMOVE-WALL(60)","amount":55000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 벽걸이 TV 철거만 진행"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-INS-WALL_60_","tab":"reinstall","product":"TV","variant":"벽걸이 · 50인치 이상 60인치 미만","action":"설치","code":"SET-INS-WALL(60)","amount":82000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["고객이 보유한 TV와 벽걸이 자재로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-LIFT-WS_60_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 50인치 이상 60인치 미만","action":"중간 이동","code":"SET-LIFT-WS(60)","amount":124000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 스탠드로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-MOVE-WS_60_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 50인치 이상 60인치 미만","action":"이전 설치","code":"SET-MOVE-WS(60)","amount":140000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 스탠드로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-LIFT-WW_60_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 50인치 이상 60인치 미만","action":"중간 이동","code":"SET-LIFT-WW(60)","amount":150000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 벽걸이로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-SET-MOVE-WW_60_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 50인치 이상 60인치 미만","action":"이전 설치","code":"SET-MOVE-WW(60)","amount":163000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 벽걸이로 설치"],"sizeMin":50,"sizeMax":60},{"id":"reinstall-REMOVE-STAND_70_","tab":"reinstall","product":"TV","variant":"스탠드 · 60인치 이상 70인치 미만","action":"철거","code":"REMOVE-STAND(70)","amount":43000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 스탠드 TV 철거만 진행"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-INS-STAND_70_","tab":"reinstall","product":"TV","variant":"스탠드 · 60인치 이상 70인치 미만","action":"설치","code":"SET-INS-STAND(70)","amount":61000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["스탠드 설치 후 TV 정상 작동 확인"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-LIFT-SS_70_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 60인치 이상 70인치 미만","action":"중간 이동","code":"SET-LIFT-SS(70)","amount":118000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 스탠드로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-MOVE-SS_70_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 60인치 이상 70인치 미만","action":"이전 설치","code":"SET-MOVE-SS(70)","amount":130000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 스탠드로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-LIFT-SW_70_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 60인치 이상 70인치 미만","action":"중간 이동","code":"SET-LIFT-SW(70)","amount":156000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 벽걸이로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-MOVE-SW_70_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 60인치 이상 70인치 미만","action":"이전 설치","code":"SET-MOVE-SW(70)","amount":169000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 벽걸이로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-REMOVE-WALL_70_","tab":"reinstall","product":"TV","variant":"벽걸이 · 60인치 이상 70인치 미만","action":"철거","code":"REMOVE-WALL(70)","amount":62000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 벽걸이 TV 철거만 진행"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-INS-WALL_70_","tab":"reinstall","product":"TV","variant":"벽걸이 · 60인치 이상 70인치 미만","action":"설치","code":"SET-INS-WALL(70)","amount":84000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["고객이 보유한 TV와 벽걸이 자재로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-LIFT-WS_70_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 60인치 이상 70인치 미만","action":"중간 이동","code":"SET-LIFT-WS(70)","amount":151000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 스탠드로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-MOVE-WS_70_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 60인치 이상 70인치 미만","action":"이전 설치","code":"SET-MOVE-WS(70)","amount":167000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 스탠드로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-LIFT-WW_70_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 60인치 이상 70인치 미만","action":"중간 이동","code":"SET-LIFT-WW(70)","amount":165000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 벽걸이로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-SET-MOVE-WW_70_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 60인치 이상 70인치 미만","action":"이전 설치","code":"SET-MOVE-WW(70)","amount":176000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 벽걸이로 설치"],"sizeMin":60,"sizeMax":70},{"id":"reinstall-REMOVE-STAND_80_","tab":"reinstall","product":"TV","variant":"스탠드 · 70인치 이상 80인치 미만","action":"철거","code":"REMOVE-STAND(80)","amount":57000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 스탠드 TV 철거만 진행"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-INS-STAND_80_","tab":"reinstall","product":"TV","variant":"스탠드 · 70인치 이상 80인치 미만","action":"설치","code":"SET-INS-STAND(80)","amount":79000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["스탠드 설치 후 TV 정상 작동 확인"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-LIFT-SS_80_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 70인치 이상 80인치 미만","action":"중간 이동","code":"SET-LIFT-SS(80)","amount":155000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 스탠드로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-MOVE-SS_80_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 70인치 이상 80인치 미만","action":"이전 설치","code":"SET-MOVE-SS(80)","amount":163000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 스탠드로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-LIFT-SW_80_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 70인치 이상 80인치 미만","action":"중간 이동","code":"SET-LIFT-SW(80)","amount":219000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 벽걸이로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-MOVE-SW_80_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 70인치 이상 80인치 미만","action":"이전 설치","code":"SET-MOVE-SW(80)","amount":230000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 벽걸이로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-REMOVE-WALL_80_","tab":"reinstall","product":"TV","variant":"벽걸이 · 70인치 이상 80인치 미만","action":"철거","code":"REMOVE-WALL(80)","amount":95000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 벽걸이 TV 철거만 진행"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-INS-WALL_80_","tab":"reinstall","product":"TV","variant":"벽걸이 · 70인치 이상 80인치 미만","action":"설치","code":"SET-INS-WALL(80)","amount":120000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["고객이 보유한 TV와 벽걸이 자재로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-LIFT-WS_80_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 70인치 이상 80인치 미만","action":"중간 이동","code":"SET-LIFT-WS(80)","amount":215000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 스탠드로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-MOVE-WS_80_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 70인치 이상 80인치 미만","action":"이전 설치","code":"SET-MOVE-WS(80)","amount":226000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 스탠드로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-LIFT-WW_80_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 70인치 이상 80인치 미만","action":"중간 이동","code":"SET-LIFT-WW(80)","amount":245000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 벽걸이로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-SET-MOVE-WW_80_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 70인치 이상 80인치 미만","action":"이전 설치","code":"SET-MOVE-WW(80)","amount":258000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 벽걸이로 설치"],"sizeMin":70,"sizeMax":80},{"id":"reinstall-REMOVE-STAND_85_","tab":"reinstall","product":"TV","variant":"스탠드 · 80인치 이상 87인치 미만","action":"철거","code":"REMOVE-STAND(85)","amount":103000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 스탠드 TV 철거만 진행"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-INS-STAND_85_","tab":"reinstall","product":"TV","variant":"스탠드 · 80인치 이상 87인치 미만","action":"설치","code":"SET-INS-STAND(85)","amount":130000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["스탠드 설치 후 TV 정상 작동 확인"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-LIFT-SS_85_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 80인치 이상 87인치 미만","action":"중간 이동","code":"SET-LIFT-SS(85)","amount":233000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 스탠드로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-MOVE-SS_85_","tab":"reinstall","product":"TV","variant":"스탠드에서 스탠드로 · 80인치 이상 87인치 미만","action":"이전 설치","code":"SET-MOVE-SS(85)","amount":245000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 스탠드로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-LIFT-SW_85_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 80인치 이상 87인치 미만","action":"중간 이동","code":"SET-LIFT-SW(85)","amount":316000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 스탠드에서 벽걸이로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-MOVE-SW_85_","tab":"reinstall","product":"TV","variant":"스탠드에서 벽걸이로 · 80인치 이상 87인치 미만","action":"이전 설치","code":"SET-MOVE-SW(85)","amount":333000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 스탠드에서 벽걸이로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-REMOVE-WALL_85_","tab":"reinstall","product":"TV","variant":"벽걸이 · 80인치 이상 87인치 미만","action":"철거","code":"REMOVE-WALL(85)","amount":165000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["기존 벽걸이 TV 철거만 진행"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-INS-WALL_85_","tab":"reinstall","product":"TV","variant":"벽걸이 · 80인치 이상 87인치 미만","action":"설치","code":"SET-INS-WALL(85)","amount":200000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["고객이 보유한 TV와 벽걸이 자재로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-LIFT-WS_85_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 80인치 이상 87인치 미만","action":"중간 이동","code":"SET-LIFT-WS(85)","amount":309000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 스탠드로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-MOVE-WS_85_","tab":"reinstall","product":"TV","variant":"벽걸이에서 스탠드로 · 80인치 이상 87인치 미만","action":"이전 설치","code":"SET-MOVE-WS(85)","amount":325000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 스탠드로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-LIFT-WW_85_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 80인치 이상 87인치 미만","action":"중간 이동","code":"SET-LIFT-WW(85)","amount":364000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["같은 주소 내 층간·옥내 이동 후 벽걸이에서 벽걸이로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-SET-MOVE-WW_85_","tab":"reinstall","product":"TV","variant":"벽걸이에서 벽걸이로 · 80인치 이상 87인치 미만","action":"이전 설치","code":"SET-MOVE-WW(85)","amount":383000,"category":"tv","aliases":["티비","티브이","티브","텔레비전","텔레비젼"],"scope":["다른 주소로 이전 후 벽걸이에서 벽걸이로 설치"],"sizeMin":80,"sizeMax":87},{"id":"reinstall-REMOVE-H_T","tab":"reinstall","product":"홈시어터","variant":"전체","action":"철거","code":"REMOVE-H/T","amount":29000,"category":"tv","aliases":[],"scope":["홈시어터 철거 작업"]},{"id":"reinstall-INS-H_T","tab":"reinstall","product":"홈시어터","variant":"전체","action":"설치","code":"INS-H/T","amount":39000,"category":"tv","aliases":[],"scope":["홈시어터 설치 작업"]},{"id":"reinstall-LIFT-H_T","tab":"reinstall","product":"홈시어터","variant":"전체","action":"중간 이동","code":"LIFT-H/T","amount":85000,"category":"tv","aliases":[],"scope":["홈시어터 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-MOVE-H_T","tab":"reinstall","product":"홈시어터","variant":"전체","action":"이전 설치","code":"MOVE-H/T","amount":85000,"category":"tv","aliases":[],"scope":["홈시어터 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-S_B","tab":"reinstall","product":"사운드바","variant":"전체","action":"철거","code":"REMOVE-S/B","amount":24000,"category":"tv","aliases":[],"scope":["사운드바 철거 작업"]},{"id":"reinstall-INS-S_B","tab":"reinstall","product":"사운드바","variant":"전체","action":"설치","code":"INS-S/B","amount":34000,"category":"tv","aliases":[],"scope":["사운드바 설치 작업"]},{"id":"reinstall-LIFT-S_B","tab":"reinstall","product":"사운드바","variant":"전체","action":"중간 이동","code":"LIFT-S/B","amount":62000,"category":"tv","aliases":[],"scope":["사운드바 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-MOVE-S_B","tab":"reinstall","product":"사운드바","variant":"전체","action":"이전 설치","code":"MOVE-S/B","amount":62000,"category":"tv","aliases":[],"scope":["사운드바 다른 주소로 이전 설치"]},{"id":"reinstall-INS-S_T_BOX","tab":"reinstall","product":"셋탑박스","variant":"전체","action":"설치","code":"INS-S/T BOX","amount":44000,"category":"tv","aliases":["셋톱박스","셋탑"],"scope":["셋탑박스 설치 작업"]},{"id":"reinstall-REMOVE-REF","tab":"reinstall","product":"일반 냉장고","variant":"전 용량","action":"철거","code":"REMOVE-REF","amount":30000,"category":"fridge","aliases":["냉장고"],"scope":["일반 냉장고 철거 작업"]},{"id":"reinstall-SET-INS-REF","tab":"reinstall","product":"일반 냉장고","variant":"전 용량","action":"설치","code":"SET-INS-REF","amount":39000,"category":"fridge","aliases":["냉장고"],"scope":["일반 냉장고 설치 작업"]},{"id":"reinstall-SET-LIFT-REF","tab":"reinstall","product":"일반 냉장고","variant":"전 용량","action":"중간 이동","code":"SET-LIFT-REF","amount":67000,"category":"fridge","aliases":["냉장고"],"scope":["일반 냉장고 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-SET-MOVE-REF","tab":"reinstall","product":"일반 냉장고","variant":"전 용량","action":"이전 설치","code":"SET-MOVE-REF","amount":72000,"category":"fridge","aliases":["냉장고"],"scope":["일반 냉장고 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-KREF_UPD_","tab":"reinstall","product":"김치냉장고","variant":"상부도어형","action":"철거","code":"REMOVE-KREF(UPD)","amount":25000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 철거 작업"]},{"id":"reinstall-SET-INS-KREF_UPD_","tab":"reinstall","product":"김치냉장고","variant":"상부도어형","action":"설치","code":"SET-INS-KREF(UPD)","amount":34000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 설치 작업"]},{"id":"reinstall-SET-LIFT-KREF_UPD_","tab":"reinstall","product":"김치냉장고","variant":"상부도어형","action":"중간 이동","code":"SET-LIFT-KREF(UPD)","amount":59000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-SET-MOVE-KREF_UPD_","tab":"reinstall","product":"김치냉장고","variant":"상부도어형","action":"이전 설치","code":"SET-MOVE-KREF(UPD)","amount":63000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-KREF_400_","tab":"reinstall","product":"김치냉장고","variant":"450리터 미만 · 스탠드형","action":"철거","code":"REMOVE-KREF(400)","amount":28000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 철거 작업"],"sizeMin":0,"sizeMax":450,"unit":"L"},{"id":"reinstall-SET-INS-KREF_400_","tab":"reinstall","product":"김치냉장고","variant":"450리터 미만 · 스탠드형","action":"설치","code":"SET-INS-KREF(400)","amount":37000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 설치 작업"],"sizeMin":0,"sizeMax":450,"unit":"L"},{"id":"reinstall-SET-LIFT-KREF_400_","tab":"reinstall","product":"김치냉장고","variant":"450리터 미만 · 스탠드형","action":"중간 이동","code":"SET-LIFT-KREF(400)","amount":65000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":0,"sizeMax":450,"unit":"L"},{"id":"reinstall-SET-MOVE-KREF_400_","tab":"reinstall","product":"김치냉장고","variant":"450리터 미만 · 스탠드형","action":"이전 설치","code":"SET-MOVE-KREF(400)","amount":70000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 다른 주소로 이전 설치"],"sizeMin":0,"sizeMax":450,"unit":"L"},{"id":"reinstall-REMOVE-KREF_500_","tab":"reinstall","product":"김치냉장고","variant":"450리터 이상 · 스탠드형","action":"철거","code":"REMOVE-KREF(500)","amount":44000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 철거 작업"],"sizeMin":450,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-INS-KREF_500_","tab":"reinstall","product":"김치냉장고","variant":"450리터 이상 · 스탠드형","action":"설치","code":"SET-INS-KREF(500)","amount":58000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 설치 작업"],"sizeMin":450,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-LIFT-KREF_500_","tab":"reinstall","product":"김치냉장고","variant":"450리터 이상 · 스탠드형","action":"중간 이동","code":"SET-LIFT-KREF(500)","amount":102000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":450,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-MOVE-KREF_500_","tab":"reinstall","product":"김치냉장고","variant":"450리터 이상 · 스탠드형","action":"이전 설치","code":"SET-MOVE-KREF(500)","amount":107000,"category":"fridge","aliases":["김냉"],"scope":["김치냉장고 다른 주소로 이전 설치"],"sizeMin":450,"sizeMax":9999,"unit":"L"},{"id":"reinstall-REMOVE-SBS_700_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 미만","action":"철거","code":"REMOVE-SBS(700)","amount":38000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 철거 작업"],"sizeMin":0,"sizeMax":700,"unit":"L"},{"id":"reinstall-SET-INS-SBS_700_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 미만","action":"설치","code":"SET-INS-SBS(700)","amount":54000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 설치 작업"],"sizeMin":0,"sizeMax":700,"unit":"L"},{"id":"reinstall-SET-LIFT-SBS_700_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 미만","action":"중간 이동","code":"SET-LIFT-SBS(700)","amount":88000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":0,"sizeMax":700,"unit":"L"},{"id":"reinstall-SET-MOVE-SBS_700_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 미만","action":"이전 설치","code":"SET-MOVE-SBS(700)","amount":96000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 다른 주소로 이전 설치"],"sizeMin":0,"sizeMax":700,"unit":"L"},{"id":"reinstall-REMOVE-SBS_800_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 이상 800리터 미만","action":"철거","code":"REMOVE-SBS(800)","amount":38000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 철거 작업"],"sizeMin":700,"sizeMax":800,"unit":"L"},{"id":"reinstall-SET-INS-SBS_800_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 이상 800리터 미만","action":"설치","code":"SET-INS-SBS(800)","amount":56000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 설치 작업"],"sizeMin":700,"sizeMax":800,"unit":"L"},{"id":"reinstall-SET-LIFT-SBS_800_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 이상 800리터 미만","action":"중간 이동","code":"SET-LIFT-SBS(800)","amount":90000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":700,"sizeMax":800,"unit":"L"},{"id":"reinstall-SET-MOVE-SBS_800_","tab":"reinstall","product":"양문형 냉장고","variant":"700리터 이상 800리터 미만","action":"이전 설치","code":"SET-MOVE-SBS(800)","amount":97000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 다른 주소로 이전 설치"],"sizeMin":700,"sizeMax":800,"unit":"L"},{"id":"reinstall-REMOVE-SBS_900_","tab":"reinstall","product":"양문형 냉장고","variant":"800리터 이상 900리터 미만","action":"철거","code":"REMOVE-SBS(900)","amount":49000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 철거 작업"],"sizeMin":800,"sizeMax":900,"unit":"L"},{"id":"reinstall-SET-INS-SBS_900_","tab":"reinstall","product":"양문형 냉장고","variant":"800리터 이상 900리터 미만","action":"설치","code":"SET-INS-SBS(900)","amount":69000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 설치 작업"],"sizeMin":800,"sizeMax":900,"unit":"L"},{"id":"reinstall-SET-LIFT-SBS_900_","tab":"reinstall","product":"양문형 냉장고","variant":"800리터 이상 900리터 미만","action":"중간 이동","code":"SET-LIFT-SBS(900)","amount":118000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":800,"sizeMax":900,"unit":"L"},{"id":"reinstall-SET-MOVE-SBS_900_","tab":"reinstall","product":"양문형 냉장고","variant":"800리터 이상 900리터 미만","action":"이전 설치","code":"SET-MOVE-SBS(900)","amount":124000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 다른 주소로 이전 설치"],"sizeMin":800,"sizeMax":900,"unit":"L"},{"id":"reinstall-REMOVE-SBS_1000_","tab":"reinstall","product":"양문형 냉장고","variant":"900리터 이상","action":"철거","code":"REMOVE-SBS(1000)","amount":65000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 철거 작업"],"sizeMin":900,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-INS-SBS_1000_","tab":"reinstall","product":"양문형 냉장고","variant":"900리터 이상","action":"설치","code":"SET-INS-SBS(1000)","amount":86000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 설치 작업"],"sizeMin":900,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-LIFT-SBS_1000_","tab":"reinstall","product":"양문형 냉장고","variant":"900리터 이상","action":"중간 이동","code":"SET-LIFT-SBS(1000)","amount":151000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 같은 주소 내 층간·옥내 이동"],"sizeMin":900,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-MOVE-SBS_1000_","tab":"reinstall","product":"양문형 냉장고","variant":"900리터 이상","action":"이전 설치","code":"SET-MOVE-SBS(1000)","amount":159000,"category":"fridge","aliases":["양문형","sbs"],"scope":["양문형 냉장고 다른 주소로 이전 설치"],"sizeMin":900,"sizeMax":9999,"unit":"L"},{"id":"reinstall-SET-INS-WF_DRM_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 미만","action":"설치","code":"SET-INS-WF(DRM)","amount":43000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 설치 작업"],"sizeMin":0,"sizeMax":17,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRM_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 미만","action":"중간 이동","code":"SET-LIFT-WF(DRM)","amount":76000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 같은 주소 내 층간·옥내 이동"],"sizeMin":0,"sizeMax":17,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRM_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 미만","action":"이전 설치","code":"SET-MOVE-WF(DRM)","amount":80000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 다른 주소로 이전 설치"],"sizeMin":0,"sizeMax":17,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_DRM17_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 이상 21kg 미만","action":"설치","code":"SET-INS-WF(DRM17)","amount":58000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 설치 작업"],"sizeMin":17,"sizeMax":21,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRM17_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 이상 21kg 미만","action":"중간 이동","code":"SET-LIFT-WF(DRM17)","amount":98000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 같은 주소 내 층간·옥내 이동"],"sizeMin":17,"sizeMax":21,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRM17_","tab":"reinstall","product":"드럼 세탁기","variant":"17kg 이상 21kg 미만","action":"이전 설치","code":"SET-MOVE-WF(DRM17)","amount":104000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 다른 주소로 이전 설치"],"sizeMin":17,"sizeMax":21,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_DRM21_","tab":"reinstall","product":"드럼 세탁기","variant":"21kg 이상","action":"설치","code":"SET-INS-WF(DRM21)","amount":60000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 설치 작업","미니워시 또는 수납함 구매 후 기존 세탁기에 직렬 설치하는 경우에도 사용"],"sizeMin":21,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRM21_","tab":"reinstall","product":"드럼 세탁기","variant":"21kg 이상","action":"중간 이동","code":"SET-LIFT-WF(DRM21)","amount":101000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 같은 주소 내 층간·옥내 이동"],"sizeMin":21,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRM21_","tab":"reinstall","product":"드럼 세탁기","variant":"21kg 이상","action":"이전 설치","code":"SET-MOVE-WF(DRM21)","amount":106000,"category":"laundry","aliases":["세탁기"],"scope":["드럼 세탁기 다른 주소로 이전 설치"],"sizeMin":21,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_COMBO_","tab":"reinstall","product":"삼성 콤보 세탁기","variant":"삼성 콤보","action":"설치","code":"SET-INS-WF(COMBO)","amount":90000,"category":"laundry","aliases":["세탁기","콤보"],"scope":["삼성 콤보 세탁기 설치 작업"],"removalNotice":true},{"id":"reinstall-SET-LIFT-WF_COMBO_","tab":"reinstall","product":"삼성 콤보 세탁기","variant":"삼성 콤보","action":"중간 이동","code":"SET-LIFT-WF(COMBO)","amount":157000,"category":"laundry","aliases":["세탁기","콤보"],"scope":["삼성 콤보 세탁기 같은 주소 내 층간·옥내 이동"],"removalNotice":true},{"id":"reinstall-SET-MOVE-WF_COMBO_","tab":"reinstall","product":"삼성 콤보 세탁기","variant":"삼성 콤보","action":"이전 설치","code":"SET-MOVE-WF(COMBO)","amount":165000,"category":"laundry","aliases":["세탁기","콤보"],"scope":["삼성 콤보 세탁기 다른 주소로 이전 설치"],"removalNotice":true},{"id":"reinstall-SET-INS-WF_TOWER_","tab":"reinstall","product":"워시타워/원바디","variant":"워시타워/원바디","action":"설치","code":"SET-INS-WF(TOWER)","amount":179000,"category":"laundry","aliases":["세탁기","건조기","워시타워","원바디"],"scope":["워시타워/원바디 설치 작업"],"removalNotice":true},{"id":"reinstall-SET-LIFT-WF_TOWER_","tab":"reinstall","product":"워시타워/원바디","variant":"워시타워/원바디","action":"중간 이동","code":"SET-LIFT-WF(TOWER)","amount":210000,"category":"laundry","aliases":["세탁기","건조기","워시타워","원바디"],"scope":["워시타워/원바디 같은 주소 내 층간·옥내 이동"],"removalNotice":true},{"id":"reinstall-SET-MOVE-WF_TOWER_","tab":"reinstall","product":"워시타워/원바디","variant":"워시타워/원바디","action":"이전 설치","code":"SET-MOVE-WF(TOWER)","amount":221000,"category":"laundry","aliases":["세탁기","건조기","워시타워","원바디"],"scope":["워시타워/원바디 다른 주소로 이전 설치"],"removalNotice":true},{"id":"reinstall-SET-INS-WF_DRM-TWIN_","tab":"reinstall","product":"트윈워시/플렉스워시","variant":"트윈워시/플렉스워시","action":"설치","code":"SET-INS-WF(DRM-TWIN)","amount":80000,"category":"laundry","aliases":["세탁기","트윈워시","플렉스워시"],"scope":["트윈워시/플렉스워시 설치 작업"],"removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRM-TWIN_","tab":"reinstall","product":"트윈워시/플렉스워시","variant":"트윈워시/플렉스워시","action":"중간 이동","code":"SET-LIFT-WF(DRM-TWIN)","amount":140000,"category":"laundry","aliases":["세탁기","트윈워시","플렉스워시"],"scope":["트윈워시/플렉스워시 같은 주소 내 층간·옥내 이동"],"removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRM-TWIN_","tab":"reinstall","product":"트윈워시/플렉스워시","variant":"트윈워시/플렉스워시","action":"이전 설치","code":"SET-MOVE-WF(DRM-TWIN)","amount":147000,"category":"laundry","aliases":["세탁기","트윈워시","플렉스워시"],"scope":["트윈워시/플렉스워시 다른 주소로 이전 설치"],"removalNotice":true},{"id":"reinstall-SET-INS-WF_STD_","tab":"reinstall","product":"일반 세탁기","variant":"전 용량","action":"설치","code":"SET-INS-WF(STD)","amount":36000,"category":"laundry","aliases":["세탁기"],"scope":["일반 세탁기 설치 작업"],"removalNotice":true},{"id":"reinstall-SET-LIFT-WF_STD_","tab":"reinstall","product":"일반 세탁기","variant":"전 용량","action":"중간 이동","code":"SET-LIFT-WF(STD)","amount":61000,"category":"laundry","aliases":["세탁기"],"scope":["일반 세탁기 같은 주소 내 층간·옥내 이동"],"removalNotice":true},{"id":"reinstall-SET-MOVE-WF_STD_","tab":"reinstall","product":"일반 세탁기","variant":"전 용량","action":"이전 설치","code":"SET-MOVE-WF(STD)","amount":69000,"category":"laundry","aliases":["세탁기"],"scope":["일반 세탁기 다른 주소로 이전 설치"],"removalNotice":true},{"id":"reinstall-INS-WF_MINIWASH_","tab":"reinstall","product":"미니워시/수납함","variant":"미니워시 · 단독 구매 시 적용","action":"설치","code":"INS-WF(MINIWASH)","amount":45000,"category":"laundry","aliases":["세탁기","미니워시"],"scope":["미니워시/수납함 설치 작업","미니워시 단독 구매 시 적용"],"removalNotice":true},{"id":"reinstall-LIFT-WF_MINIWASH_","tab":"reinstall","product":"미니워시/수납함","variant":"미니워시 · 단독 구매 시 적용","action":"중간 이동","code":"LIFT-WF(MINIWASH)","amount":79000,"category":"laundry","aliases":["세탁기","미니워시"],"scope":["미니워시/수납함 같은 주소 내 층간·옥내 이동","미니워시 단독 구매 시 적용"],"removalNotice":true},{"id":"reinstall-MOVE-WF_MINIWASH_","tab":"reinstall","product":"미니워시/수납함","variant":"미니워시 · 단독 구매 시 적용","action":"이전 설치","code":"MOVE-WF(MINIWASH)","amount":83000,"category":"laundry","aliases":["세탁기","미니워시"],"scope":["미니워시/수납함 다른 주소로 이전 설치","미니워시 단독 구매 시 적용"],"removalNotice":true},{"id":"reinstall-SET-INS-WF_DRYER1_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 1단","action":"설치","code":"SET-INS-WF(DRYER1)","amount":38000,"category":"laundry","aliases":["건조기"],"scope":["이전설치 시 건조기 16kg 미만 · 1단 설치","세탁기와 키트 구매 후 기존 건조기 직렬 설치","건조기 단독 구매 후 기존 세탁기와 키트에 직렬 설치"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRYER1_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 1단","action":"중간 이동","code":"SET-LIFT-WF(DRYER1)","amount":66000,"category":"laundry","aliases":["건조기"],"scope":["건조기 같은 주소 내 층간·옥내 이동"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRYER1_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 1단","action":"이전 설치","code":"SET-MOVE-WF(DRYER1)","amount":69000,"category":"laundry","aliases":["건조기"],"scope":["건조기 다른 주소로 이전 설치"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_DRYER2_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 2단","action":"설치","code":"SET-INS-WF(DRYER2)","amount":54000,"category":"laundry","aliases":["건조기"],"scope":["이전설치 시 건조기 16kg 미만 · 2단 설치","직렬설치 키트 단독 구매 후 기존 세탁기와 건조기 직렬 설치","세탁기 단독 구매 후 기존 건조기와 키트 직렬 설치"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRYER2_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 2단","action":"중간 이동","code":"SET-LIFT-WF(DRYER2)","amount":94000,"category":"laundry","aliases":["건조기"],"scope":["건조기 같은 주소 내 층간·옥내 이동"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRYER2_","tab":"reinstall","product":"건조기","variant":"16kg 미만 · 2단","action":"이전 설치","code":"SET-MOVE-WF(DRYER2)","amount":99000,"category":"laundry","aliases":["건조기"],"scope":["건조기 다른 주소로 이전 설치"],"sizeMin":0,"sizeMax":16,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_DRYER16-1_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 1단","action":"설치","code":"SET-INS-WF(DRYER16-1)","amount":45000,"category":"laundry","aliases":["건조기"],"scope":["이전설치 시 건조기 16kg 이상 · 1단 설치","세탁기와 키트 구매 후 기존 건조기 직렬 설치","건조기 단독 구매 후 기존 세탁기와 키트에 직렬 설치"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRYER16-1_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 1단","action":"중간 이동","code":"SET-LIFT-WF(DRYER16-1)","amount":79000,"category":"laundry","aliases":["건조기"],"scope":["건조기 같은 주소 내 층간·옥내 이동"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRYER16-1_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 1단","action":"이전 설치","code":"SET-MOVE-WF(DRYER16-1)","amount":84000,"category":"laundry","aliases":["건조기"],"scope":["건조기 다른 주소로 이전 설치"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-INS-WF_DRYER16-2_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 2단","action":"설치","code":"SET-INS-WF(DRYER16-2)","amount":65000,"category":"laundry","aliases":["건조기"],"scope":["이전설치 시 건조기 16kg 이상 · 2단 설치","직렬설치 키트 단독 구매 후 기존 세탁기와 건조기 직렬 설치","세탁기 단독 구매 후 기존 건조기와 키트 직렬 설치"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-LIFT-WF_DRYER16-2_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 2단","action":"중간 이동","code":"SET-LIFT-WF(DRYER16-2)","amount":106000,"category":"laundry","aliases":["건조기"],"scope":["건조기 같은 주소 내 층간·옥내 이동"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-SET-MOVE-WF_DRYER16-2_","tab":"reinstall","product":"건조기","variant":"16kg 이상 · 2단","action":"이전 설치","code":"SET-MOVE-WF(DRYER16-2)","amount":118000,"category":"laundry","aliases":["건조기"],"scope":["건조기 다른 주소로 이전 설치"],"sizeMin":16,"sizeMax":999,"unit":"kg","removalNotice":true},{"id":"reinstall-REMOVE-WF_C_DRYER_","tab":"reinstall","product":"의류관리기","variant":"전 용량","action":"철거","code":"REMOVE-WF(C/DRYER)","amount":31000,"category":"laundry","aliases":["스타일러","의류관리기"],"scope":["의류관리기 철거 작업"]},{"id":"reinstall-SET-INS-WF_C_DRYER_","tab":"reinstall","product":"의류관리기","variant":"전 용량","action":"설치","code":"SET-INS-WF(C/DRYER)","amount":42000,"category":"laundry","aliases":["스타일러","의류관리기"],"scope":["의류관리기 설치 작업"]},{"id":"reinstall-SET-LIFT-WF_C_DRYER_","tab":"reinstall","product":"의류관리기","variant":"전 용량","action":"중간 이동","code":"SET-LIFT-WF(C/DRYER)","amount":73000,"category":"laundry","aliases":["스타일러","의류관리기"],"scope":["의류관리기 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-SET-MOVE-WF_C_DRYER_","tab":"reinstall","product":"의류관리기","variant":"전 용량","action":"이전 설치","code":"SET-MOVE-WF(C/DRYER)","amount":77000,"category":"laundry","aliases":["스타일러","의류관리기"],"scope":["의류관리기 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-PC","tab":"reinstall","product":"PC/노트북","variant":"전체","action":"철거","code":"REMOVE-PC","amount":31000,"category":"etc","aliases":["pc","컴퓨터","노트북"],"scope":["데스크톱·노트북 철거 작업"]},{"id":"reinstall-SET-INS-PC","tab":"reinstall","product":"PC/노트북","variant":"전체","action":"설치","code":"SET-INS-PC","amount":42000,"category":"etc","aliases":["pc","컴퓨터","노트북"],"scope":["데스크톱·노트북 설치 작업"]},{"id":"reinstall-SET-LIFT-PC","tab":"reinstall","product":"PC/노트북","variant":"전체","action":"중간 이동","code":"SET-LIFT-PC","amount":73000,"category":"etc","aliases":["pc","컴퓨터","노트북"],"scope":["데스크톱·노트북 같은 주소 내 층간·옥내 이동"]},{"id":"reinstall-SET-MOVE-PC","tab":"reinstall","product":"PC/노트북","variant":"전체","action":"이전 설치","code":"SET-MOVE-PC","amount":77000,"category":"etc","aliases":["pc","컴퓨터","노트북"],"scope":["데스크톱·노트북 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-W-A_C","tab":"reinstall","product":"창문형 에어컨","variant":"전체","action":"철거","code":"REMOVE-W-A/C","amount":36000,"category":"etc","aliases":["에어컨","창문형"],"scope":["창문형 에어컨 철거 작업"]},{"id":"reinstall-SET-INS-W-A_C","tab":"reinstall","product":"창문형 에어컨","variant":"전체","action":"설치","code":"SET-INS-W-A/C","amount":53000,"category":"etc","aliases":["에어컨","창문형"],"scope":["창문형 에어컨 설치 작업"]},{"id":"reinstall-SET-MOVE-W-A_C","tab":"reinstall","product":"창문형 에어컨","variant":"전체","action":"이전 설치","code":"SET-MOVE-W-A/C","amount":88000,"category":"etc","aliases":["에어컨","창문형"],"scope":["창문형 에어컨 다른 주소로 이전 설치"]},{"id":"reinstall-REMOVE-MASSAGE_C","tab":"reinstall","product":"안마의자","variant":"하이마트 설치모델만 가능","action":"철거","code":"REMOVE-MASSAGE/C","amount":38000,"category":"etc","aliases":["마사지체어"],"scope":["안마의자 철거 작업","하이마트 설치 모델만 가능"]},{"id":"reinstall-SET-INS-MASSAGE_C","tab":"reinstall","product":"안마의자","variant":"하이마트 설치모델만 가능","action":"설치","code":"SET-INS-MASSAGE/C","amount":50000,"category":"etc","aliases":["마사지체어"],"scope":["안마의자 설치 작업","하이마트 설치 모델만 가능"]},{"id":"reinstall-SET-LIFT-MASSAGE_C","tab":"reinstall","product":"안마의자","variant":"하이마트 설치모델만 가능","action":"중간 이동","code":"SET-LIFT-MASSAGE/C","amount":143000,"category":"etc","aliases":["마사지체어"],"scope":["안마의자 같은 주소 내 층간·옥내 이동","하이마트 설치 모델만 가능"]},{"id":"reinstall-SET-MOVE-MASSAGE_C","tab":"reinstall","product":"안마의자","variant":"하이마트 설치모델만 가능","action":"이전 설치","code":"SET-MOVE-MASSAGE/C","amount":150000,"category":"etc","aliases":["마사지체어"],"scope":["안마의자 다른 주소로 이전 설치","하이마트 설치 모델만 가능"]},{"id":"reinstall-INS-BIDET","tab":"reinstall","product":"비데","variant":"전체","action":"설치","code":"INS-BIDET","amount":26000,"category":"etc","aliases":[],"scope":["비데 설치 작업"]},{"id":"reinstall-SET-INS-M-A_C","tab":"reinstall","product":"이동형 에어컨","variant":"전체","action":"설치","code":"SET-INS-M-A/C","amount":34000,"category":"etc","aliases":["이동식 에어컨"],"scope":["이동형 에어컨 설치 작업"]},{"id":"reinstall-INS-E_M-BLIND","tab":"reinstall","product":"전동 블라인드","variant":"전동블라인드","action":"설치","code":"INS-E/M-BLIND","amount":32000,"category":"etc","aliases":[],"scope":["전동 블라인드 설치 작업"]},{"id":"reinstall-INS-E_M-CURTAIN","tab":"reinstall","product":"전동 커튼","variant":"전동커튼","action":"설치","code":"INS-E/M-CURTAIN","amount":64000,"category":"etc","aliases":[],"scope":["전동 커튼 설치 작업"]},{"id":"reinstall-REMOVE-DW","tab":"reinstall","product":"식기세척기","variant":"국내 제조사 상품","action":"철거","code":"REMOVE-DW","amount":60000,"category":"etc","aliases":[],"scope":["식기세척기 철거 작업"]},{"id":"reinstall-SET-INS-DW","tab":"reinstall","product":"식기세척기","variant":"국내 제조사 상품","action":"설치","code":"SET-INS-DW","amount":66000,"category":"etc","aliases":[],"scope":["식기세척기 설치 작업"]},{"id":"reinstall-REMOVE-_E_RANGE-P","tab":"reinstall","product":"전기레인지","variant":"플러그형 · 국내 제조사 상품","action":"철거","code":"REMOVE-(E)RANGE-P","amount":42000,"category":"etc","aliases":["인덕션","전기쿡탑"],"scope":["전기레인지 철거 작업"]},{"id":"reinstall-INS-_E_RANGE-P","tab":"reinstall","product":"전기레인지","variant":"플러그형 · 국내 제조사 상품","action":"설치","code":"INS-(E)RANGE-P","amount":60000,"category":"etc","aliases":["인덕션","전기쿡탑"],"scope":["전기레인지 설치 작업"]},{"id":"reinstall-REMOVE-_E_RANGE-D","tab":"reinstall","product":"전기레인지","variant":"직결형 · 국내 제조사 상품","action":"철거","code":"REMOVE-(E)RANGE-D","amount":65000,"category":"etc","aliases":["인덕션","전기쿡탑"],"scope":["전기레인지 철거 작업"]},{"id":"reinstall-INS-_E_RANGE-D","tab":"reinstall","product":"전기레인지","variant":"직결형 · 국내 제조사 상품","action":"설치","code":"INS-(E)RANGE-D","amount":90000,"category":"etc","aliases":["인덕션","전기쿡탑"],"scope":["전기레인지 설치 작업"]},{"id":"reinstall-BACKUP-10G","tab":"reinstall","product":"DATA 백업 10G 이하","variant":"1회","action":"설치","code":"BACKUP-10G","amount":42000,"category":"etc","aliases":["데이터백업","백업"],"scope":["DATA 백업 10G 이하 · 1회"]},{"id":"reinstall-BACKUP-5G","tab":"reinstall","product":"DATA 백업 5G 이하","variant":"1회","action":"설치","code":"BACKUP-5G","amount":30000,"category":"etc","aliases":["데이터백업","백업"],"scope":["DATA 백업 5G 이하 · 1회"]},{"id":"reinstall-GONGU","tab":"reinstall","product":"공유기 연결","variant":"1개","action":"설치","code":"GONGU","amount":24000,"category":"etc","aliases":["공유기"],"scope":["공유기 연결 · 1개"]},{"id":"reinstall-PRINT-NET","tab":"reinstall","product":"프린터 연결","variant":"1개","action":"설치","code":"PRINT-NET","amount":11000,"category":"etc","aliases":["프린터"],"scope":["프린터 연결 · 1개"]},{"id":"reinstall-ADD-DRAWER","tab":"reinstall","product":"서랍 추가 설치","variant":"1개","action":"설치","code":"ADD-DRAWER","amount":14000,"category":"etc","aliases":["서랍"],"scope":["서랍 추가 설치 · 1개"]},{"id":"reinstall-LADDER","tab":"reinstall","product":"일반 사다리차","variant":"1회","action":"설치","code":"LADDER","amount":38000,"category":"etc","aliases":["사다리차"],"scope":["일반 사다리차 · 1회"]},{"id":"reinstall-SKY-LADDER","tab":"reinstall","product":"스카이 사다리차","variant":"1시간","action":"설치","code":"SKY-LADDER","amount":140000,"category":"etc","aliases":["스카이","사다리차"],"scope":["스카이 사다리차 · 1시간"]}],"cleaning":[{"id":"cleaning-SET-V-CLEAN-PAC","tab":"cleaning","product":"에어컨","variant":"스탠드","code":"SET-V-CLEAN-PAC","amount":159000,"category":"aircon","aliases":["PAC","스탠드"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-RAC","tab":"cleaning","product":"에어컨","variant":"벽걸이","code":"SET-V-CLEAN-RAC","amount":99000,"category":"aircon","aliases":["RAC","벽걸이"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-PAC_P_","tab":"cleaning","product":"에어컨","variant":"프리미엄 스탠드","code":"SET-V-CLEAN-PAC(P)","amount":193000,"category":"aircon","aliases":["프리미엄","PAC"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-RAC_P_","tab":"cleaning","product":"에어컨","variant":"프리미엄 벽걸이","code":"SET-V-CLEAN-RAC(P)","amount":119000,"category":"aircon","aliases":["프리미엄","RAC"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-2IN1_P_","tab":"cleaning","product":"에어컨","variant":"프리미엄 2IN1","code":"SET-V-CLEAN-2IN1(P)","amount":299000,"category":"aircon","aliases":["프리미엄","2IN1"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_2WAY_","tab":"cleaning","product":"에어컨","variant":"천정형(1,2WAY)","code":"SET-V-CLEAN-SYSTEM(2WAY)","amount":134000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_2WAY-3_","tab":"cleaning","product":"에어컨","variant":"천정형(1,2WAY) 3대","code":"SET-V-CLEAN-SYSTEM(2WAY-3)","amount":391000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_2WAY-4_","tab":"cleaning","product":"에어컨","variant":"천정형(1,2WAY) 4대","code":"SET-V-CLEAN-SYSTEM(2WAY-4)","amount":498000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_2WAY-5_","tab":"cleaning","product":"에어컨","variant":"천정형(1,2WAY) 5대","code":"SET-V-CLEAN-SYSTEM(2WAY-5)","amount":631000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_2WAY-6_","tab":"cleaning","product":"에어컨","variant":"천정형(1,2WAY) 6대","code":"SET-V-CLEAN-SYSTEM(2WAY-6)","amount":759000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-2IN1","tab":"cleaning","product":"에어컨","variant":"2IN1","code":"SET-V-CLEAN-2IN1","amount":240000,"category":"aircon","aliases":["2IN1"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-3IN1","tab":"cleaning","product":"에어컨","variant":"3IN1","code":"SET-V-CLEAN-3IN1","amount":320000,"category":"aircon","aliases":["3IN1"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SYSTEM_4WAY_","tab":"cleaning","product":"에어컨","variant":"천정형(4WAY)","code":"SET-V-CLEAN-SYSTEM(4WAY)","amount":169000,"category":"aircon","aliases":["천정형","시스템"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-LAC_UNDER30_","tab":"cleaning","product":"에어컨","variant":"업소형 99㎡ 미만","code":"SET-V-CLEAN-LAC(UNDER30)","amount":157000,"category":"aircon","aliases":["업소형"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-LAC_OVER30_","tab":"cleaning","product":"에어컨","variant":"업소형 99㎡ 이상","code":"SET-V-CLEAN-LAC(OVER30)","amount":170000,"category":"aircon","aliases":["업소형"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM","tab":"cleaning","product":"세탁기","variant":"일반","code":"SET-V-CLEAN-WM","amount":109000,"category":"laundry","aliases":["일반"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM_DRUM_","tab":"cleaning","product":"세탁기","variant":"드럼(일반)","code":"SET-V-CLEAN-WM(DRUM)","amount":179000,"category":"laundry","aliases":["드럼"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM_BUILTIN_","tab":"cleaning","product":"세탁기","variant":"드럼(빌트인)","code":"SET-V-CLEAN-WM(BUILTIN)","amount":190000,"category":"laundry","aliases":["빌트인"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM_TWINWASH_","tab":"cleaning","product":"세탁기","variant":"드럼(트윈워시)","code":"SET-V-CLEAN-WM(TWINWASH)","amount":279000,"category":"laundry","aliases":["트윈워시"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM_BABY_","tab":"cleaning","product":"세탁기","variant":"아기사랑","code":"SET-V-CLEAN-WM(BABY)","amount":89000,"category":"laundry","aliases":["아기사랑"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-WM_BABY-DRUM_","tab":"cleaning","product":"세탁기","variant":"아기사랑(꼬망스)","code":"SET-V-CLEAN-WM(BABY-DRUM)","amount":109000,"category":"laundry","aliases":["아기사랑","꼬망스"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-DRUM_PLEXWASH_","tab":"cleaning","product":"세탁기","variant":"플렉스워시","code":"SET-V-CLEAN-DRUM(PLEXWASH)","amount":316000,"category":"laundry","aliases":["플렉스워시"],"scope":[]},{"id":"cleaning-SET-CLEAN-WM_COMBO_","tab":"cleaning","product":"세탁기·건조기","variant":"세탁건조기 콤보형","code":"SET-CLEAN-WM(COMBO)","amount":250000,"category":"laundry","aliases":["콤보"],"scope":[]},{"id":"cleaning-SET-CLEAN-WM_TOWER_","tab":"cleaning","product":"세탁기·건조기","variant":"직렬 설치 일체형","code":"SET-CLEAN-WM(TOWER)","amount":309000,"category":"laundry","aliases":["워시타워","일체형"],"scope":[]},{"id":"cleaning-SET-CLEAN-WM_TOWER-S_","tab":"cleaning","product":"세탁기·건조기","variant":"직렬 설치 분리형","code":"SET-CLEAN-WM(TOWER-S)","amount":309000,"category":"laundry","aliases":["워시타워","분리형"],"scope":[]},{"id":"cleaning-SET-CLEAN-RC","tab":"cleaning","product":"로봇청소기","variant":"본체","code":"SET-CLEAN-RC","amount":69000,"category":"living","aliases":["본체"],"scope":[]},{"id":"cleaning-SET-CLEAN-RC_F_","tab":"cleaning","product":"로봇청소기","variant":"본체+도크(스테이션)","code":"SET-CLEAN-RC(F)","amount":99000,"category":"living","aliases":["도크","스테이션"],"scope":[]},{"id":"cleaning-ADD-RC-STATION","tab":"cleaning","product":"로봇청소기","variant":"도크(스테이션) 추가","code":"ADD-RC-STATION","amount":35000,"category":"living","aliases":["도크","스테이션","추가"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-DRYER_NEW_","tab":"cleaning","product":"건조기","variant":"전모델","code":"SET-V-CLEAN-DRYER(NEW)","amount":96000,"category":"laundry","aliases":["건조기"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-STEAMCLOSET","tab":"cleaning","product":"의류관리기","variant":"전모델","code":"SET-V-CLEAN-STEAMCLOSET","amount":79000,"category":"laundry","aliases":["스타일러","의류관리기"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-REF","tab":"cleaning","product":"냉장고","variant":"단문형","code":"SET-V-CLEAN-REF","amount":139000,"category":"kitchen","aliases":["단문형"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-SBS","tab":"cleaning","product":"냉장고","variant":"양문형","code":"SET-V-CLEAN-SBS","amount":169000,"category":"kitchen","aliases":["양문형"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-KREF_UPDOOR_","tab":"cleaning","product":"김치냉장고","variant":"뚜껑식","code":"SET-V-CLEAN-KREF(UPDOOR)","amount":109000,"category":"kitchen","aliases":["뚜껑식"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-KREF_STAND_","tab":"cleaning","product":"김치냉장고","variant":"스탠드","code":"SET-V-CLEAN-KREF(STAND)","amount":149000,"category":"kitchen","aliases":["스탠드"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-KREF_4DOOR_","tab":"cleaning","product":"김치냉장고","variant":"4도어","code":"SET-V-CLEAN-KREF(4DOOR)","amount":169000,"category":"kitchen","aliases":["4도어"],"scope":[]},{"id":"cleaning-V-CLEAN-MAT_ALL_","tab":"cleaning","product":"매트리스","variant":"전 사이즈","code":"V-CLEAN-MAT(ALL)","amount":59000,"category":"living","aliases":["침대"],"scope":[]},{"id":"cleaning-V-CLEAN-BIDET","tab":"cleaning","product":"비데","variant":"전모델","code":"V-CLEAN-BIDET","amount":89000,"category":"living","aliases":["비데"],"scope":[]},{"id":"cleaning-V-CLEAN-HOOD_SLIM_","tab":"cleaning","product":"주방후드","variant":"일반형","code":"V-CLEAN-HOOD(SLIM)","amount":100000,"category":"kitchen","aliases":["후드"],"scope":[]},{"id":"cleaning-V-CLEAN-HOOD_DELUXE_","tab":"cleaning","product":"주방후드","variant":"디럭스형","code":"V-CLEAN-HOOD(DELUXE)","amount":116000,"category":"kitchen","aliases":["후드"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-AIR","tab":"cleaning","product":"공기청정기","variant":"일반형","code":"SET-V-CLEAN-AIR","amount":79000,"category":"living","aliases":["공기청정기"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-AIR_2DAN_","tab":"cleaning","product":"공기청정기","variant":"2단형","code":"SET-V-CLEAN-AIR(2DAN)","amount":139000,"category":"living","aliases":["공기청정기"],"scope":[]},{"id":"cleaning-SET-V-CLEAN-AIR_STAND_","tab":"cleaning","product":"공기청정기","variant":"스탠드형","code":"SET-V-CLEAN-AIR(STAND)","amount":129000,"category":"living","aliases":["공기청정기"],"scope":[]},{"id":"cleaning-SET-CLEAN-DW","tab":"cleaning","product":"식기세척기","variant":"전모델","code":"SET-CLEAN-DW","amount":99000,"category":"kitchen","aliases":["식기세척기"],"scope":[]},{"id":"cleaning-SET-CLEAN-REF_SEMI_","tab":"cleaning","product":"김치냉장고","variant":"세미 클리닝","code":"SET-CLEAN-REF(SEMI)","amount":79000,"category":"semi","aliases":["김치냉장고","세미"],"scope":[]},{"id":"cleaning-CLEAN-MICRO_SEMI_","tab":"cleaning","product":"전자레인지","variant":"세미 클리닝","code":"CLEAN-MICRO(SEMI)","amount":62000,"category":"semi","aliases":["전자레인지"],"scope":[]},{"id":"cleaning-CLEAN-OVEN_SEMI_","tab":"cleaning","product":"복합오븐","variant":"세미 클리닝","code":"CLEAN-OVEN(SEMI)","amount":62000,"category":"semi","aliases":["오븐"],"scope":[]},{"id":"cleaning-CLEAN-RANGE_E__SEMI_","tab":"cleaning","product":"전기레인지","variant":"세미 클리닝","code":"CLEAN-RANGE(E)(SEMI)","amount":39000,"category":"semi","aliases":["전기레인지","인덕션"],"scope":[]},{"id":"cleaning-CLEAN-RANGE_G__SEMI_","tab":"cleaning","product":"가스레인지","variant":"세미 클리닝","code":"CLEAN-RANGE(G)(SEMI)","amount":39000,"category":"semi","aliases":["가스레인지"],"scope":[]},{"id":"cleaning-CLEAN-OUT_PAC_ES","tab":"cleaning","product":"실외기","variant":"스탠드형","code":"CLEAN-OUT(PAC)ES","amount":59000,"category":"semi","aliases":["에어컨 실외기","스탠드 실외기"],"scope":[]},{"id":"cleaning-CLEAN-OUT_RAC_ES","tab":"cleaning","product":"실외기","variant":"벽걸이형","code":"CLEAN-OUT(RAC)ES","amount":49000,"category":"semi","aliases":["에어컨 실외기","벽걸이 실외기"],"scope":[]},{"id":"cleaning-CLEAN-OUT_SYS_ES","tab":"cleaning","product":"실외기","variant":"시스템","code":"CLEAN-OUT(SYS)ES","amount":64000,"category":"semi","aliases":["에어컨 실외기","시스템 실외기"],"scope":[]}]};
 
-let state = {
-  tab: "test",
-  q: "",
-  brand: "전체",
-  cat: "전체"
+const TYPE_LABELS = { test: "테스트", err: "에러", spec: "설치", purchase: "구매유형", reinstall: "재설치", cleaning: "클리닝" };
+const DIAG_TABS = ["test", "err", "spec"];
+const CODE_TABS = ["purchase", "reinstall", "cleaning"];
+const DIAG_CHIPS = {
+  test: ["전체", "★즐겨찾기", "LG", "삼성", "세탁기", "건조기", "냉장고", "스타일러", "식기세척기", "슈케어·슈케이스", "안마의자"],
+  err: ["전체", "★즐겨찾기", "LG", "삼성", "세탁기", "건조기", "냉장고", "식기세척기"],
+  spec: ["전체", "★즐겨찾기", "LG", "삼성", "PLUX", "세탁·건조", "냉장고", "김치냉장고", "식기세척기", "의류관리기", "TV", "슈케어·슈케이스"]
 };
+const DIAG_BRANDS = { test: ["LG", "삼성"], err: ["LG", "삼성"], spec: ["LG", "삼성", "PLUX"] };
+const CODE_CHIPS = {
+  purchase: ["전체", "★즐겨찾기", "세탁기", "건조기", "키트", "미니워시"],
+  reinstall: ["전체", "★즐겨찾기", "TV·음향", "냉장고·김치", "세탁·건조", "기타"],
+  cleaning: ["전체", "★즐겨찾기", "에어컨", "세탁·건조", "냉장고·주방", "생활가전", "세미·실외기"]
+};
+const CODE_CAT_KEYS = {
+  purchase: { "세탁기": "washer", "건조기": "dryer", "키트": "kit", "미니워시": "miniwash" },
+  reinstall: { "TV·음향": "tv", "냉장고·김치": "fridge", "세탁·건조": "laundry", "기타": "etc" },
+  cleaning: { "에어컨": "aircon", "세탁·건조": "laundry", "냉장고·주방": "kitchen", "생활가전": "living", "세미·실외기": "semi" }
+};
+const ACTION_OPTS = ["전체", "설치", "철거", "중간 이동", "이전 설치"];
+const CAT_LABELS = {
+  tv: "TV·음향", fridge: "냉장고·김치", laundry: "세탁·건조", etc: "기타",
+  aircon: "에어컨", kitchen: "냉장고·주방", living: "생활가전", semi: "세미·실외기"
+};
+const REMOVAL_NOTE_TITLE = "세탁기·건조기 설치 철거비 별도 청구 없음";
+const REMOVAL_NOTE_SUB = "기존 제품 분리·재적치 사유로 철거비 추가 금지";
+const MOVE_DIST_NOTE_TITLE = "10km 이내 무상 · 10km 초과 거리비 별도";
+const MOVE_DIST_NOTE_SUB = "다른 주소 이전 설치 기준 (10km 초과 시 거리비 별도 안내)";
+const MOVE_DIST_SHORT = "10km 이내 무상 · 초과 거리비 별도";
+
+/* ---------- small helpers ---------- */
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function highlight(text, q) {
+  const safe = escHtml(text);
+  if (!q) return safe;
+  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  try { return safe.replace(new RegExp("(" + escapedQ + ")", "gi"), "<mark>$1</mark>"); }
+  catch (e) { return safe; }
+}
+function comma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function wonText(n) { return n == null ? "미청구" : comma(n) + "원"; }
+
+function normalizeText(s) {
+  return String(s == null ? "" : s).toLowerCase()
+    .replace(/킬로그램|킬로그람|키로그램|키로그람|킬로|키로/g, "kg")
+    .replace(/리터/g, "l")
+    .replace(/[^0-9a-z가-힣]/g, "");
+}
+function queryTokens(raw) {
+  let s = String(raw == null ? "" : raw).toLowerCase()
+    .replace(/킬로그램|킬로그람|키로그램|키로그람|킬로|키로/g, "kg")
+    .replace(/리터/g, "l");
+  s = s.replace(/(\d+(?:\.\d+)?)\s+(kg|인치|l)(?:짜리|급|형)?/g, "$1$2");
+  return s.split(/\s+/).map(normalizeText).filter(Boolean);
+}
+
+/* ---------- prepare all 400 items ---------- */
+TEST_ITEMS.forEach(x => { x._kind = "test"; x._typeLabel = TYPE_LABELS.test; });
+ERROR_ITEMS.forEach(x => { x._kind = "err"; x._typeLabel = TYPE_LABELS.err; });
+SPEC_ITEMS.forEach(x => { x._kind = "spec"; x._typeLabel = TYPE_LABELS.spec; });
+
+CODE_TABS.forEach(tb => {
+  CODE_DATA[tb].forEach(x => {
+    x._kind = "code";
+    x._codeTab = tb;
+    x._typeLabel = TYPE_LABELS[tb];
+    x._codeNorm = x.code && x.code !== "-" ? normalizeText(x.code) : "";
+    x._hay = buildCodeHay(x, tb);
+    x._words = buildCodeWords(x, tb);
+  });
+});
+
+const ALL_CODE_ITEMS = [].concat(CODE_DATA.purchase, CODE_DATA.reinstall, CODE_DATA.cleaning);
+const ALL_ITEMS = [].concat(TEST_ITEMS, ERROR_ITEMS, SPEC_ITEMS, ALL_CODE_ITEMS);
+const ITEM_BY_ID = Object.create(null);
+ALL_ITEMS.forEach(x => { ITEM_BY_ID[x.id] = x; });
+
+function buildCodeHay(it, tab) {
+  const parts = [];
+  if (tab === "purchase") {
+    parts.push("기준" + it.no, it.purchase, it.request, it.service, it.product, it.capacity, it.code === "-" ? "" : it.code, (it.scope || []).join(" "));
+  } else if (tab === "reinstall") {
+    parts.push(it.product, it.variant, it.action, it.code, (it.aliases || []).join(" "), (it.scope || []).join(" "));
+  } else {
+    parts.push(it.product, it.variant, "클리닝 가전 클리닝 일회성", it.code, (it.aliases || []).join(" "));
+  }
+  return normalizeText(parts.join(" "));
+}
+function buildCodeWords(it, tab) {
+  const fields = [];
+  if (tab === "purchase") fields.push(it.purchase, it.request, it.service, it.product, it.capacity, it.code === "-" ? "" : it.code);
+  else fields.push(it.product, it.variant, it.action, it.code, (it.aliases || []).join(" "));
+  (it.scope || []).forEach(l => fields.push(l));
+  const set = Object.create(null);
+  fields.forEach(f => {
+    if (f == null) return;
+    const whole = normalizeText(f);
+    if (whole) set[whole] = true;
+    String(f).split(/[^0-9a-zA-Z가-힣]+/).forEach(part => {
+      const p = normalizeText(part);
+      if (p) set[p] = true;
+    });
+  });
+  return set;
+}
+function buildDiagHay(item) {
+  const brandAlias = item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전");
+  if (item._kind === "spec") {
+    return [item.brand, brandAlias, item.cat, item.sub, item.model, item.w, item.h, item.d, item.vesa || "", item.vesa ? "베사 vesa" : "", item.bolt || "", (item.notes || []).join(" ")].join(" ").toLowerCase();
+  }
+  if (item._kind === "err") {
+    return [item.brand, brandAlias, item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase();
+  }
+  return [item.brand, brandAlias, item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
+}
+TEST_ITEMS.concat(ERROR_ITEMS, SPEC_ITEMS).forEach(x => { x._hayDiag = buildDiagHay(x); });
+
+/* ---------- state ---------- */
+let state = { mode: "diag", tab: "test", q: "", filter: "전체", codeAction: "전체" };
 let activeSheetItem = null;
 
-try {
-  const saved = sessionStorage.getItem("mj_diag_state");
-  if (saved) state = Object.assign(state, JSON.parse(saved));
-} catch (e) {}
-
+function loadState() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("mj_diag_state") || "null");
+    if (!saved) return;
+    if (saved.mode === "codes" || saved.mode === "diag") state.mode = saved.mode;
+    if (DIAG_TABS.includes(saved.tab) || CODE_TABS.includes(saved.tab)) state.tab = saved.tab;
+    if (state.mode === "codes" && !CODE_TABS.includes(state.tab)) state.tab = "purchase";
+    if (state.mode === "diag" && !DIAG_TABS.includes(state.tab)) state.tab = "test";
+    if (typeof saved.q === "string") state.q = saved.q;
+    if (typeof saved.filter === "string") state.filter = saved.filter;
+    else if (saved.brand && saved.brand !== "전체") state.filter = saved.brand === "즐겨찾기" ? "★즐겨찾기" : saved.brand;
+    else if (saved.cat && saved.cat !== "전체") state.filter = saved.cat;
+    if (typeof saved.codeAction === "string" && ACTION_OPTS.includes(saved.codeAction)) state.codeAction = saved.codeAction;
+  } catch (e) {}
+}
 function saveSession() {
   try { sessionStorage.setItem("mj_diag_state", JSON.stringify(state)); } catch (e) {}
 }
+
+/* ---------- favorites (pin:<id>, same key as v4) ---------- */
 function isPinned(id) {
   try { return localStorage.getItem("pin:" + id) === "1"; } catch (e) { return false; }
 }
@@ -3251,18 +2954,11 @@ function togglePin(id) {
   render();
   if (activeSheetItem && activeSheetItem.id === id) updateSheetPinBtn(id);
 }
-
-function escHtml(s) {
-  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-}
-function highlight(text, q) {
-  const safe = escHtml(text);
-  if (!q) return safe;
-  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  try { return safe.replace(new RegExp("(" + escapedQ + ")", "gi"), "<mark>$1</mark>"); }
-  catch (e) { return safe; }
+function updateSheetPinBtn(id) {
+  document.getElementById("sheetPinBtn").textContent = isPinned(id) ? "즐겨찾기 해제" : "즐겨찾기";
 }
 
+/* ---------- toast & copy ---------- */
 function showToast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
@@ -3270,8 +2966,7 @@ function showToast(msg) {
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
 }
-
-function copyText(txt) {
+function copyText(txt, okMsg) {
   const ta = document.createElement("textarea");
   ta.value = txt;
   ta.setAttribute("readonly", "");
@@ -3283,11 +2978,28 @@ function copyText(txt) {
   let ok = false;
   try { ok = document.execCommand("copy"); } catch (e) {}
   document.body.removeChild(ta);
-  showToast(ok ? "문구를 복사했어요" : "상세보기에서 길게 눌러 복사해 주세요");
+  showToast(ok ? (okMsg || "문구를 복사했어요") : "상세보기에서 길게 눌러 복사해 주세요");
 }
 
+/* ---------- copy text ---------- */
+function formatCodeCopy(item) {
+  const price = wonText(item.amount);
+  if (item._codeTab === "purchase") {
+    return "기준 " + item.no + " " + item.purchase + " · " + item.capacity + " / " + (item.code === "-" ? "상품코드 -" : item.code) + " / " + price;
+  }
+  if (item._codeTab === "reinstall") {
+    const distSuffix = item.action === "이전 설치" ? " / " + MOVE_DIST_NOTE_TITLE : "";
+    if (item.product === "TV") {
+      const form = item.variant.split(" · ")[0];
+      return "TV " + form + " " + item.sizeMin + "~" + item.sizeMax + "인치 미만 (" + item.action + ") / " + item.code + " / " + price + distSuffix;
+    }
+    return item.product + " " + item.variant + " (" + item.action + ") / " + item.code + " / " + price + distSuffix;
+  }
+  return item.product + " " + item.variant + " (가전 클리닝 일회성) / " + item.code + " / " + price;
+}
 function formatCopy(item) {
-  if (state.tab === "spec") {
+  if (item._kind === "code") return formatCodeCopy(item);
+  if (item._kind === "spec") {
     return `[${item.brand} 설치가이드] ${item.model}\n치수(W×H×D): ${item.w} × ${item.h} × ${item.d} mm` +
       (item.doorOpen && item.doorOpen !== "-" ? `\n도어 열림 깊이: ${item.doorOpen} mm` : "") +
       (item.sideGap && item.sideGap !== "-" ? `\n좌우 여유: ${item.sideGap} mm` : "") +
@@ -3297,13 +3009,14 @@ function formatCopy(item) {
       (item.bolt && item.bolt !== "-" ? ` / 볼트: ${item.bolt}` : "") +
       `\n유의사항:\n- ` + item.notes.join("\n- ");
   }
-  if (state.tab === "err") {
+  if (item._kind === "err") {
     return `[${item.brand} 에러코드] ${item.code} - ${item.title}\n적용: ${item.cat}\n원인: ${item.cause}\n1차 점검: ${item.check}`;
   }
   const doneTxt = [item.doneCode, item.doneNote].filter(Boolean).join(" / ");
   return `[${item.brand} ${item.cat} · ${item.sub}] ${item.model}\n진입: ${item.method}\n정상 완료: ${doneTxt}`;
 }
 
+/* ---------- spec diagram (kept from v4) ---------- */
 function renderSpecSvg(item) {
   const extras = [];
   if (item.doorOpen && item.doorOpen !== "-") extras.push(`도어열림 ${item.doorOpen}mm`);
@@ -3322,90 +3035,363 @@ function renderSpecSvg(item) {
   </div>`;
 }
 
-function renderMethodHtml(method, firstToken) {
-  const lines = method.split("\n").filter(Boolean);
-  // Single simple "A + B" keycap combo
-  if (lines.length === 1 && lines[0].includes(" + ") && lines[0].length <= 52 && !lines[0].includes("→") && !lines[0].includes("[")) {
-    const parts = lines[0].split(" + ").map(p => p.trim());
-    return `<div class="keycap-row">${parts.map(p => `<span class="keycap">${highlight(p, firstToken)}</span>`).join('<span class="plus">+</span>')}</div>`;
+/* ---------- code search helpers ---------- */
+function parseSizeToken(token) {
+  const m = token.match(/^(\d+(?:\.\d+)?)(인치|kg|l)(?:짜리|급|형)?$/);
+  if (!m) return null;
+  return { value: parseFloat(m[1]), unit: m[2] };
+}
+function matchesSize(it, sq) {
+  const v = sq.value;
+  if (sq.unit === "인치") {
+    if (it._codeTab !== "reinstall" || it.product !== "TV") return false;
+    return v >= it.sizeMin && v < it.sizeMax;
   }
-  // Dual simple "A + B" combos
-  if (lines.length === 2 && lines.every(l => l.includes(" + ") && l.length <= 48 && !l.includes("→") && !l.includes("["))) {
-    return `<div style="display:flex;flex-direction:column;gap:8px">${lines.map((l, idx) => {
-      const parts = l.split(" + ").map(p => p.trim());
-      return `<div class="keycap-row"><span class="step-dot">${idx + 1}</span>${parts.map(p => `<span class="keycap">${highlight(p, firstToken)}</span>`).join('<span class="plus">+</span>')}</div>`;
-    }).join("")}</div>`;
+  if (sq.unit === "kg") {
+    if (it._codeTab === "purchase") return it.min != null && it.max != null && v >= it.min && v <= it.max;
+    if (it._codeTab === "reinstall" && it.unit === "kg") return v >= it.sizeMin && v < it.sizeMax;
+    return false;
   }
-  // Multi-line step list
-  if (lines.length >= 2) {
-    return `<div class="step-list">${lines.map((l, idx) => `<div class="step-line"><span class="step-dot">${idx + 1}</span><span>${highlight(l, firstToken)}</span></div>`).join("")}</div>`;
+  if (sq.unit === "l") {
+    if (it._codeTab === "reinstall" && it.unit === "L") return v >= it.sizeMin && v < it.sizeMax;
+    return false;
   }
-  return `<div>${highlight(method, firstToken)}</div>`;
+  return false;
+}
+function itemMatchesCodeTokens(it, tokens) {
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (/^[a-z]{1,2}$/.test(t)) {
+      if (!it._words[t]) return false;
+      continue;
+    }
+    if (it._hay.indexOf(t) !== -1) continue;
+    const sq = parseSizeToken(t);
+    if (sq && matchesSize(it, sq)) continue;
+    return false;
+  }
+  return true;
+}
+function codePreferredAcross(raw) {
+  const c = normalizeText(raw);
+  if (c.length < 3 || !/[a-z]/.test(c)) return null;
+  const exact = [];
+  const partial = [];
+  ALL_CODE_ITEMS.forEach(it => {
+    if (!it._codeNorm) return;
+    if (it._codeNorm === c) exact.push(it);
+    else if (it._codeNorm.indexOf(c) !== -1) partial.push(it);
+  });
+  if (exact.length) return exact;
+  return partial.length ? partial : null;
+}
+function diagMatches(item, rawLower) {
+  const tokens = rawLower.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return true;
+  return tokens.every(tok => item._hayDiag.includes(tok));
+}
+function searchRank(item, compact) {
+  if (!compact) return 2;
+  if (item._kind === "code" && item._codeNorm) {
+    if (item._codeNorm === compact) return 0;
+    if (compact.length >= 3 && item._codeNorm.indexOf(compact) !== -1) return 1;
+    return 2;
+  }
+  if (item._kind === "err") {
+    const c = normalizeText(item.code);
+    if (c === compact) return 0;
+    if (compact.length >= 2 && c.indexOf(compact) !== -1) return 1;
+  }
+  return 2;
+}
+function unifiedSearch(raw) {
+  const q = raw.trim();
+  if (!q) return [];
+  const rawLower = q.toLowerCase();
+  const codeTokens = queryTokens(q);
+  const pref = codePreferredAcross(q);
+  const prefSet = pref ? new Set(pref.map(x => x.id)) : null;
+  const compact = normalizeText(q);
+  const out = [];
+  ALL_ITEMS.forEach(item => {
+    if (item._kind === "code") {
+      if (pref) {
+        if (prefSet.has(item.id)) out.push(item);
+      } else if (codeTokens.length && itemMatchesCodeTokens(item, codeTokens)) {
+        out.push(item);
+      }
+    } else if (diagMatches(item, rawLower)) {
+      out.push(item);
+    }
+  });
+  return out.map((item, idx) => ({ item, idx }))
+    .sort((a, b) => (searchRank(a.item, compact) - searchRank(b.item, compact)) || (a.idx - b.idx))
+    .map(x => x.item);
 }
 
-function renderQuick() {
-  const row = document.getElementById("quickRow");
-  const tags = state.tab === "spec"
-    ? [["AI 콤보","AI 콤보"],["워시타워","워시타워"],["TV","TV"],["VESA 600×400","600×400"],["VESA 400×300","400×300"],["PLUX","PLUX"],["김치","김치"]]
-    : state.tab === "err"
-    ? [["IE 급수","IE"],["OE 배수","OE"],["4C","4C"],["5C","5C"],["UE 탈수","UE"],["dE/dC","dC"]]
-    : [["워시타워","워시타워"],["RH16","RH16"],["RX스타일러","SC5"],["Smart Install","Smart Install"],["삼성 5E","5E"]];
-  row.innerHTML = tags.map(([lbl, q]) => `<button type="button" class="hint-tag" data-q="${escHtml(q)}">${escHtml(lbl)}</button>`).join("");
-  row.querySelectorAll(".hint-tag").forEach(btn => {
+/* ---------- browse filters ---------- */
+function currentDiagItems() {
+  return state.tab === "spec" ? SPEC_ITEMS : state.tab === "err" ? ERROR_ITEMS : TEST_ITEMS;
+}
+function filterDiag(items) {
+  const f = state.filter;
+  if (f === "전체") return items;
+  if (f === "★즐겨찾기") return items.filter(x => isPinned(x.id));
+  if (DIAG_BRANDS[state.tab].includes(f)) return items.filter(x => x.brand === f);
+  return items.filter(x => x.cat.includes(f));
+}
+function filterCode(tab, items) {
+  let rows = items;
+  const f = state.filter;
+  if (f === "★즐겨찾기") {
+    rows = rows.filter(x => isPinned(x.id));
+  } else if (f !== "전체") {
+    const key = CODE_CAT_KEYS[tab][f];
+    if (key) {
+      if (tab === "purchase") rows = rows.filter(x => x.tags.indexOf(key) !== -1);
+      else rows = rows.filter(x => x.category === key);
+    }
+  }
+  if (tab === "reinstall" && state.codeAction !== "전체") {
+    rows = rows.filter(x => x.action === state.codeAction);
+  }
+  return rows;
+}
+
+/* ---------- card HTML (slim) ---------- */
+function pinMarkHtml(item) {
+  if (!isPinned(item.id)) return "";
+  return `<span class="pin-mark" aria-label="즐겨찾기됨"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>`;
+}
+function renderCardHtml(item, firstTok) {
+  const q = firstTok || "";
+  if (item._kind === "test") {
+    return `<div class="sc-top"><div class="sc-badges"><span class="badge cat">테스트</span><span class="badge ${item.cls}">${escHtml(item.brand)}</span></div>${pinMarkHtml(item)}</div>
+      <div class="sc-main"><div class="sc-title">${highlight(item.model, q)}</div></div>
+      <div class="sc-sub">${highlight(item.cat, q)} · ${highlight(item.sub, q)}</div>`;
+  }
+  if (item._kind === "err") {
+    return `<div class="sc-top"><div class="sc-badges"><span class="badge cat">에러</span><span class="badge ${item.cls}">${escHtml(item.brand)}</span></div>${pinMarkHtml(item)}</div>
+      <div class="sc-main"><div class="sc-title"><span class="sc-err-line"><span class="sc-err-code mono">${highlight(item.code, q)}</span><span>${highlight(item.title, q)}</span></span></div></div>
+      <div class="sc-sub">${highlight(item.cat, q)}</div>`;
+  }
+  if (item._kind === "spec") {
+    return `<div class="sc-top"><div class="sc-badges"><span class="badge cat">설치</span><span class="badge ${item.cls}">${escHtml(item.brand)}</span></div>${pinMarkHtml(item)}</div>
+      <div class="sc-main"><div class="sc-title">${highlight(item.model, q)}</div></div>
+      <div class="sc-sub">${highlight(item.cat, q)} · ${highlight(item.sub, q)} · <span class="mono">${escHtml(item.w)}×${escHtml(item.h)}×${escHtml(item.d)}</span></div>`;
+  }
+  if (item._kind === "code") {
+    const tab = item._codeTab;
+    const amt = item.amount == null ? `<span class="sc-amt nofee">미청구</span>` : `<span class="sc-amt">${comma(item.amount)}<span class="unit">원</span></span>`;
+    if (tab === "purchase") {
+      const codeTxt = item.code === "-" ? "상품코드 -" : item.code;
+      return `<div class="sc-top"><div class="sc-badges"><span class="badge cat">구매유형</span><span class="badge cat">기준 ${item.no}</span></div>${pinMarkHtml(item)}</div>
+        <div class="sc-main"><div class="sc-title">${escHtml(item.purchase)}</div>${amt}</div>
+        <div class="sc-sub">${escHtml(item.capacity)} · <span class="sc-code mono">${escHtml(codeTxt)}</span></div>`;
+    }
+    const badgeRow = tab === "reinstall"
+      ? `<span class="badge cat">재설치</span><span class="badge cat">${escHtml(item.action)}</span>`
+      : `<span class="badge cat">클리닝</span>`;
+    const distHint = (tab === "reinstall" && item.action === "이전 설치") ? ` · ${escHtml(MOVE_DIST_SHORT)}` : "";
+    return `<div class="sc-top"><div class="sc-badges">${badgeRow}</div>${pinMarkHtml(item)}</div>
+      <div class="sc-main"><div class="sc-title">${escHtml(item.product)} <span class="sc-variant">${escHtml(item.variant)}</span></div>${amt}</div>
+      <div class="sc-sub"><span class="sc-code mono">${escHtml(item.code)}</span>${distHint}</div>`;
+  }
+  return "";
+}
+
+/* ---------- filter chips ---------- */
+function renderFilterChips() {
+  const wrap = document.getElementById("filterChips");
+  const isCodes = state.mode === "codes";
+  const labels = isCodes ? (CODE_CHIPS[state.tab] || CODE_CHIPS.purchase) : (DIAG_CHIPS[state.tab] || DIAG_CHIPS.test);
+  if (!labels.includes(state.filter)) state.filter = "전체";
+  const src = isCodes ? (CODE_DATA[state.tab] || CODE_DATA.purchase) : currentDiagItems();
+  const favCount = src.filter(x => isPinned(x.id)).length;
+  wrap.innerHTML = "";
+  labels.forEach(label => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (state.filter === label ? " active" : "");
+    btn.setAttribute("aria-pressed", String(state.filter === label));
+    btn.textContent = label === "★즐겨찾기" && favCount > 0 ? `★즐겨찾기 ${favCount}` : label;
     btn.addEventListener("click", () => {
-      state.q = btn.dataset.q || "";
-      state.brand = "전체";
-      state.cat = "전체";
-      document.getElementById("q").value = state.q;
+      if (label === "전체") state.filter = "전체";
+      else state.filter = state.filter === label ? "전체" : label;
       saveSession();
       render();
     });
+    wrap.appendChild(btn);
   });
 }
 
-function renderChips() {
-  const isErr = state.tab === "err";
-  const isSpec = state.tab === "spec";
-  const brands = isSpec ? SPEC_BRANDS : isErr ? ERR_BRANDS : TEST_BRANDS;
-  const cats = isSpec ? SPEC_CATS : isErr ? ERR_CATS : TEST_CATS;
-  const src = isSpec ? SPEC_ITEMS : isErr ? ERROR_ITEMS : TEST_ITEMS;
-  const pinCount = src.filter(x => isPinned(x.id)).length;
-
-  const bWrap = document.getElementById("brandChips");
-  bWrap.innerHTML = "";
-  brands.forEach(b => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip" + (state.brand === b ? " active" : "");
-    btn.textContent = b === "즐겨찾기" && pinCount > 0 ? `즐겨찾기 ${pinCount}` : b;
-    btn.addEventListener("click", () => { state.brand = b; saveSession(); render(); });
-    bWrap.appendChild(btn);
+/* ---------- result bar & list ---------- */
+function actionSelectHtml() {
+  const opts = ACTION_OPTS.map(o => `<option value="${escHtml(o)}"${o === state.codeAction ? " selected" : ""}>${escHtml(o)}</option>`).join("");
+  return `<label class="action-pick"><span class="action-lbl">작업</span><select class="action-select" id="actionSelect" aria-label="작업 구분 필터">${opts}</select>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></label>`;
+}
+function renderList(items, opts) {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  if (!items.length) {
+    const div = document.createElement("div");
+    div.className = "empty";
+    if (opts.searching) {
+      div.innerHTML = `<strong>검색 결과가 없어요</strong>코드·제품·작업 이름으로 다시 검색해 보세요.<br>예: F24, 4C, DRYER2, 85인치, 스탠드 에어컨`;
+    } else if (state.filter === "★즐겨찾기") {
+      div.innerHTML = `<strong>즐겨찾기가 아직 없어요</strong>카드를 눌러 상세보기에서 즐겨찾기를 눌러 두면 여기에 모여요.`;
+    } else {
+      div.innerHTML = `<strong>표시할 항목이 없어요</strong>다른 필터를 골라 보세요.`;
+    }
+    list.appendChild(div);
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  items.forEach(item => {
+    const el = document.createElement("article");
+    el.className = "slim-card";
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("data-code-id", item.id);
+    el.innerHTML = renderCardHtml(item, opts.firstTok);
+    frag.appendChild(el);
   });
-
-  const cWrap = document.getElementById("catChips");
-  cWrap.innerHTML = "";
-  cats.forEach(c => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip" + (state.cat === c ? " active" : "");
-    btn.textContent = c;
-    btn.addEventListener("click", () => { state.cat = c; saveSession(); render(); });
-    cWrap.appendChild(btn);
-  });
+  list.appendChild(frag);
 }
 
-function updateSheetPinBtn(id) {
-  const b = document.getElementById("sheetPinBtn");
-  b.textContent = isPinned(id) ? "즐겨찾기 해제" : "즐겨찾기";
+function render() {
+  const q = state.q.trim();
+  const searching = q.length > 0;
+  const isCodes = state.mode === "codes";
+
+  document.getElementById("totalPill").textContent = `총 ${ALL_ITEMS.length}건`;
+  document.getElementById("clearBtn").classList.toggle("show", q.length > 0);
+  document.getElementById("browseNav").hidden = searching;
+  document.getElementById("browseChips").hidden = searching;
+
+  document.getElementById("modeDiag").classList.toggle("active", !isCodes);
+  document.getElementById("modeDiag").setAttribute("aria-selected", String(!isCodes));
+  document.getElementById("modeCodes").classList.toggle("active", isCodes);
+  document.getElementById("modeCodes").setAttribute("aria-selected", String(isCodes));
+
+  document.getElementById("diagTabs").hidden = searching || isCodes;
+  document.getElementById("codeTabs").hidden = searching || !isCodes;
+  const diagIds = { test: "tabTest", err: "tabErr", spec: "tabSpec" };
+  const codeIds = { purchase: "tabPurchase", reinstall: "tabReinstall", cleaning: "tabCleaning" };
+  Object.keys(diagIds).forEach(k => {
+    const b = document.getElementById(diagIds[k]);
+    const on = !isCodes && state.tab === k;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  Object.keys(codeIds).forEach(k => {
+    const b = document.getElementById(codeIds[k]);
+    const on = isCodes && state.tab === k;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+
+  const banner = document.getElementById("codeBanner");
+  banner.innerHTML = (!searching && isCodes && state.tab === "purchase")
+    ? `<div class="thin-banner">${escHtml(REMOVAL_NOTE_TITLE)}</div>`
+    : (!searching && isCodes && state.tab === "reinstall")
+      ? `<div class="thin-banner">이전 설치: ${escHtml(MOVE_DIST_NOTE_TITLE)}</div>`
+      : "";
+
+  const countEl = document.getElementById("countText");
+  const rightEl = document.getElementById("resultRight");
+
+  if (searching) {
+    const results = unifiedSearch(q);
+    countEl.textContent = `검색 결과 ${results.length}건 / 전체 ${ALL_ITEMS.length}건`;
+    rightEl.innerHTML = `<span>전체 ${ALL_ITEMS.length}건에서 검색</span>`;
+    renderList(results, { searching: true, firstTok: q.split(/\s+/)[0] || "" });
+    return;
+  }
+
+  renderFilterChips();
+  const firstTok = "";
+  if (isCodes) {
+    const tab = CODE_TABS.includes(state.tab) ? state.tab : "purchase";
+    const src = CODE_DATA[tab];
+    const rows = filterCode(tab, src);
+    const filtered = state.filter !== "전체" || (tab === "reinstall" && state.codeAction !== "전체");
+    countEl.textContent = filtered ? `${rows.length}건 / 전체 ${src.length}건` : `전체 ${src.length}건`;
+    rightEl.innerHTML = tab === "reinstall" ? actionSelectHtml() : `<span>카드 누르면 상세보기</span>`;
+    renderList(rows, { searching: false, firstTok });
+  } else {
+    const tab = DIAG_TABS.includes(state.tab) ? state.tab : "test";
+    const src = currentDiagItems();
+    const rows = filterDiag(src).slice();
+    rows.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
+    countEl.textContent = state.filter !== "전체" ? `${rows.length}건 / 전체 ${src.length}건` : `전체 ${src.length}건`;
+    rightEl.innerHTML = `<span>카드 누르면 상세보기</span>`;
+    renderList(rows, { searching: false, firstTok });
+  }
+}
+
+/* ---------- detail sheet ---------- */
+function openCodeSheet(item) {
+  const tab = item._codeTab;
+  const badges = document.getElementById("sheetBadges");
+  const title = document.getElementById("sheetTitle");
+  const body = document.getElementById("sheetBody");
+  const typeBadge = `<span class="badge cat">${escHtml(item._typeLabel)}</span>`;
+  if (tab === "purchase") badges.innerHTML = `${typeBadge}<span class="badge cat">기준 ${item.no}</span>`;
+  else if (tab === "reinstall") badges.innerHTML = `${typeBadge}<span class="badge cat">${escHtml(item.action)}</span>`;
+  else badges.innerHTML = `${typeBadge}<span class="badge cat">가전 클리닝 일회성</span>`;
+  title.textContent = tab === "purchase" ? item.purchase : item.product;
+
+  let h = `<div class="code-sub">${escHtml(tab === "purchase" ? item.capacity : item.variant)}</div>`;
+  h += item.amount == null
+    ? `<div class="code-sheet-price"><span class="nofee">미청구</span></div>`
+    : `<div class="code-sheet-price"><span class="num">${comma(item.amount)}</span><span class="cur">원</span></div>`;
+  if (item.code && item.code !== "-") {
+    h += `<div><button type="button" class="code-badge-btn" data-copy-code="${escHtml(item.code)}">${escHtml(item.code)}<span class="copy-mini">탭해서 복사</span></button></div>`;
+  } else {
+    h += `<div><span class="code-badge-btn static">상품코드 -</span></div>`;
+  }
+  if (tab === "purchase") {
+    h += `<div class="code-facts">
+      <div class="code-fact"><span class="k">고객 요구사항</span><span class="v">${escHtml(item.request)}</span></div>
+      <div class="code-fact"><span class="k">청구 용역</span><span class="v">${escHtml(item.service)}</span></div>
+    </div>`;
+  } else if (tab === "reinstall") {
+    h += `<div class="code-facts">
+      <div class="code-fact"><span class="k">작업 구분</span><span class="v">${escHtml(item.action)}</span></div>
+      <div class="code-fact"><span class="k">분류</span><span class="v">${escHtml(CAT_LABELS[item.category] || item.category)}</span></div>
+    </div>`;
+  } else {
+    h += `<div class="code-facts">
+      <div class="code-fact"><span class="k">구분</span><span class="v">클리닝 · 가전 클리닝 일회성</span></div>
+      <div class="code-fact"><span class="k">분류</span><span class="v">${escHtml(CAT_LABELS[item.category] || item.category)}</span></div>
+    </div>`;
+  }
+  if (item.scope && item.scope.length) {
+    h += `<div><div class="sheet-lbl">작업 범위·조건</div><div class="code-scope-box"><ul>${item.scope.map(l => `<li>${escHtml(l)}</li>`).join("")}</ul></div></div>`;
+  }
+  if (tab === "reinstall" && item.action === "이전 설치") {
+    h += `<div class="code-note"><strong>${escHtml(MOVE_DIST_NOTE_TITLE)}</strong>${escHtml(MOVE_DIST_NOTE_SUB)}</div>`;
+  }
+  if (tab === "purchase" || item.removalNotice) {
+    h += `<div class="code-note"><strong>${escHtml(REMOVAL_NOTE_TITLE)}</strong>${escHtml(REMOVAL_NOTE_SUB)}</div>`;
+  }
+  body.innerHTML = h;
+  updateSheetPinBtn(item.id);
+  const bd = document.getElementById("sheetBackdrop");
+  bd.classList.add("open");
+  bd.setAttribute("aria-hidden", "false");
 }
 
 function openSheet(item) {
   activeSheetItem = item;
+  if (item._kind === "code") { openCodeSheet(item); return; }
   const badges = document.getElementById("sheetBadges");
   const title = document.getElementById("sheetTitle");
   const body = document.getElementById("sheetBody");
 
-  if (state.tab === "spec") {
+  if (item._kind === "spec") {
     badges.innerHTML = `<span class="badge ${item.cls}">${escHtml(item.brand)}</span><span class="badge cat">${escHtml(item.cat)} · ${escHtml(item.sub)}</span>`;
     title.textContent = item.model;
     body.innerHTML = `
@@ -3417,7 +3403,7 @@ function openSheet(item) {
       </div>
       <div><div class="sheet-lbl">설치 유의사항</div><div class="sheet-box"><ul class="note-list">${item.notes.map(n => `<li>${escHtml(n)}</li>`).join("")}</ul></div></div>
     `;
-  } else if (state.tab === "err") {
+  } else if (item._kind === "err") {
     badges.innerHTML = `<span class="badge ${item.cls}">${escHtml(item.brand)}</span><span class="badge cat">${escHtml(item.cat)}</span>`;
     title.textContent = `${item.code} · ${item.title}`;
     body.innerHTML = `
@@ -3446,180 +3432,56 @@ function closeSheet() {
   activeSheetItem = null;
 }
 
-function render() {
-  // Update header stats dynamically
-  document.getElementById("stTotal").textContent = TEST_ITEMS.length;
-  document.getElementById("stErr").textContent = ERROR_ITEMS.length;
-  document.getElementById("stSpec").textContent = SPEC_ITEMS.length;
-  document.getElementById("stAll").textContent = TEST_ITEMS.length + ERROR_ITEMS.length + SPEC_ITEMS.length;
-  document.getElementById("tabTestCnt").textContent = TEST_ITEMS.length;
-  document.getElementById("tabErrCnt").textContent = ERROR_ITEMS.length;
-  document.getElementById("tabSpecCnt").textContent = SPEC_ITEMS.length;
-
-  const isErr = state.tab === "err";
-  const isSpec = state.tab === "spec";
-  document.getElementById("tabTest").classList.toggle("active", !isErr && !isSpec);
-  document.getElementById("tabTest").setAttribute("aria-selected", String(!isErr && !isSpec));
-  document.getElementById("tabErr").classList.toggle("active", isErr);
-  document.getElementById("tabErr").setAttribute("aria-selected", String(isErr));
-  document.getElementById("tabSpec").classList.toggle("active", isSpec);
-  document.getElementById("tabSpec").setAttribute("aria-selected", String(isSpec));
-  document.getElementById("q").placeholder = isSpec
-    ? "모델명, 브랜드, 치수 검색 (예: AI 콤보, PLUX, 김치)"
-    : isErr
-    ? "에러코드, 증상, 제품 검색 (예: 4C, IE, 배수, 도어)"
-    : "모델명, 제품, 버튼 검색 (예: F24, 워시타워, 5E)";
-
-  document.getElementById("specBanner").innerHTML = isSpec
-    ? `<div class="warn-banner"><strong>현장 반입 · 설치 불가 공통 유의</strong>· <strong>건조기/콤보 설치 불가 업종</strong>: 미용실·피부관리실·마사지실·뷰티샵·안마시술소·정비소·피부과·왁싱샵·병원 등 가연성/인화성 물질 취급 업체<br>· <strong>냉장고 반입</strong>: 현관·방문 폭 800mm 이하이면 도어 분해 반입 여부를 먼저 확인하세요.</div>`
-    : "";
-
-  renderChips();
-  renderQuick();
-
-  const q = state.q.trim();
-  document.getElementById("clearBtn").classList.toggle("show", q.length > 0);
-  const firstToken = q.split(/\s+/).filter(Boolean)[0] || "";
-  const src = isSpec ? SPEC_ITEMS : isErr ? ERROR_ITEMS : TEST_ITEMS;
-
-  let rows = src.filter(item => {
-    if (state.brand === "즐겨찾기" && !isPinned(item.id)) return false;
-    if (state.brand !== "전체" && state.brand !== "즐겨찾기" && item.brand !== state.brand) return false;
-    if (state.cat !== "전체" && !item.cat.includes(state.cat)) return false;
-    if (!q) return true;
-    const hay = isSpec
-      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.sub, item.model, item.w, item.h, item.d, item.vesa || "", item.vesa ? "베사 vesa" : "", item.bolt || "", item.notes.join(" ")].join(" ").toLowerCase()
-      : isErr
-      ? [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.cat, item.code, item.title, item.cause, item.check].join(" ").toLowerCase()
-      : [item.brand, item.brand === "LG" ? "엘지" : (item.brand === "PLUX" ? "플럭스 하이마트" : "삼전"), item.tag, item.cat, item.sub, item.model, item.method, item.doneCode, item.doneNote].join(" ").toLowerCase();
-    return q.toLowerCase().split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
-  });
-  rows.sort((a, b) => (isPinned(b.id) ? 1 : 0) - (isPinned(a.id) ? 1 : 0));
-
-  document.getElementById("countText").textContent = (q || state.brand !== "전체" || state.cat !== "전체")
-    ? `${rows.length}건 / 전체 ${src.length}건`
-    : `전체 ${src.length}건`;
-
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-
-  if (rows.length === 0) {
-    const div = document.createElement("div");
-    div.className = "empty";
-    div.innerHTML = `<strong>검색 결과가 없어요</strong>다른 검색어나 브랜드·품목 필터를 풀어 보세요.`;
-    list.appendChild(div);
-    return;
-  }
-
-  rows.forEach(item => {
-    const pinned = isPinned(item.id);
-    const el = document.createElement("article");
-    el.className = "item";
-
-    if (isSpec) {
-      el.innerHTML = `
-        <div class="item-top">
-          <div style="min-width:0">
-            <div class="badges">
-              <span class="badge ${item.cls}">${escHtml(item.brand)}</span>
-              <span class="badge cat">${highlight(item.cat, firstToken)} · ${highlight(item.sub, firstToken)}</span>
-            </div>
-            <div class="model" style="font-size:17px">${highlight(item.model, firstToken)}</div>
-          </div>
-          <div class="actions">
-            <button type="button" class="ico-btn ${pinned ? "pinned" : ""}" data-act="pin" aria-label="즐겨찾기">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="${pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </button>
-            <button type="button" class="ico-btn" data-act="copy" aria-label="문구 복사">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            </button>
-          </div>
-        </div>
-        <div class="photo-dim">${renderSpecSvg(item)}</div>
-        <div class="dim-grid">
-          <div class="dim-pill"><div class="dl">가로 (W)</div><div class="dv mono">${item.w}</div></div>
-          <div class="dim-pill"><div class="dl">높이 (H)</div><div class="dv mono">${item.h}</div></div>
-          <div class="dim-pill"><div class="dl">깊이 (D)</div><div class="dv mono">${item.d}</div></div>
-        </div>
-        <div class="done-note">${highlight(item.notes[0], firstToken)}</div>
-      `;
-    } else if (isErr) {
-      el.innerHTML = `
-        <div class="item-top">
-          <div style="min-width:0">
-            <div class="badges">
-              <span class="badge ${item.cls}">${escHtml(item.brand)}</span>
-              <span class="badge cat">${highlight(item.cat, firstToken)}</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="badge err-code mono">${highlight(item.code, firstToken)}</span>
-              <span class="model" style="font-size:17px">${highlight(item.title, firstToken)}</span>
-            </div>
-          </div>
-          <div class="actions">
-            <button type="button" class="ico-btn ${pinned ? "pinned" : ""}" data-act="pin" aria-label="즐겨찾기">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="${pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </button>
-            <button type="button" class="ico-btn" data-act="copy" aria-label="문구 복사">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            </button>
-          </div>
-        </div>
-        <div class="method-box" style="display:flex;flex-direction:column;gap:8px">
-          <div class="err-section"><strong>주요 원인</strong>${highlight(item.cause, firstToken)}</div>
-          <div class="err-section"><strong>1차 점검</strong>${highlight(item.check, firstToken)}</div>
-        </div>
-      `;
-    } else {
-      el.innerHTML = `
-        <div class="item-top">
-          <div style="min-width:0">
-            <div class="badges">
-              <span class="badge ${item.cls}">${escHtml(item.tag)}</span>
-              <span class="badge cat">${highlight(item.cat, firstToken)} · ${highlight(item.sub, firstToken)}</span>
-            </div>
-            <div class="model">${highlight(item.model, firstToken)}</div>
-          </div>
-          <div class="actions">
-            <button type="button" class="ico-btn ${pinned ? "pinned" : ""}" data-act="pin" aria-label="즐겨찾기">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="${pinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            </button>
-            <button type="button" class="ico-btn" data-act="copy" aria-label="문구 복사">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            </button>
-          </div>
-        </div>
-        <div class="method-box">${renderMethodHtml(item.method, firstToken)}</div>
-        <div class="done-box">
-          <span class="done-label">정상 완료</span>
-          ${item.doneCode ? `<span class="done-pill mono">${highlight(item.doneCode, firstToken)}</span>` : ""}
-          ${item.doneNote ? `<span class="done-note">${highlight(item.doneNote, firstToken)}</span>` : ""}
-        </div>
-      `;
-    }
-
-    el.querySelector('[data-act="pin"]').addEventListener("click", e => { e.stopPropagation(); togglePin(item.id); });
-    el.querySelector('[data-act="copy"]').addEventListener("click", e => { e.stopPropagation(); copyText(formatCopy(item)); });
-    el.addEventListener("click", () => openSheet(item));
-    list.appendChild(el);
-  });
+/* ---------- events ---------- */
+function switchTab(mode, tab) {
+  state.mode = mode;
+  state.tab = tab;
+  state.filter = "전체";
+  state.codeAction = "전체";
+  saveSession();
+  render();
 }
+document.getElementById("modeDiag").addEventListener("click", () => switchTab("diag", "test"));
+document.getElementById("modeCodes").addEventListener("click", () => { if (state.mode !== "codes") switchTab("codes", "purchase"); });
+document.getElementById("tabTest").addEventListener("click", () => switchTab("diag", "test"));
+document.getElementById("tabErr").addEventListener("click", () => switchTab("diag", "err"));
+document.getElementById("tabSpec").addEventListener("click", () => switchTab("diag", "spec"));
+document.getElementById("tabPurchase").addEventListener("click", () => switchTab("codes", "purchase"));
+document.getElementById("tabReinstall").addEventListener("click", () => switchTab("codes", "reinstall"));
+document.getElementById("tabCleaning").addEventListener("click", () => switchTab("codes", "cleaning"));
 
-document.getElementById("tabTest").addEventListener("click", () => {
-  state.tab = "test"; state.cat = "전체"; state.brand = "전체"; saveSession(); render();
-});
-document.getElementById("tabErr").addEventListener("click", () => {
-  state.tab = "err"; state.cat = "전체"; state.brand = "전체"; saveSession(); render();
-});
-document.getElementById("tabSpec").addEventListener("click", () => {
-  state.tab = "spec"; state.cat = "전체"; state.brand = "전체"; saveSession(); render();
-});
 const input = document.getElementById("q");
-input.value = state.q;
+loadState();
+input.value = state.q || "";
 input.addEventListener("input", e => { state.q = e.target.value; saveSession(); render(); });
 document.getElementById("clearBtn").addEventListener("click", () => {
   state.q = ""; input.value = ""; saveSession(); input.focus(); render();
 });
+
+document.getElementById("resultRight").addEventListener("change", e => {
+  if (e.target && e.target.id === "actionSelect") {
+    state.codeAction = e.target.value;
+    saveSession();
+    render();
+  }
+});
+
+const listEl = document.getElementById("list");
+listEl.addEventListener("click", e => {
+  const card = e.target.closest(".slim-card");
+  if (!card) return;
+  const item = ITEM_BY_ID[card.getAttribute("data-code-id")];
+  if (item) openSheet(item);
+});
+listEl.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".slim-card");
+  if (!card) return;
+  e.preventDefault();
+  const item = ITEM_BY_ID[card.getAttribute("data-code-id")];
+  if (item) openSheet(item);
+});
+
 document.getElementById("sheetClose").addEventListener("click", closeSheet);
 document.getElementById("sheetBackdrop").addEventListener("click", e => {
   if (e.target === e.currentTarget) closeSheet();
@@ -3629,6 +3491,13 @@ document.getElementById("sheetPinBtn").addEventListener("click", () => {
 });
 document.getElementById("sheetCopyBtn").addEventListener("click", () => {
   if (activeSheetItem) copyText(formatCopy(activeSheetItem));
+});
+document.getElementById("sheetBody").addEventListener("click", e => {
+  const b = e.target.closest("[data-copy-code]");
+  if (b) copyText(b.getAttribute("data-copy-code"), "코드를 복사했어요");
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.getElementById("sheetBackdrop").classList.contains("open")) closeSheet();
 });
 
 render();
