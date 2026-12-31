@@ -2786,8 +2786,8 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="시공 사례 분류">
-        <button class="filter-btn active" data-filter="all" type="button">전체 (31)</button>
-        <button class="filter-btn" data-filter="tv" type="button">벽걸이 TV · 무타공 (11)</button>
+        <button class="filter-btn active" data-filter="all" type="button">전체 (32)</button>
+        <button class="filter-btn" data-filter="tv" type="button">벽걸이 TV · 무타공 (12)</button>
         <button class="filter-btn" data-filter="washer" type="button">세탁기 · 건조기 (4)</button>
         <button class="filter-btn" data-filter="fridge" type="button">냉장고 · 김치냉장고 (11)</button>
         <button class="filter-btn" data-filter="sky" type="button">스카이차 · 양중 (3)</button>
@@ -2795,6 +2795,24 @@
       </div>
 
       <div class="grid-3" id="gallery">
+        <!-- 2026-12-31 양주 회천중앙역 로제비앙 그랜드센텀 75인치 무타공 TV + 삼성 사운드바 · 2장 묶음 -->
+        <button class="photo-card photo-card--multi" type="button" data-cat="tv"
+                data-title="양주 회천중앙역 로제비앙 그랜드센텀 75인치 무타공 TV + 삼성 사운드바"
+                data-images="photos/tv-mutagong-roze-bian-1.jpg|photos/tv-mutagong-roze-bian-2.jpg"
+                data-steps="1단계 · 타일 아트월 무타공 브라켓·공유기·셋톱·멀티탭 숨김 세팅|2단계 · 75인치 무타공 벽걸이 TV + 삼성 사운드바 설치 완료"
+                data-alts="양주 회천중앙역 로제비앙 그랜드센텀 타일 아트월에 무타공 브라켓과 공유기·셋톱박스·멀티탭을 숨김 세팅한 과정|양주 회천중앙역 로제비앙 그랜드센텀 타일 아트월에 75인치 무타공 벽걸이 TV와 삼성 사운드바 설치 완료">
+          <div class="photo-wrap">
+            <img src="photos/tv-mutagong-roze-bian-2.jpg" alt="양주 회천중앙역 로제비앙 그랜드센텀 타일 아트월에 75인치 무타공 벽걸이 TV와 삼성 사운드바 설치 완료" loading="lazy" width="1000" height="750" />
+            <span class="photo-badge">무타공 · 2단계</span>
+            <span class="photo-tag">타일 손상 없음 · 공유기·셋톱 숨김</span>
+            <span class="photo-count">📷 2장 보기</span>
+          </div>
+          <div class="photo-body">
+            <h3>양주 회천중앙역 로제비앙 그랜드센텀 무타공 TV</h3>
+            <p>75인치 무타공 TV + 삼성 사운드바, 타일 손상 없이 공유기·셋톱 숨김 마감</p>
+          </div>
+        </button>
+
         <!-- 2026-12-13 도봉 서원아파트 비스포크 AI 세탁기 초밀착 설치 5장 묶음 -->
         <button class="photo-card photo-card--multi" type="button" data-cat="washer"
                 data-title="도봉 서원아파트 비스포크 AI 세탁기 초밀착 설치"
@@ -4921,8 +4939,9 @@
      '7,200+'의 '+'로 '그 이상'만 표시합니다. */
   var FEED_DONE_TOTAL = '7,200+';
 
-  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 31건 — 지역·품목·한 줄 설명만. */
+  /* 시공 사례 갤러리(#gallery)에 실제로 올라간 32건 — 지역·품목·한 줄 설명만. */
   var FEED_CASES = [
+    { a: '양주 회천중앙역', i: '로제비앙 그랜드센텀 무타공 TV·삼성 사운드바', n: '75인치 무타공·타일 손상 없음·공유기·셋톱 숨김' },
     { a: '도봉', i: '서원아파트 비스포크 AI 세탁기 초밀착 설치', n: '좁은 다용도실 맞춤 급수·배수·수평 꼼꼼 마감' },
     { a: '파주 운정', i: '푸르지오파크라인 마블 무타공·선매립', n: '콘센트 130cm 높아도 추가비 없이 완료' },
     { a: '파주 운정', i: '신도시센트럴푸르지오 그레이 타일 무타공·선매립', n: 'LG 브라켓·공유기·멀티탭까지 3단계 시공' },
